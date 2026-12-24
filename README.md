@@ -64,7 +64,7 @@ The standard defines three ways to approve a consequential action.
 | **Personal phone** | The holder's own phone running an accredited wallet app. | People who choose it. A phone runs other software, so the standard sets lower limits for this path. |
 | **Staffed desk** | A trained employee using a certified reader that the person can see. | Anyone, including people who cannot use the other two paths. |
 
-A plain tap on a kiosk or merchant terminal can prove presence or age. It cannot approve a new payment destination, a tax filing, a mandate or a delegation.
+A plain tap on a kiosk or merchant terminal can prove presence or age. A device that is not a certified reader must never ask for the PIN. A plain tap cannot approve a new payment destination, a tax filing, a mandate or a delegation.
 
 Libraries, post offices and benefit offices need certified readers before the program can claim to work without a smartphone. The pilot must report how many participants had a certified reader within reach.
 
@@ -89,7 +89,7 @@ A state ID stays in service for years. NIST's [transition plan](https://csrc.nis
 
 - Every credential, request and directory entry names its algorithm. No format assumes one.
 - A card whose validity extends past 2030 carries a post-quantum signature key from the day of issue.
-- Encrypted records face an earlier deadline. An attacker can copy ciphertext today and decrypt it when the algorithm fails. Report delivery and record storage use a hybrid post-quantum key exchange from the first day.
+- Encrypted records face an earlier deadline. An attacker can copy ciphertext today and decrypt it when the algorithm fails. Report delivery and record storage use hybrid encryption from the first day. A hybrid pairs a post-quantum algorithm with a current one.
 - No standardized post-quantum scheme yet provides the unlinkable proof that authentication needs. The pilot must name the scheme it uses, the date that scheme stops being acceptable and the migration path.
 
 One supplier's flaw can affect a whole fleet. In 2017 a defect in a chip maker's key generation library [affected about 800,000 Estonian ID cards](https://ria.ee/en/news/estonia-offers-recommendations-light-eid-vulnerability). Each issuer needs at least two independent chip suppliers. It needs a way to suspend an affected batch through the directory. It also needs a rehearsed procedure to rekey or replace cards without locking holders out.
@@ -105,6 +105,8 @@ A radiology practice needs a public key to send you a report while your card is 
 **Publish issuer keys.** Anyone can check which institutions may certify which facts and whether their keys are current. Keep residents, their service relationships and their activity out of that directory.
 
 **Exchange personal keys directly.** When you enroll, each service verifies and stores the public keys you give it for specific purposes. A key for receiving reports cannot approve a payment. To replace a key, you must sign the change with an authorized key or complete that service’s recovery process. A directory update alone must never redirect a report or transfer control of an account.
+
+**Treat a key change as high-risk.** A thief may hold a card and its PIN. A change that one card signs therefore waits. The service notifies your contacts and delays the change. If you report the signing card lost during the delay, the service cancels the change.
 
 ### What crosses the network
 
@@ -257,10 +259,12 @@ These distinctions apply to immigration and residency as well. Proof of identity
 
 ### Losing a wallet and phone together
 
-1. **Contain the loss.** The recovery card, a previously enrolled backup or a staffed desk can suspend the lost card. A caller who knows only personal details can place a hold on new high-risk changes. That hold cannot disable the card's existing uses. Otherwise a leaked database would let a stranger freeze millions of people. A reporting channel cannot set a new PIN, install a key or change the notification address. Give the person a receipt and a safe route to contest a malicious freeze.
+1. **Contain the loss.** The recovery card, a previously enrolled backup or a staffed desk can suspend the lost card. A reporting channel cannot set a new PIN, install a key or change the notification address. Give the person a receipt and a safe route to contest a malicious freeze.
 2. **Replace the credential.** Use the recovery card or repeat proofing under the issuer’s published recovery rules. A fresh card generates fresh keys. Notify established contacts, with safe alternatives for people facing abuse.
 3. **Recover each relationship.** A service verifies its own prior binding and recovery policy. A replacement civil ID provides evidence. It cannot silently inherit a patient portal, a benefit claim, an employment role or a spending key. The [recovery floor](#a-recovery-floor-every-service-must-meet) states what else the service needs.
 4. **Reapprove sensitive grants.** Show what survived, what was suspended and what expired. A person with no remaining keys needs independent review, a decision deadline and an appeal. Essential services need a documented way to continue while a dispute is open.
+
+A hold is weaker than a suspension. A caller who knows only personal details can place a hold on new high-risk changes. That hold cannot disable the card's existing uses. It lapses after a short published period unless the person confirms it with a card or at a staffed desk. A service may refuse repeated unconfirmed holds on one record. Otherwise a leaked database would let a stranger freeze millions of people.
 
 A real tradeoff exists. Without a national registry of accounts, the issuer cannot instantly terminate every independent session. Use signed batch updates for credential status and direct revocation for local grants. Let users keep a private recovery list. Publish the worst-case delay for each operation. When status is too old, defer a high-risk change and offer assisted review. Never display “all accounts secured” without acknowledgments from the services concerned.
 
@@ -272,10 +276,18 @@ The two opening tests pull against each other here. A fire victim holds a genuin
 
 The standard sets a floor.
 
-1. **Issue two cards at enrollment.** The second is a recovery card that the person stores apart from the first. It can suspend the lost card and enroll a replacement. It cannot approve everyday actions, so a thief gains little from it.
-2. **Without either card, require time and notice.** A service binds a new high-risk key only after three things. The issuer supplies a replacement credential. The service confirms its own evidence from the earlier relationship. A published waiting period passes. During the wait the service notifies every contact on record. Any enrolled key or joint owner can cancel the change.
+1. **Issue two cards at enrollment.** The second is a recovery card that the person stores apart from the first. It can suspend the lost card and enroll a replacement. It cannot approve everyday actions. The rules for that card follow this list.
+2. **Without either card, require time and notice.** A service binds a new high-risk key only after three things. The issuer supplies a replacement credential. The service confirms its own evidence from the earlier relationship. A published waiting period passes. During the wait the service notifies every contact on record. Any enrolled key can object unless the service has suspended it. So can a joint owner. An objection sends the request to staffed review. It cannot end the request, or an abusive joint owner could block recovery forever.
 3. **Require two institutions.** The issuer and the service each approve. Neither can rebind a person alone, so one corrupt clerk is insufficient.
 4. **Keep essential access during the wait.** The replacement credential is enough to collect a prescription, receive a benefit at the existing destination and read records. Changing a destination, adding a delegate and moving money wait.
+
+The recovery card follows five rules.
+
+- **Its own PIN.** A burglar or a household member who takes the card cannot use it unaided.
+- **Immediate suspension.** Suspending the daily card takes effect at once.
+- **Delayed replacement.** Enrolling a replacement notifies the person’s contacts and waits for a published delay. The daily card can object during that delay.
+- **No automatic winner.** A thief may hold either card. When the cards conflict, high-risk actions pause on both until a staffed desk verifies the person.
+- **No travel.** The recovery card stays in storage. At each enrollment the daily card registers a recovery key for that service on its behalf. The pilot must show how the daily card derives that public key without holding the recovery card’s private key. Two services must not receive values they can match.
 
 Recovery is always a power that institutions hold. The design ensures that no single institution holds it. The pilot must measure both opening tests against the same policy. It reports how often an impostor succeeds and how long a real victim waits.
 
@@ -287,12 +299,13 @@ One option is a [physical token held by the state](healthcare.md#a-physical-stat
 
 ### Renewing a card or moving to another state
 
-Keys never leave the card. Every renewal and every move to a new issuer therefore ends one set of keys and starts another. That happens to every cardholder every few years, far more often than a loss.
+Signing and authentication keys never leave the card. Every renewal and every move to a new issuer therefore ends one set of keys and starts another. That happens to every cardholder every few years, far more often than a loss.
 
 - **Keep the old card as a bridge.** After replacement, the old card remains valid for one purpose during a fixed grace period. It can introduce its successor to each service. It cannot approve new high-risk actions.
 - **Return the old card to the holder.** Many states collect the old license when they issue a new one. The issuer should void it visibly for driving and hand it back.
 - **Publish the right status.** The directory marks the old card as superseded. A revoked card signals loss or fraud. Services treat it differently.
 - **Fall back to the floor.** A service that the holder does not visit during the grace period uses the recovery floor.
+- **Carry the archive forward.** A new card gets new receiving keys. The old card rewraps the archive’s root key for the new card. It does so before the grace period ends.
 - **Stagger the recovery card.** It renews on its own schedule so that both cards never expire together.
 
 ### Correcting a record without losing a life history
@@ -332,7 +345,8 @@ Existing channels stay open during the trial. Each participating service must al
 
 Stronger authentication moves fraud toward the real person. A caller poses as a bank's fraud team and coaches the victim to approve a transfer. The card signs faithfully.
 
-- The display shows the recipient's verified legal name from its request certificate. A label that the sender chose is insufficient.
+- The display shows a verified name for the recipient. For an organization, the name comes from its request certificate. For a person, the receiving bank supplies the name it verified. A label that the sender chose is insufficient.
+- The display says when a payment is the first to that recipient.
 - A service may delay the first use of a new payment destination or delegate. It must tell the person about the delay in advance.
 - Services keep their own fraud monitoring. A valid signature is no reason to switch it off.
 - The acceptance tests include a coached victim.
@@ -362,8 +376,11 @@ Synthetic records test the protocol. They cannot test proofing, exceptions or re
 | A compromised phone shows one payee and submits another. | The certified reader shows the submitted terms. The phone path stays within its lower limits. |
 | A service requests a legal name under an age-check certificate. | The card refuses the request. |
 | A caller with a leaked dossier asks to suspend 10,000 cards. | No card stops working. Each record gets a hold on new high-risk changes, and each holder receives notice. |
-| A person with no card and a genuine replacement ID asks a service to bind a new high-risk key. | The service applies the waiting period and notices. An enrolled key can cancel the request. |
-| A superseded card introduces its successor, then tries to change a benefit destination. | The introduction succeeds. The change fails. |
+| A person with no card and a genuine replacement ID asks a service to bind a new high-risk key. | The service applies the waiting period and notices. An enrolled key can object, which sends the request to staffed review. |
+| A superseded card introduces its successor, then tries to change a benefit destination. | The introduction succeeds after the published delay. The change fails. |
+| A thief with a stolen card and its PIN signs a key change. The owner reports the loss the next day. | The service cancels the change. The thief’s key never becomes active. |
+| A household member uses the recovery card while the owner still holds the daily card. | The owner receives notice and objects with the daily card. High-risk actions pause until a staffed desk verifies the owner. |
+| A thief with the daily card and its PIN objects when the owner uses the recovery card. | The same pause applies. The staffed desk verifies the owner, and the thief’s card stays suspended. |
 | A caller coaches a real cardholder to approve a transfer to a new recipient. | The display shows the recipient's verified name. The service applies its published delay. |
 | A chip supplier discloses a key generation flaw. | The issuer suspends the affected batch through the directory. Holders rekey or replace cards without losing any service relationship. |
 | A directory supplies a different key for a pending report. | The practice holds delivery until it verifies the recipient key through its existing relationship or recovery process. |
@@ -389,6 +406,9 @@ A requirement without a number cannot fail. The trial publishes each value below
 | Oldest credential status that a service may accept for a high-risk change | 24 hours |
 | Oldest credential status that a service may accept for a routine check | 7 days |
 | Waiting period before a high-risk rebind without any card | 7 days |
+| Delay before a key change signed by one card takes effect | 72 hours |
+| Delay before a recovery card can enroll a replacement | 72 hours |
+| Life of an unconfirmed hold | 72 hours |
 | Grace period for a superseded card | 12 months |
 | Ceilings for false acceptance and wrongful rejection at enrollment and at recovery | Set by the oversight body before the trial |
 | Cost per card, recovery card and certified reader | Measured in the trial |

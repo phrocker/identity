@@ -34,6 +34,7 @@ A ledger that approves every debit sees every debit. Left unbounded, it would co
 - Each bank, or a group of banks, contracts its own independent ledger operator. No national ledger exists.
 - An operator sees only the accounts of its client banks. It stores the authorization evidence and the posting. It holds no more payment detail than the bank already has.
 - The financial privacy rules that bind the bank also bind the operator.
+- A bank pays its operator, which strains the operator’s independence. The operator answers to the bank’s regulator. A bank cannot end the contract because the operator rejected a debit.
 
 This proposal does not call for a central bank digital currency or a retail ledger run by any government. The common settlement service in the pilot is a test fixture for two simulated banks.
 
@@ -45,10 +46,11 @@ Each such debit belongs to a named class with its own evidence.
 
 | Class | Evidence the ledger requires | What the ledger rejects |
 | --- | --- | --- |
-| **Fees and interest charges** | A fee schedule that the owner signed as a mandate, with a cap for each period. | A charge outside the schedule or above the cap. |
-| **Reversal of a credit** | A reference to the original credit and the reason for return. | An amount above the original credit, or a second reversal. |
-| **Error correction** | The original entry and a compensating entry that references it. | A correction with no original entry. |
-| **Compulsory order** | The order's reference and issuing authority, recorded as a legal instruction. | An order recorded as owner consent. |
+| **Fees and interest charges** | A fee schedule that the owner signed as a mandate, with a cap for each period. A new schedule takes effect only when the owner signs it. | A charge outside the schedule or above the cap. |
+| **Reversal of a credit** | A reference to the original credit and a return request signed by the institution that sent it. | A reversal the sender did not request, an amount above the original credit, or a second reversal. |
+| **Error correction** | An original entry that the bank itself created, and a compensating entry that references it within a published period. | A correction with no original entry, one above the original amount, or one against a credit that another institution sent. |
+| **Compulsory order** | The order's reference and issuing authority, recorded as a legal instruction. The operator confirms the order with that authority through a channel the bank does not control. | An order the operator cannot confirm, or an order recorded as owner consent. |
+| **Closure or dormancy** | The notice the bank gave and a payout to a destination the owner registered. An unclaimed-property transfer counts as a compulsory order. | A payout to any other destination. |
 
 The owner receives notice of each one unless the law forbids it. The ledger rejects a bank debit that fits no class.
 
@@ -94,7 +96,7 @@ Where a taxpayer identifier is required, keep it in compliance systems. [FinCEN�
 
 ### A read-only view for a budgeting app
 
-Suppose the owner wants a budgeting app to refresh a household budget while the banking card stays at home. The owner reviews the following terms on a trusted display, then signs once with the banking card. These limits are illustrative.
+Suppose the owner wants a budgeting app to refresh a household budget while the banking card stays at home. The owner reviews the following terms on a [certified reader or other approved display](README.md#where-the-person-sees-what-they-sign), then signs once with the banking card. These limits are illustrative.
 
 | Grant field | Terms the owner approves |
 | --- | --- |
@@ -137,7 +139,7 @@ flowchart TD
 
 *Figure 2. A fresh view restores approved access to the same account. The old credentials remain invalid.*
 
-**Bind the new key.** A genuine replacement civil ID alone cannot authorize the change. After independent recovery, the replacement card generates a fresh key pair. The service updates the account’s key version and rejects the old key. It records the recovery evidence. The owner reviews the app, scope and expiration before a new view becomes active.
+**Bind the new key.** A genuine replacement civil ID alone cannot authorize the change. Recovery follows the [recovery floor](README.md#a-recovery-floor-every-service-must-meet). The card’s issuer and the ledger service each approve, and the joint owner can object. After that independent recovery, the replacement card generates a fresh key pair. The service updates the account’s key version and rejects the old key. It records the recovery evidence. The owner reviews the app, scope and expiration before a new view becomes active.
 
 ### Decide what survives a freeze
 
@@ -228,6 +230,8 @@ Use synthetic balances, two bank clients, an independent ledger service and a ph
 | **Lose card A, recover with card C and restore the read-only view.** | After freeze confirmation, the old session and view fail even with a cached token. The joint owner retains access and payroll arrives. |
 | **Have the compromised bank post a $50,000 fee.** | The ledger rejects it because the signed fee schedule caps the charge. |
 | **Have the bank reverse a $200 deposit twice.** | The first reversal posts. The second fails. |
+| **Have the compromised bank reverse a payroll credit that the employer’s bank never asked to return.** | The ledger rejects it because no signed return request exists. |
+| **Have the compromised bank submit a court order that the court never issued.** | The operator cannot confirm the order, and the ledger rejects the debit. |
 
 ### Decisions before real funds move
 

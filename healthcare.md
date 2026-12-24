@@ -54,15 +54,15 @@ This follows the principle of [envelope encryption](https://docs.cloud.google.co
 
 Three rules keep that structure sound over a lifetime.
 
-- **Plan for algorithms to fail.** Health records stay sensitive for decades. An attacker can copy ciphertext today and wait. Use a hybrid post-quantum key exchange for delivery keys and archive keys from the first day.
+- **Plan for algorithms to fail.** Health records stay sensitive for decades. An attacker can copy ciphertext today and wait. From the first day, use hybrid encryption for delivery keys and for the keys that wrap the archive. A hybrid pairs a post-quantum algorithm with a current one.
 - **Rotate delivery keys.** A delivery key that never changes exposes every report sent to it. Replace it on a schedule. The practice deletes its delivery ciphertext once the patient’s archive confirms receipt.
-- **Guard the ciphertext too.** The storage provider stops serving ciphertext to a card as soon as the issuer suspends that card.
+- **Guard the ciphertext too.** The storage provider stops serving ciphertext to a card once it learns of the suspension. The patient reports a loss to the storage provider directly. A status update from the issuer may arrive a day later.
 
 ## A physical state-held token
 
 The state could hold a person-specific physical token offline, in secure custody, ready to participate whenever the patient needs recovery. Its only function would be to contribute to the recovery of the archive’s keys. It would have no ordinary login, signing, record lookup or independent decryption capability.
 
-An illustrative policy uses [split knowledge](https://csrc.nist.gov/glossary/term/split_knowledge). Any two of three independent shares can authorize recovery of the protected key material. The daily card is separate from those shares. The recovery process can restore access to old records. It cannot:
+An illustrative policy uses [split knowledge](https://csrc.nist.gov/glossary/term/split_knowledge). Any two of three independent shares can authorize recovery of the protected key material. The daily card is separate from those shares. The patient’s share can live on the [recovery card](README.md#a-recovery-floor-every-service-must-meet). The recovery process can restore access to old records. It cannot:
 
 - restore signing keys
 - authorize a new disclosure
@@ -89,19 +89,19 @@ A permanent, irrevocable token would eventually make a theft permanent too.
 ### Decisions the token forces
 
 - **Where shares combine.** A share that anyone has seen stays useful until the root key changes. Combine shares only inside the patient’s new card or a certified reader, never on an office workstation. A threshold scheme is stronger. Each holder computes part of the result, and no share leaves its device.
-- **When shares change.** Replace the root key and issue new shares after every recovery, every change of trustee and every move to another state. Otherwise a former trustee keeps a working share.
+- **When shares change.** Replace the root key and issue new shares after every recovery, every change of trustee and every move to another state. Otherwise a former trustee keeps a working share. After a move, the new state’s office takes over the state share. The old state destroys its token and records that it did.
 - **Who may serve as trustee.** A relative may be an abuser. A company may close or suffer a breach. The patient needs a way to replace a trustee without that trustee’s consent.
 - **What a court can order.** The trustee and the state token together form a legal path as well as a recovery path. State in advance which legal process suffices and whether the patient receives notice. Decide whether a patient may choose a trustee outside the state’s reach or decline the state share.
 - **What the vault costs.** One token for each resident means millions of devices in each state. The inventory is also a list of residents who keep an archive. Compare that with shares wrapped under keys in a hardware security module. A module costs less. It also concentrates the risk. One compromise touches every share it protects.
 
 ## Tuesday’s loss and Wednesday’s report
 
-1. The patient reports the loss to the issuer and alerts the radiology practice through its staffed loss channel. The practice suspends the affected keys and sessions, holds delivery and sends a receipt. Until the practice acknowledges the hold, a report could still go to the old key.
+1. The patient reports the loss to the issuer and the archive’s storage provider. The patient also alerts the radiology practice through its staffed loss channel. The practice suspends the affected keys and sessions, holds delivery and sends a receipt. Until the practice acknowledges the hold, a report could still go to the old key.
 2. The replacement card generates fresh keys. The recovery process binds the approved operation to that device. State-assisted recovery requires independent proofing, notice to established contacts and a challenge period. A recovery officer cannot redirect the output to another device alone.
 3. The patient restores access to the archive, verifies the inventory and rotates compromised key material. If a thief could already read old ciphertext with stolen keys, changing a directory entry cannot reverse that exposure.
 4. The practice independently verifies the new delivery key under its own recovery rules. It encrypts the signed report for that key and issues the claim disclosure separately. If it already sent the report to the old key, it can reissue the report from its retained copy.
 
-A patient who kept the [recovery card](README.md#a-recovery-floor-every-service-must-meet) can bind a new delivery key at once. Without that card, the waiting period applies. During the wait, the practice can show the report at a staffed desk or through the treating clinician. It sends nothing to a new key.
+A patient who kept the [recovery card](README.md#a-recovery-floor-every-service-must-meet) can bind a new delivery key after the short delay that the recovery card’s rules require. Without it, the longer waiting period applies. During the wait, the practice can show the report at a staffed desk or through the treating clinician. It sends nothing to a new key.
 
 Emergency care must not wait for that procedure. A patient could prepare a separate, limited emergency summary in advance, with auditable access by authorized clinicians. It may be stale or absent. Providers still need [emergency access procedures](https://www.law.cornell.edu/cfr/text/45/164.312) for the information they maintain.
 
@@ -109,7 +109,7 @@ Decide who holds the key that opens the summary. A key that any licensed clinici
 
 ## Children, incapacity and death
 
-A parent holds the shares for a child’s archive. When the young person gains independent rights, replace the root key and issue new shares to them. Name in advance who may recover an archive after the patient dies or loses capacity. Name the legal authority too. The state token must never serve as that authority by default.
+A parent or guardian holds the patient’s share for a child’s archive. A custody order can change who holds it. When the young person gains independent rights, replace the root key and issue new shares to them. Name in advance who may recover an archive after the patient dies or loses capacity. Name the legal authority too. The state token must never serve as that authority by default.
 
 ## The public-key register
 
