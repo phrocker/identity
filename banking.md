@@ -2,9 +2,11 @@
 
 [Securing identity in the United States](README.md) · Banking case study · [Healthcare case study](healthcare.md)
 
-Banking puts the proposal under pressure because a single mistake can move money irrevocably. **Custody alone conveys no spending authority.** A bank may submit an instruction or decline to process it. The account owner’s keys authorize voluntary spending. The ledger must reject a debit unless it can verify the owner’s approval of that exact payment or a valid, limited delegation.
+Banking puts the proposal under pressure because a single mistake can move money irrevocably. **Custody alone conveys no spending authority.** A bank may submit an instruction or decline to process it. The account owner’s keys authorize voluntary spending. The ledger must reject a debit unless it can verify that the owner approved that exact payment. A valid, limited delegation also suffices.
 
-The pilot uses a separate banking card with its own keys. The owner registers spending keys, joint-owner rules and an independent recovery policy with the ledger service. The bank has no administrative route to replace them. One physical card could hold isolated credentials, but losing it would interrupt both functions.
+The pilot uses a separate banking card with its own keys. The owner registers spending keys, joint-owner rules and an independent recovery policy with the ledger service. The bank has no administrative route to replace them. One physical card could hold isolated credentials. Losing it would interrupt both functions.
+
+The case study covers account transfers, mandates and read access. Card payments at merchant terminals keep their existing network rules. A merchant terminal is no trusted display.
 
 This applies [zero trust principles](https://csrc.nist.gov/pubs/sp/800/207/final) to the bank itself. A useful test gives an attacker control of the bank’s application and local records. Can the attacker make an unauthorized transfer final or silently substitute a new owner key? Either outcome fails the design.
 
@@ -25,6 +27,31 @@ flowchart TD
 
 ## Payment authority
 
+### Who can see the ledger
+
+A ledger that approves every debit sees every debit. Left unbounded, it would contradict the rule that no central service holds a list of a person's purchases.
+
+- Each bank, or a group of banks, contracts its own independent ledger operator. No national ledger exists.
+- An operator sees only the accounts of its client banks. It stores the authorization evidence and the posting. It holds no more payment detail than the bank already has.
+- The financial privacy rules that bind the bank also bind the operator.
+
+This proposal does not call for a central bank digital currency or a retail ledger run by any government. The common settlement service in the pilot is a test fixture for two simulated banks.
+
+### Debits the owner did not sign
+
+Banks post many debits that no owner approves one by one. Fees, returned deposits, error corrections and court orders are examples. If the ledger accepted them on the bank's word, a compromised bank would label a theft as a fee.
+
+Each such debit belongs to a named class with its own evidence.
+
+| Class | Evidence the ledger requires | What the ledger rejects |
+| --- | --- | --- |
+| **Fees and interest charges** | A fee schedule that the owner signed as a mandate, with a cap for each period. | A charge outside the schedule or above the cap. |
+| **Reversal of a credit** | A reference to the original credit and the reason for return. | An amount above the original credit, or a second reversal. |
+| **Error correction** | The original entry and a compensating entry that references it. | A correction with no original entry. |
+| **Compulsory order** | The order's reference and issuing authority, recorded as a legal instruction. | An order recorded as owner consent. |
+
+The owner receives notice of each one unless the law forbids it. The ledger rejects a bank debit that fits no class.
+
 ### Separate the ways an account can be used
 
 The account’s internal identifier stays inside the ledger. Payroll, read access, automatic payments and account administration each use a separate interface. Publishing a payroll address must never create a path for a withdrawal.
@@ -38,13 +65,22 @@ The account’s internal identifier stays inside the ledger. Payroll, read acces
 
 ### A $250 monthly utility mandate
 
-The card signs the utility’s verified identity, fixed destination, account, currency, expiry and a total cap of $250 per calendar month in the account’s time zone. The owner sees those terms before signing. Every processor must use the same mandate and invoice identifiers.
+The card signs:
+
+- the utility’s verified identity
+- the fixed destination
+- the account
+- the currency
+- the expiry
+- a total cap of $250 per calendar month in the account’s time zone
+
+The owner sees those terms before signing. Every processor must use the same mandate and invoice identifiers.
 
 **First bill.** The utility submits invoice 41 for $180. The ledger checks the mandate and records the invoice, amount and remaining $70 allowance in one transaction.
 
 **Retry.** The reply is lost. A second processor resubmits invoice 41. The ledger returns the original receipt. A changed amount under that invoice ID triggers a conflict. A new $100 invoice exceeds the remaining allowance and fails.
 
-**Revocation.** Once the ledger records the revocation, it refuses new collections. It releases reservations that can still be canceled and shows any irrevocably committed payment. The customer can see exactly what remains payable.
+**Revocation.** Once the ledger records the revocation, it refuses new collections. It releases reservations that it can still cancel. It shows any irrevocably committed payment. The customer can see exactly what remains payable.
 
 ### Compatibility with existing payment systems
 
@@ -73,13 +109,21 @@ Suppose the owner wants a budgeting app to refresh a household budget while the 
 
 **Interactive access.** A card tap and local PIN start a short session. The user can inspect a balance or approve a one-time disclosure. A lender that only needs proof of assets gets a dated, recipient-specific answer tied to its application.
 
-**Background access.** The recipient proves possession of its own key on each request. The service checks the active grant, version, account, expiry and rate limit. It returns only the approved fields. A request to read another account fails even if the app authenticates correctly.
+**Background access.** The recipient proves possession of its own key on each request. The service checks:
+
+- the active grant
+- the version
+- the account
+- the expiry
+- the rate limit
+
+It returns only the approved fields. A request to read another account fails even if the app authenticates correctly.
 
 [OAuth Rich Authorization Requests](https://www.rfc-editor.org/rfc/rfc9396.html) can describe separate read and payment actions. [FAPI 2.0](https://openid.net/specs/fapi-security-profile-2_0-final.html) binds access tokens to the requesting client. The ledger still has to check the transaction details and current policy.
 
 ### Replacing a lost card without closing the account
 
-A person loses a wallet containing the civil ID and the banking card. A budgeting app has an open session, a joint owner is buying groceries, and payroll arrives tomorrow. The system should contain the loss while preserving the other owner’s access and incoming wages.
+A person loses a wallet containing the civil ID and the banking card. A budgeting app has an open session. A joint owner is buying groceries. Payroll arrives tomorrow. The system should contain the loss while preserving the other owner’s access and incoming wages.
 
 ```mermaid
 flowchart TD
@@ -93,7 +137,7 @@ flowchart TD
 
 *Figure 2. A fresh view restores approved access to the same account. The old credentials remain invalid.*
 
-**Bind the new key.** A genuine replacement civil ID alone cannot authorize the change. After independent recovery, the replacement card generates a fresh key pair. The service updates the account’s key version, rejects the old key and records the recovery evidence. The owner reviews the app, scope and expiration before a new view becomes active.
+**Bind the new key.** A genuine replacement civil ID alone cannot authorize the change. After independent recovery, the replacement card generates a fresh key pair. The service updates the account’s key version and rejects the old key. It records the recovery evidence. The owner reviews the app, scope and expiration before a new view becomes active.
 
 ### Decide what survives a freeze
 
@@ -117,9 +161,17 @@ A signature shows which key approved a request. A database transaction determine
 
 ### How a debit commits
 
-Verify that the signed request binds the account, recipient, amount, currency and unique transfer ID. For a delegated payment, verify the owner’s grant and the actor’s signed request. Check the current keys, grant version and limits again at commit.
+Verify that the signed request binds:
 
-In one [serializable transaction](https://www.postgresql.org/docs/current/transaction-iso.html), check for duplicates, consume the allowance, update both balances and record the paired entries and receipt. A retry after a conflict must recheck the latest state. Corrections append compensating entries and preserve the original evidence.
+- the account
+- the recipient
+- the amount
+- the currency
+- the unique transfer ID
+
+For a delegated payment, verify the owner’s grant and the actor’s signed request. Check the current keys, grant version and limits again at commit.
+
+In one [serializable transaction](https://www.postgresql.org/docs/current/transaction-iso.html), check for duplicates and consume the allowance. In the same transaction, update both balances and record the paired entries and receipt. A retry after a conflict must recheck the latest state. Corrections append compensating entries and preserve the original evidence.
 
 ### Who needs to agree?
 
@@ -152,41 +204,13 @@ sequenceDiagram
 
 A sender that times out queries the existing transfer ID or retries it with identical terms. The service authenticates the caller before disclosing the result. Once T17 commits, the recipient can reconcile it even if its bank was offline. A request that reuses T17 with a new destination fails.
 
-If the banks operate separate ledgers, each must reserve its side and honor the same durable decision to commit or abort. A participant that loses contact keeps its reservation until it learns the outcome. A timeout alone cannot safely reverse an irrevocable transfer.
+If the banks operate separate ledgers, each must reserve its side. Each must honor the same durable decision to commit or abort. A participant that loses contact keeps its reservation until it learns the outcome. A timeout alone cannot safely reverse an irrevocable transfer.
 
 ### The boundary of the guarantee
 
-The pilot trusts the independent service to run the checks and order conflicting requests. To tolerate a compromised operator, independent validators would have to verify the evidence before finality and prevent conflicting decisions. An audit log alone can only expose an invalid entry after the fact.
+The pilot trusts the independent service to run the checks and order conflicting requests. Tolerating a compromised operator takes more. Independent validators would have to verify the evidence before finality. They would also have to prevent conflicting decisions. An audit log alone can only expose an invalid entry after the fact.
 
 Actual [interbank settlement](https://www.federalreserve.gov/paymentsystems/fednow-additional-questions-and-answers.htm) also moves value between institutions. A pilot using a single simulated asset leaves funding, finality across payment systems and the identity of the real asset issuer open.
-
-## Optional lending and the difference between cash and a claim
-
-What if customers could lend small amounts of idle cash to a bank under terms they sign in advance? The bank could pool many such loans. The ledger would track each customer’s exposure separately, even when the bank uses the funds together.
-
-### Two different balance sheets
-
-A conventional [bank deposit](https://www.bankofengland.co.uk/paper/2021/new-forms-of-digital-money) is already a claim on the bank. When a bank makes a new loan, it can record a loan asset and a matching [deposit liability](https://www.federalreserve.gov/econres/notes/feds-notes/understanding-bank-deposit-growth-during-the-covid-19-pandemic-20220603.html) for the borrower. It does not need to debit a particular saver. Requiring signatures for payments is compatible with that model.
-
-The optional lending model starts with funds held separately for the owner and backed in full. The bank requests a loan from the owner. On acceptance, cash passes to the bank and the owner receives a claim for repayment. The ledger records that exchange. Real custody arrangements must establish who owns the underlying assets and keep them separate.
-
-### An illustrative overnight loan
-
-The owner signs a policy allowing one bank to borrow up to 70% of a $100,000 opening balance, provided $30,000 remains available immediately after the draw. The bank must pledge eligible collateral, pay at least 4.5% annual interest and repay within 24 hours. Assume no other activity.
-
-| Account state | Spendable cash | Principal owed | Interest paid |
-| --- | ---: | ---: | ---: |
-| **Before the draw** | $100,000.00 | $0.00 | $0.00 |
-| **Bank draws $70,000** | $30,000.00 | $70,000.00 | $0.00 |
-| **After full repayment** | $100,008.63 | $0.00 | $8.63 |
-
-Interest uses one day at 4.5% on a 365-day basis, rounded to cents. The last row includes the interest in spendable cash. The bank records a matching borrowing obligation when it receives the funds.
-
-### What the owner can revoke
-
-The owner can stop future draws and renewals. Already borrowed principal remains due under the agreement. Early access requires a funded redemption mechanism. A missed payment leaves a claim outstanding and triggers the agreed default process.
-
-The [FDIC’s discussion of repo sweeps](https://www.fdic.gov/sites/default/files/2024-03/fil09009.pdf#page=3) offers a precedent for securing overnight funding. Before a real pilot, establish collateral valuation, custody, priority on default and loss allocation. A borrower can default. The example assumes no deposit insurance.
 
 ## Financial acceptance tests and decisions before launch
 
@@ -202,14 +226,23 @@ Use synthetic balances, two bank clients, an independent ledger service and a ph
 | **Race two signed $80 transfers against $100. Retry the winner after losing its reply.** | One transfer settles. The payer has $20, one payee receives $80, and the retry returns the same receipt. |
 | **Revoke a payment grant while an invoice is in flight.** | The order of commitment decides the result. A later debit fails. An earlier commitment remains visible. |
 | **Lose card A, recover with card C and restore the read-only view.** | After freeze confirmation, the old session and view fail even with a cached token. The joint owner retains access and payroll arrives. |
-| **Race a $70,000 draw and a $40,000 withdrawal against $100,000.** | Only one can post in full. If the withdrawal wins, a fresh draw is limited to $30,000 to preserve the cash floor. |
+| **Have the compromised bank post a $50,000 fee.** | The ledger rejects it because the signed fee schedule caps the charge. |
+| **Have the bank reverse a $200 deposit twice.** | The first reversal posts. The second fails. |
 
 ### Decisions before real funds move
 
-**Governance.** Decide who appoints validators, which failures the system can tolerate and how to contest conflicting records. Record compulsory orders under their own legal authority, separate from owner consent.
+**Governance.** Decide:
+
+- who appoints validators
+- which failures the system can tolerate
+- how to contest conflicting records
+
+Record compulsory orders under their own legal authority, separate from owner consent.
 
 **Asset and access.** Identify the issuer, who can redeem each claim and who sees unencrypted data. Switching service providers can preserve a claim on the same issuer. Changing who owes the money requires a separate arrangement.
 
 **Pilot exit criterion.** An independent reviewer can reconstruct each debit from its owner authorization, applicable policy, prior balance and final receipt. A bank’s assertion alone can never satisfy that test.
+
+An optional model in which customers lend idle cash to a bank is a separate proposal. It lives in [docs/optional-lending.md](docs/optional-lending.md).
 
 [Return to the national proposal](README.md#banking-case-study) · [Compare healthcare recovery](healthcare.md#a-physical-state-held-token)

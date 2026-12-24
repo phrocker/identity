@@ -6,7 +6,7 @@ Suppose someone publishes your Social Security number, date of birth, address an
 
 **Knowing your personal history should never be enough to act as you.**
 
-Now reverse the problem. You lose your wallet and phone in a fire. You still need to pick up a prescription, apply for assistance and prove that the accounts you had yesterday belong to you today. Any national design has to pass both tests.
+Now reverse the problem. You lose your wallet and phone in a fire. You still need to pick up a prescription and apply for assistance. You also need to prove that the accounts you had yesterday belong to you today. Any national design has to pass both tests.
 
 The United States should adopt a common standard for verifying identity and recording who authorized an action. The proposal starts with a physical card that works without a smartphone. It gives each service a separate public key and keeps records with the organizations responsible for them.
 
@@ -44,13 +44,59 @@ The goal is to make a breach less useful for impersonation. Disclosed personal i
 
 ### A physical card that works across jurisdictions
 
-A state could issue a chip card in the form of a driver’s license or nondriver ID. A person who cannot drive, loses driving privileges or lacks a smartphone must have an independent way to establish identity. The proposal adds digital capabilities beyond what it assumes of any current REAL ID.
+A state could issue a chip card in the form of a driver’s license or nondriver ID. Some people cannot drive, lose driving privileges or lack a smartphone. They must have an independent way to establish identity. The proposal adds digital capabilities beyond what it assumes of any current REAL ID.
 
-The card generates asymmetric key pairs and retains the private keys in its secure element. A PIN unlocks the card locally, with limits on failed attempts. A compatible reader or phone carries the exchange. For consequential actions, a trusted display must show the actual recipient and terms that the card will sign. A tap on an untrusted kiosk is inadequate.
+The card generates asymmetric key pairs and retains the private keys in its secure element. A PIN unlocks the card locally, with limits on failed attempts. A compatible reader or phone carries the exchange. The card has no screen, so [another device must show what it signs](#where-the-person-sees-what-they-sign).
 
-Each service gets a different public key and, where continuity is needed, a different opaque identifier. An age check can return a one-time answer without creating an account. A hospital can recognize a returning patient without learning the key that patient uses with a tax agency.
+Each service gets a different public key. A service that needs continuity also gets a different opaque identifier. An age check can return a one-time answer without creating an account. A hospital can recognize a returning patient without learning the key that patient uses with a tax agency.
 
-[NIST’s digital identity guidance](https://pages.nist.gov/800-63-4/sp800-63/dirm/) separates proofing, authentication and federation decisions. Its guidance on [pairwise identifiers](https://pages.nist.gov/800-63-4/sp800-63c/Federation/) explains why different identifiers help, and why shared names, addresses or other data can still link people across services. Germany’s [electronic ID](https://www.ausweisapp.bund.de/fuer-diensteanbieter/leitfaden/technische-hinweise) provides a working example of card-specific and service-specific pseudonyms.
+[NIST’s digital identity guidance](https://pages.nist.gov/800-63-4/sp800-63/dirm/) separates proofing, authentication and federation decisions. Its guidance on [pairwise identifiers](https://pages.nist.gov/800-63-4/sp800-63c/Federation/) explains why different identifiers help. It also explains why shared names, addresses or other data can still link people across services. Germany’s [electronic ID](https://www.ausweisapp.bund.de/fuer-diensteanbieter/leitfaden/technische-hinweise) provides a working example of card-specific and service-specific pseudonyms. That scheme authenticates a card without producing a signature that a third party can check. This matters for [the three card functions](#three-card-functions) below.
+
+### Where the person sees what they sign
+
+The card has no screen. Whatever shows the recipient and terms is part of the security boundary. A phone or kiosk that carries the exchange can show one payee and send the card another. A kiosk keypad also sees the PIN.
+
+The standard defines three ways to approve a consequential action.
+
+| Path | What shows the terms | Who it serves |
+| --- | --- | --- |
+| **Certified reader** | A reader with its own display and PIN pad, tested against the standard. It shows the exact terms it submits to the card. | People at home, in a library, clinic or agency office without a smartphone. |
+| **Personal phone** | The holder's own phone running an accredited wallet app. | People who choose it. A phone runs other software, so the standard sets lower limits for this path. |
+| **Staffed desk** | A trained employee using a certified reader that the person can see. | Anyone, including people who cannot use the other two paths. |
+
+A plain tap on a kiosk or merchant terminal can prove presence or age. It cannot approve a new payment destination, a tax filing, a mandate or a delegation.
+
+Libraries, post offices and benefit offices need certified readers before the program can claim to work without a smartphone. The pilot must report how many participants had a certified reader within reach.
+
+### Three card functions
+
+The card does three jobs with different privacy and recovery properties. The standard keeps them apart.
+
+**Authentication.** The card proves to one service that the same genuine card has returned. It uses a pseudonym specific to that service. The proof convinces that service and nobody else. Germany's eID works this way. Germany's [federal security office contrasts it with signature-based schemes](https://www.bsi.bund.de/EN/Themen/Oeffentliche-Verwaltung/Elektronische-Identitaeten/Online-Ausweisfunktion/online-ausweisfunktion.html).
+
+**Signing.** The card signs a tax return, a payment mandate or a grant. An independent reviewer must be able to verify that signature years later. A signature is linkable evidence by design. The card holds a separate signing key for each service and registers it when the person enrolls there. The signature identifies the person only to the parties that hold the record.
+
+**Receiving.** A service encrypts a report to a public key that the person gave it. The matching private key opens the report later. This key differs from a signing key in one way that matters. A signing key must never have a copy, because a copy could sign as the person. A key that opens stored records needs a recovery path, because losing the key loses the records. The [healthcare case study](healthcare.md#signing-delivery-and-recovery) works through that difference.
+
+The functions support different claims.
+
+- **Unlinkability** covers exchanges in which the service learns no identifying attribute, such as an age check.
+- **Breach resistance** covers every use. A tax agency, bank, clinic or benefit program learns a legal name and date of birth. Separate keys cannot hide that. They ensure that a key exposed at one service is useless at another. They also ensure that leaked personal data gives a verifier nothing to accept.
+
+### Cards must outlive their algorithms
+
+A state ID stays in service for years. NIST's [transition plan](https://csrc.nist.gov/pubs/ir/8547/final) deprecates current elliptic-curve and RSA signatures after 2030 and disallows them after 2035. A card issued late this decade crosses both dates.
+
+- Every credential, request and directory entry names its algorithm. No format assumes one.
+- A card whose validity extends past 2030 carries a post-quantum signature key from the day of issue.
+- Encrypted records face an earlier deadline. An attacker can copy ciphertext today and decrypt it when the algorithm fails. Report delivery and record storage use a hybrid post-quantum key exchange from the first day.
+- No standardized post-quantum scheme yet provides the unlinkable proof that authentication needs. The pilot must name the scheme it uses, the date that scheme stops being acceptable and the migration path.
+
+One supplier's flaw can affect a whole fleet. In 2017 a defect in a chip maker's key generation library [affected about 800,000 Estonian ID cards](https://ria.ee/en/news/estonia-offers-recommendations-light-eid-vulnerability). Each issuer needs at least two independent chip suppliers. It needs a way to suspend an affected batch through the directory. It also needs a rehearsed procedure to rekey or replace cards without locking holders out.
+
+### Cards and phones
+
+Airport security checkpoints [already accept mobile driver's licenses](https://www.tsa.gov/travel/frequently-asked-questions/when-will-phased-digital-id-rollout-start-which-airportsstates) from participating states. Those licenses follow the ISO/IEC 18013-5 standard. The card complements them. An issuer should create both from one proofing event. Services should accept both under the same request rules. The card must never become the lesser credential.
 
 ### Who can look up a public key?
 
@@ -80,9 +126,25 @@ sequenceDiagram
 
 *Figure 1. The issuer can be offline during a routine presentation. The directory publishes which organizations may certify which facts. It has no role in approving an individual transaction.*
 
-The service authenticates itself first. Its request names the purpose, minimum fields, intended recipient, expiration and a fresh challenge. The presentation binds the chosen claims to that recipient and challenge. A captured response must fail at a second service and on replay at the first one.
+The service authenticates itself first. Its request names:
 
-The service verifies the issuer’s signature and the holder’s proof separately. It must also check that the issuer was authorized to make that particular claim. A university can certify a degree. Its valid signature carries no authority to certify a change of legal name.
+- the purpose
+- the minimum fields
+- the intended recipient
+- the expiration
+- a fresh challenge
+
+The presentation binds the chosen claims to that recipient and challenge. A captured response must fail at a second service and on replay at the first one.
+
+The service verifies the issuer’s signature and the holder’s proof separately. It must also check that the issuer had authority to make that particular claim. A university can certify a degree. Its valid signature carries no authority to certify a change of legal name.
+
+### Registering the services that ask
+
+A card answers only a service that holds a request certificate. The certificate names the organization, the claims it may request and the purpose. An accredited registrar issues it after checking that the purpose needs those claims. A shop that sells age-restricted goods can obtain a certificate for an age threshold. It cannot obtain one for a legal name and address.
+
+The trust directory publishes registrars and revoked request certificates alongside issuers. Registration must be free and fast for small organizations. Otherwise only large institutions can pass the registrar.
+
+The card has no clock. It cannot tell that a request certificate expired last month. The certified reader or wallet app supplies a signed date from the directory. The card remembers the latest date it has seen. Request certificates stay short-lived so that a stale date exposes little.
 
 **Privacy is a protocol requirement.** A stable certificate serial, shared holder key or person-specific status URL can undo the protection of separate service keys. The pilot must test the entire presentation for correlation, including metadata. It must demonstrate how an issuer-signed claim binds to the holder without exposing the same identifying proof everywhere. Key separation alone does not establish that property.
 
@@ -94,7 +156,14 @@ The service verifies the issuer’s signature and the holder’s proof separatel
 
 A tax preparer has enough information to complete a return. That access should never become a standing right to submit future returns or change where a refund goes.
 
-The [IRS Identity Protection PIN](https://www.irs.gov/identity-theft-fraud-scams/get-an-identity-protection-pin) is an existing safeguard. In the proposed model, the taxpayer grants the preparer access to draft one return. Before filing, the taxpayer reviews the tax year, filing status, amount owed or expected refund and destination. The card signs the complete return’s digital fingerprint and those terms. The preparer submits it under their own credential.
+The [IRS Identity Protection PIN](https://www.irs.gov/identity-theft-fraud-scams/get-an-identity-protection-pin) is an existing safeguard. In the proposed model, the taxpayer grants the preparer access to draft one return. Before filing, the taxpayer reviews:
+
+- the tax year
+- the filing status
+- the amount owed or expected refund
+- the destination
+
+The card signs the complete return’s digital fingerprint and those terms. The preparer submits it under their own credential.
 
 Changing one digit in the refund destination invalidates the approval. An amendment needs a new authorization. The taxpayer receives a receipt identifying the exact version accepted. Joint filings and legally authorized representatives follow their own approval rules.
 
@@ -139,10 +208,27 @@ actions: [list, schedule, reschedule]
 valid_from: 2027-01-01T00:00:00Z
 expires_at: 2027-03-02T00:00:00Z
 allow_redelegation: false
-on_card_loss: suspend
+on_grantor_card_loss: suspend
+on_delegate_card_loss: suspend
 ```
 
-Unlisted operations are denied. The clinic verifies the grantor’s authority, the delegate’s key, the intended service, the requested action and the current grant status. Revocation blocks future use. It cannot erase information already disclosed.
+The clinic denies unlisted operations. The clinic verifies:
+
+- the grantor’s authority
+- the delegate’s key
+- the intended service
+- the requested action
+- the current grant status
+
+Revocation blocks future use. It cannot erase information already disclosed.
+
+Separate keys create an addressing problem. The patient cannot know which key the caregiver will use at the clinic before the caregiver has one. A grant therefore starts with an introduction.
+
+1. The caregiver enrolls with the clinic or presents an invitation code from the patient.
+2. The clinic shows the patient the caregiver's verified name.
+3. The patient signs the grant to the caregiver's key at that clinic.
+
+The grant states what happens when either person loses a card. In this example both events suspend it until the affected person recovers.
 
 The person should be able to see **who can do what, when they last did it and how to stop it**. A personal dashboard can assemble receipts directly from services. Its operator should have no power to grant permissions or recover accounts. Synchronizing that history must be optional because a single list of a person’s relationships is itself sensitive.
 
@@ -150,15 +236,20 @@ The person should be able to see **who can do what, when they last did it and ho
 
 ### First enrollment is the highest-risk binding
 
-A hardware card can faithfully authenticate an impostor if the first credential went to the wrong person. An issuer must validate evidence with authoritative sources, establish that the applicant is the subject of those records, check for conflicts and bind the new public keys in the applicant’s presence. Send an enrollment notice through a previously established channel when available.
+A hardware card can faithfully authenticate an impostor if the first credential went to the wrong person. An issuer must validate evidence with authoritative sources and establish that the applicant is the subject of those records. The issuer must also check for conflicts and bind the new public keys in the applicant’s presence. Send an enrollment notice through a previously established channel when available.
 
-People with changed names, inconsistent records, no stable address or few standard documents need a staffed exception process. [NIST’s identity proofing guidance](https://pages.nist.gov/800-63-4/sp800-63a.html) describes trained trusted referees. [Login.gov’s in-person option](https://www.login.gov/help/verify-your-identity/verify-your-identity-in-person/) is a precedent for using a physical service network. A broader program would also need accessible readers, interpreters, free enrollment and replacement options, and a route that works without email or a personal phone.
+People with changed names, inconsistent records, no stable address or few standard documents need a staffed exception process. [NIST’s identity proofing guidance](https://pages.nist.gov/800-63-4/sp800-63a.html) describes trained trusted referees. [Login.gov’s in-person option](https://www.login.gov/help/verify-your-identity/verify-your-identity-in-person/) is a precedent for using a physical service network. A broader program would also need:
 
-An apparent duplicate is a reason to investigate. It must never automatically merge two people’s records or lock both people out. The reviewer should record the evidence, give the affected person a safe way to challenge the match and correct downstream records when a decision changes.
+- accessible readers
+- interpreters
+- free enrollment and replacement options
+- a route that works without email or a personal phone
+
+An apparent duplicate is a reason to investigate. It must never automatically merge two people’s records or lock both people out. The reviewer should record the evidence. The reviewer should give the affected person a safe way to challenge the match. The reviewer should correct downstream records when a decision changes.
 
 ### How authority changes over a lifetime
 
-A child should never have to share a parent’s credential. A guardian acts under their own key, with evidence of the relationship and the scope the service recognizes. When guardianship changes, the service reviews that authority. As the young person gains independent rights, the service gives them control of the existing record and retires permissions that no longer apply.
+A child should never have to share a parent’s credential. A guardian acts under their own key, with evidence of the relationship and the scope the service recognizes. When guardianship changes, the service reviews that authority. As the young person gains independent rights, the service gives them control of the existing record. The service also retires permissions that no longer apply.
 
 On incapacity or death, a recognized representative acts as themselves. The service checks the evidence, permitted actions and effective dates. Nobody inherits the individual’s private key. A report of death that conflicts with other evidence triggers review and a correction route before irreversible action.
 
@@ -166,24 +257,47 @@ These distinctions apply to immigration and residency as well. Proof of identity
 
 ### Losing a wallet and phone together
 
-1. **Contain the loss.** A staffed desk or previously enrolled backup can request suspension. A reporting channel cannot set a new PIN, install a key or change the notification address. Give the person a receipt and a safe route to contest a malicious freeze.
-2. **Replace the credential.** Use a separately stored recovery key or repeat proofing under the issuer’s published recovery rules. A fresh card generates fresh keys. Notify established contacts, with safe alternatives for people facing abuse.
-3. **Recover each relationship.** A service verifies its own prior binding and recovery policy. A replacement civil ID provides evidence. It cannot silently inherit a patient portal, a benefit claim, an employment role or a spending key.
+1. **Contain the loss.** The recovery card, a previously enrolled backup or a staffed desk can suspend the lost card. A caller who knows only personal details can place a hold on new high-risk changes. That hold cannot disable the card's existing uses. Otherwise a leaked database would let a stranger freeze millions of people. A reporting channel cannot set a new PIN, install a key or change the notification address. Give the person a receipt and a safe route to contest a malicious freeze.
+2. **Replace the credential.** Use the recovery card or repeat proofing under the issuer’s published recovery rules. A fresh card generates fresh keys. Notify established contacts, with safe alternatives for people facing abuse.
+3. **Recover each relationship.** A service verifies its own prior binding and recovery policy. A replacement civil ID provides evidence. It cannot silently inherit a patient portal, a benefit claim, an employment role or a spending key. The [recovery floor](#a-recovery-floor-every-service-must-meet) states what else the service needs.
 4. **Reapprove sensitive grants.** Show what survived, what was suspended and what expired. A person with no remaining keys needs independent review, a decision deadline and an appeal. Essential services need a documented way to continue while a dispute is open.
 
-There is a real tradeoff. Without a national registry of accounts, the issuer cannot instantly terminate every independent session. Use signed batch updates for credential status and direct revocation for local grants. Let users keep a private recovery list. Publish the worst-case delay for each operation. When status is too old, defer a high-risk change and offer assisted review. Never display “all accounts secured” without acknowledgments from the services concerned.
+A real tradeoff exists. Without a national registry of accounts, the issuer cannot instantly terminate every independent session. Use signed batch updates for credential status and direct revocation for local grants. Let users keep a private recovery list. Publish the worst-case delay for each operation. When status is too old, defer a high-risk change and offer assisted review. Never display “all accounts secured” without acknowledgments from the services concerned.
 
 [NIST’s authenticator lifecycle guidance](https://pages.nist.gov/800-63-4/sp800-63b/events/) informs enrollment of backup authenticators, loss reporting and recovery. The policy for relinking a service remains a separate decision.
 
+### A recovery floor every service must meet
+
+The two opening tests pull against each other here. A fire victim holds a genuine replacement ID. So does a fraudster who deceived or bribed a clerk. A service cannot tell them apart from the ID alone. If each service invents its own answer, every program inherits the weakest one.
+
+The standard sets a floor.
+
+1. **Issue two cards at enrollment.** The second is a recovery card that the person stores apart from the first. It can suspend the lost card and enroll a replacement. It cannot approve everyday actions, so a thief gains little from it.
+2. **Without either card, require time and notice.** A service binds a new high-risk key only after three things. The issuer supplies a replacement credential. The service confirms its own evidence from the earlier relationship. A published waiting period passes. During the wait the service notifies every contact on record. Any enrolled key or joint owner can cancel the change.
+3. **Require two institutions.** The issuer and the service each approve. Neither can rebind a person alone, so one corrupt clerk is insufficient.
+4. **Keep essential access during the wait.** The replacement credential is enough to collect a prescription, receive a benefit at the existing destination and read records. Changing a destination, adding a delegate and moving money wait.
+
+Recovery is always a power that institutions hold. The design ensures that no single institution holds it. The pilot must measure both opening tests against the same policy. It reports how often an impostor succeeds and how long a real victim waits.
+
 ### Recovering encrypted records
 
-You can regain access to a patient portal and still be unable to read ten years of encrypted records. The keys needed to open those records must have a recovery path before the loss. Restoring them must never reactivate an old signing key, change where a clinic sends new reports or reinstate a revoked grant.
+You can regain access to a patient portal and still be unable to read ten years of encrypted records. The keys needed to open those records must have a recovery path before the loss. Restoring them must never reactivate an old signing key, change where a clinic sends new reports or reinstate a revoked grant. The [recovery floor](#a-recovery-floor-every-service-must-meet) governs new keys. It restores no old ones.
 
 One option is a [physical token held by the state](healthcare.md#a-physical-state-held-token). It stays available for recovery, with no power to open the archive on its own. If the state and a trustee can recover the archive together, they could also collude. Requiring a patient-held secret prevents those two parties from acting alone, but losing the last copy of that secret could make the archive unreadable forever.
 
+### Renewing a card or moving to another state
+
+Keys never leave the card. Every renewal and every move to a new issuer therefore ends one set of keys and starts another. That happens to every cardholder every few years, far more often than a loss.
+
+- **Keep the old card as a bridge.** After replacement, the old card remains valid for one purpose during a fixed grace period. It can introduce its successor to each service. It cannot approve new high-risk actions.
+- **Return the old card to the holder.** Many states collect the old license when they issue a new one. The issuer should void it visibly for driving and hand it back.
+- **Publish the right status.** The directory marks the old card as superseded. A revoked card signals loss or fraud. Services treat it differently.
+- **Fall back to the floor.** A service that the holder does not visit during the grace period uses the recovery floor.
+- **Stagger the recovery card.** It renews on its own schedule so that both cards never expire together.
+
 ### Correcting a record without losing a life history
 
-A resident moves from Maryland to another state and changes their last name. A new address or credential must not create a second benefits history, another medical chart or a new credit identity. The resident can link the old and new relationship keys while both work. After a loss, the service uses its recovery process instead.
+A resident moves from Maryland to another state and changes their last name. A new address or credential must not create a second benefits history, another medical chart or a new credit identity. The resident links the old and new relationship keys during the [grace period](#renewing-a-card-or-moving-to-another-state). After a loss, the service uses the recovery floor instead.
 
 The source agency corrects the disputed fact. It issues updated evidence and a correction receipt. The resident can present that evidence selectively to affected services. Each service must explain how it resolved the mismatch and offer a human appeal. Bulk propagation of sensitive changes could expose a protected address or former name.
 
@@ -199,16 +313,41 @@ The proposed federation would recognize qualified federal, state, territorial an
 | Accredit and suspend issuers | A separately governed oversight body with independent audit | Limit accreditation to named types of facts. Require multiple approvals for changes to the trust directory. |
 | Maintain source records and correct errors | The agency, school, employer, court or licensing body responsible for each fact | Provide evidence of corrections and a path to appeal. |
 | Publish issuer keys and scope | Multiple independent operators distributing the same signed directory | Publish institutions and key status. Exclude resident identifiers and transaction histories. |
+| Register services and limit what each may request | Accredited registrars under the oversight body | Issue short-lived request certificates for a stated purpose. Publish refusals in aggregate and offer an appeal. |
+| Supply cards, chips and certified readers | At least two independent suppliers for each issuer | Pass public conformance tests. Report defects to the oversight body. Support suspension and rekeying of an affected batch. |
 | Decide a request | The service responsible for the resource | Verify all required evidence, retain a minimal receipt and identify the decision maker. |
 | Review abuse and denials | Independent reviewers with powers defined by the program | Investigate wrongful issuance, exclusion and misuse. Publish aggregate outcomes. |
 
 [AAMVA’s Digital Trust Service](https://www.aamva.org/identity/mobile-driver-license-digital-trust-service) illustrates how verifiers can obtain public keys for recognized mobile license issuers. Its [State-to-State Verification Service](https://www.aamva.org/technology/systems/driver-licensing-systems/state-to-state-verification-service-%28s2s%29) illustrates a different job, checking for an existing credential. Keep enrollment checks separate from day-to-day use. A program that must prevent duplicate benefits needs its own lawful matching process and error review.
 
-A compromised issuer could produce convincing false evidence. Publish signed suspension notices, restrict the affected issuer and credential types, and investigate the affected issuance period. Preserve independent relationships while they are reviewed. An issuer outage or dispute must never function as a nationwide switch that disables a person’s life.
+A compromised issuer could produce convincing false evidence. Publish signed suspension notices, restrict the affected issuer and credential types, and investigate the affected issuance period. Preserve independent relationships during the review. An issuer outage or dispute must never function as a nationwide switch that disables a person’s life.
+
+### Close the side doors
+
+A card protects only the channels that require it. Suppose a tax agency still accepts a return that quotes last year's income. An impostor will file that way.
+
+Existing channels stay open during the trial. Each participating service must also offer a lock. Once a person turns it on, the service refuses high-risk actions on that record through any channel that skips the card. The IRS Identity Protection PIN is a precedent. Phone support and in-person desks honor the same lock. A locked record depends on recovery, so the recovery floor applies.
+
+### When the real cardholder is deceived
+
+Stronger authentication moves fraud toward the real person. A caller poses as a bank's fraud team and coaches the victim to approve a transfer. The card signs faithfully.
+
+- The display shows the recipient's verified legal name from its request certificate. A label that the sender chose is insufficient.
+- A service may delay the first use of a new payment destination or delegate. It must tell the person about the delay in advance.
+- Services keep their own fraud monitoring. A valid signature is no reason to switch it off.
+- The acceptance tests include a coached victim.
+
+### A signature is evidence
+
+A valid signature shows that someone used the card and PIN. It cannot show that the person understood the terms, acted freely or saw an honest display.
+
+In a dispute, the institution bears the burden of showing that the person authorized the action. The signature is one piece of that evidence. Existing consumer protections for unauthorized transfers continue to apply. Without this rule, the program would move fraud losses onto the people least able to prove what they did not do.
 
 ### What to build first
 
 Begin with a voluntary trial using synthetic records, two independent issuing jurisdictions and services operated by different organizations. Demonstrate an age check, a change to a benefit destination, a caregiver grant and recovery after a move. Then test a medical claim and a bank payment with the same lost-card scenario. Keep existing service channels available during evaluation.
+
+Synthetic records test the protocol. They cannot test proofing, exceptions or recovery, where people decide. A second phase must use trained staff at real desks. Independent testers pose as applicants with forged, inconsistent and missing documents.
 
 | Test | Required result |
 | --- | --- |
@@ -218,15 +357,55 @@ Begin with a voluntary trial using synthetic records, two independent issuing ju
 | A fraudster has a full identity dossier and a genuine replacement ID. | No existing service binds a new high-risk key on that evidence alone. |
 | A preparer edits the refund destination after approval. | The altered return fails verification. The original approval cannot be reused. |
 | A caregiver’s grant expires during an open session. | The clinic checks again before the next protected action and refuses it. |
-| A directory supplies a different key for a pending report. | The practice holds delivery until it verifies the recipient key through its existing relationship or recovery process. |
-| An insurer exposes its entire claim system. | For the test patient, the breach reveals only the authorized claim material. The insurer’s keys cannot open the patient’s archive. |
-| A bank submits a debit using a budgeting app’s read permission. | The ledger refuses the debit and leaves the balance unchanged. |
 | Two residents are matched incorrectly. | Neither history merges automatically. Both residents can seek review and correction. |
 | A resident lacks a phone, fixed address or standard evidence. | A staffed path can reach a decision, explain a denial and accept an appeal without requiring a new online account. |
+| A compromised phone shows one payee and submits another. | The certified reader shows the submitted terms. The phone path stays within its lower limits. |
+| A service requests a legal name under an age-check certificate. | The card refuses the request. |
+| A caller with a leaked dossier asks to suspend 10,000 cards. | No card stops working. Each record gets a hold on new high-risk changes, and each holder receives notice. |
+| A person with no card and a genuine replacement ID asks a service to bind a new high-risk key. | The service applies the waiting period and notices. An enrolled key can cancel the request. |
+| A superseded card introduces its successor, then tries to change a benefit destination. | The introduction succeeds. The change fails. |
+| A caller coaches a real cardholder to approve a transfer to a new recipient. | The display shows the recipient's verified name. The service applies its published delay. |
+| A chip supplier discloses a key generation flaw. | The issuer suspends the affected batch through the directory. Holders rekey or replace cards without losing any service relationship. |
+| A directory supplies a different key for a pending report. | The practice holds delivery until it verifies the recipient key through its existing relationship or recovery process. |
+| An insurer exposes its entire claim system. | For the test patient, the breach reveals only the authorized claim material. That material still names the diagnosis and procedure on each claim. The insurer’s keys cannot open the patient’s archive. |
+| A bank submits a debit using a budgeting app’s read permission. | The ledger refuses the debit and leaves the balance unchanged. |
 
-Measure false acceptance and wrongful rejection separately. Report recovery time, failed applications, appeal outcomes, revocation delay and the number of personal fields shared per operation. Compare assisted and digital channels. Set thresholds before expanding the trial and publish the results without individual activity records.
+Measure false acceptance and wrongful rejection separately. Report:
 
-National adoption depends on decisions about funding, liability for fraudulent issuance, retention limits, lawful exceptions, access for minors and estates, and independent review. A standard cannot settle those questions on its own. Participation should never become a requirement for anonymous or low-risk activities that have no legitimate identity requirement.
+- recovery time
+- failed applications
+- appeal outcomes
+- revocation delay
+- the number of personal fields shared per operation
+
+Compare assisted and digital channels. Set thresholds before expanding the trial and publish the results without individual activity records.
+
+### Numbers the pilot must publish
+
+A requirement without a number cannot fail. The trial publishes each value below before enrollment starts. The starting values are proposals for reviewers to challenge.
+
+| Quantity | Starting proposal |
+| --- | --- |
+| Oldest credential status that a service may accept for a high-risk change | 24 hours |
+| Oldest credential status that a service may accept for a routine check | 7 days |
+| Waiting period before a high-risk rebind without any card | 7 days |
+| Grace period for a superseded card | 12 months |
+| Ceilings for false acceptance and wrongful rejection at enrollment and at recovery | Set by the oversight body before the trial |
+| Cost per card, recovery card and certified reader | Measured in the trial |
+| Share of participants with a certified reader within reach | Measured in the trial |
+
+National adoption depends on decisions about:
+
+- funding
+- liability for fraudulent issuance
+- retention limits
+- lawful exceptions
+- access for minors and estates
+- independent review
+
+A standard cannot settle those questions on its own. Participation should never become a requirement for anonymous or low-risk activities that have no legitimate identity requirement.
+
+Age checks carry a specific risk. Laws that require age verification for websites could turn a voluntary card into a condition of reading the internet. The standard permits an age proof only as an unlinkable answer that creates no account. A service may not retain it. No rule in the standard may make the card the only acceptable proof of age.
 
 ## Healthcare case study
 
@@ -242,9 +421,11 @@ A wallet disappears while a budgeting app is connected, a joint owner is buying 
 
 ## Questions for public review
 
-- How should a resident recover access after losing every device and document when the issuing agency is also the subject of a dispute?
+- A resident has lost every device and document, and the issuing agency is also the subject of a dispute. How should that resident recover access?
+- Who should accredit the registrars that decide what a service may request? How does a refused service appeal?
+- How long should a person with no card wait before a high-risk rebind, and who may shorten that wait?
+- Which secure display can a person without a smartphone reach? Who pays for it?
 - Should a state office and an independent trustee be able to restore encrypted records together if the owner has lost every recovery secret?
-- Which institutions should be allowed to request a full legal identity when a narrower claim would answer their question?
 - What evidence would convince an independent reviewer that routine use cannot be tracked across services?
 
-The strongest test of a national identity system is whether a person can keep using essential services, correct a mistake and regain control after a breach without giving any one institution the power to impersonate them.
+The strongest test of a national identity system is what happens after a breach. Can a person keep using essential services, correct a mistake and regain control? Can they do it without giving any one institution the power to impersonate them?
