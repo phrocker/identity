@@ -1,6 +1,6 @@
 # Who can authorize a payment?
 
-[Securing identity in the United States](README.md) · Banking case study · [Healthcare case study](healthcare.md)
+[Securing identity in the United States](README.md) · Banking case study · [Healthcare case study](healthcare.md) · [Telecom case study](telecom.md)
 
 Banking puts the proposal under pressure because a single mistake can move money irrevocably. **Custody alone conveys no spending authority.** A bank may submit an instruction or decline to process it. The account owner’s keys authorize voluntary spending. The ledger must reject a debit unless it can verify that the owner approved that exact payment. A valid, limited delegation also suffices.
 

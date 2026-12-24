@@ -1,6 +1,6 @@
 # Who can unlock a lifetime of health records?
 
-[Securing identity in the United States](README.md) · Healthcare case study · [Banking case study](banking.md)
+[Securing identity in the United States](README.md) · Healthcare case study · [Banking case study](banking.md) · [Telecom case study](telecom.md)
 
 A patient has an MRI on Monday, loses a wallet on Tuesday and receives the radiologist’s report on Wednesday. The insurer needs enough information to process the claim. The patient needs the new report and ten years of prior records. A thief has the original card. A state office can issue a replacement.
 

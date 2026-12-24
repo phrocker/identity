@@ -14,7 +14,9 @@ The United States should adopt a common standard for verifying identity and reco
 
 [Identity model](#the-identity-model) · [Everyday uses](#everyday-uses) · [Recovery](#recovery) · [National rollout](#national-rollout) · [Questions for review](#questions-for-public-review)
 
-**Case studies** · [Healthcare](healthcare.md) · [Banking](banking.md)
+**Case studies** · [Healthcare](healthcare.md) · [Banking](banking.md) · [Telecom](telecom.md) · [Propose one](case-study-template.md)
+
+**Objections** · [The case against this proposal](objections.md)
 
 ## The identity model
 
@@ -189,7 +191,7 @@ The same distinction matters for clinicians. A physician can retain an active st
 
 | Situation | Minimum evidence or approval | What stays separate |
 | --- | --- | --- |
-| A carrier receives a SIM replacement or number transfer request | Proof from a previously enrolled key bound to the line and requested change, or independent recovery. | The newly activated number cannot vouch for the recovery that activated it. |
+| A carrier receives a SIM replacement or number transfer request | Proof from a previously enrolled key bound to the line and requested change, or independent recovery. | The newly activated number cannot vouch for the recovery that activated it. See the [telecom case study](telecom.md). |
 | A new employee joins an organization | Verified qualifications and the evidence required for onboarding. | Payroll routing, benefits enrollment and production access each need their own approval. |
 | A parent designates a school pickup contact | A school-verified relationship plus a grant naming the child, contact and dates. | Pickup authority gives no right to grades, health information or custody changes. |
 | A resident proves age | A signed yes-or-no answer for the required threshold, where accepted. | No birth date, home address or persistent account is needed for that check. |
@@ -240,6 +242,8 @@ The person should be able to see **who can do what, when they last did it and ho
 
 A hardware card can faithfully authenticate an impostor if the first credential went to the wrong person. An issuer must validate evidence with authoritative sources and establish that the applicant is the subject of those records. The issuer must also check for conflicts and bind the new public keys in the applicant’s presence. Send an enrollment notice through a previously established channel when available.
 
+The issuer keeps an enrollment record. It holds the evidence the issuer checked, a photograph taken at the desk and the name of the staff member who approved. The issuer keeps it for a published period. It discloses the record only to the applicant, to the [body that answers for a wrongful issuance](#who-answers-for-a-wrongful-issuance) and to a court.
+
 People with changed names, inconsistent records, no stable address or few standard documents need a staffed exception process. [NIST’s identity proofing guidance](https://pages.nist.gov/800-63-4/sp800-63a.html) describes trained trusted referees. [Login.gov’s in-person option](https://www.login.gov/help/verify-your-identity/verify-your-identity-in-person/) is a precedent for using a physical service network. A broader program would also need:
 
 - accessible readers
@@ -277,7 +281,7 @@ The two opening tests pull against each other here. A fire victim holds a genuin
 The standard sets a floor.
 
 1. **Issue two cards at enrollment.** The second is a recovery card that the person stores apart from the first. It can suspend the lost card and enroll a replacement. It cannot approve everyday actions. The rules for that card follow this list.
-2. **Without either card, require time and notice.** A service binds a new high-risk key only after three things. The issuer supplies a replacement credential. The service confirms its own evidence from the earlier relationship. A published waiting period passes. During the wait the service notifies every contact on record. Any enrolled key can object unless the service has suspended it. So can a joint owner. An objection sends the request to staffed review. It cannot end the request, or an abusive joint owner could block recovery forever.
+2. **Without either card, require time and notice.** A service binds a new high-risk key only after three things. The issuer supplies a replacement credential. The service confirms its own evidence from the earlier relationship. A published waiting period passes. During the wait the service notifies every contact on record. It uses at least two kinds of channel, and one of them is not a phone number. A [hijacked number](telecom.md#notices-that-a-hijacked-number-cannot-swallow) would otherwise swallow the notice. Any enrolled key can object unless the service has suspended it. So can a joint owner. An objection sends the request to staffed review. It cannot end the request, or an abusive joint owner could block recovery forever.
 3. **Require two institutions.** The issuer and the service each approve. Neither can rebind a person alone, so one corrupt clerk is insufficient.
 4. **Keep essential access during the wait.** The replacement credential is enough to collect a prescription, receive a benefit at the existing destination and read records. Changing a destination, adding a delegate and moving money wait.
 
@@ -330,10 +334,38 @@ The proposed federation would recognize qualified federal, state, territorial an
 | Supply cards, chips and certified readers | At least two independent suppliers for each issuer | Pass public conformance tests. Report defects to the oversight body. Support suspension and rekeying of an affected batch. |
 | Decide a request | The service responsible for the resource | Verify all required evidence, retain a minimal receipt and identify the decision maker. |
 | Review abuse and denials | Independent reviewers with powers defined by the program | Investigate wrongful issuance, exclusion and misuse. Publish aggregate outcomes. |
+| Answer for a wrongful issuance | One federal body, with the Social Security Administration and the Federal Trade Commission as candidates | Repair the victim first, then recover from the issuer at fault. Keep claim files only. |
 
 [AAMVA’s Digital Trust Service](https://www.aamva.org/identity/mobile-driver-license-digital-trust-service) illustrates how verifiers can obtain public keys for recognized mobile license issuers. Its [State-to-State Verification Service](https://www.aamva.org/technology/systems/driver-licensing-systems/state-to-state-verification-service-%28s2s%29) illustrates a different job, checking for an existing credential. Keep enrollment checks separate from day-to-day use. A program that must prevent duplicate benefits needs its own lawful matching process and error review.
 
 A compromised issuer could produce convincing false evidence. Publish signed suspension notices, restrict the affected issuer and credential types, and investigate the affected issuance period. Preserve independent relationships during the review. An issuer outage or dispute must never function as a nationwide switch that disables a person’s life.
+
+### Who answers for a wrongful issuance
+
+An issuer will sometimes give a card to the wrong person. The victim then faces an impostor who holds a genuine credential. Today that victim would argue with one state agency and with every service the impostor reached.
+
+The proposal gives that duty to one federal body. A victim in any state files once.
+
+1. **Hear the claim.** The body accepts it in an office, by mail or online. It examines the issuer’s enrollment record and decides within a published time. A false claim is fraud against the body.
+2. **Repair first.** The body issues a signed finding of wrongful issuance. The person presents it to each affected service. The service reviews what the impostor did under that credential and reverses it. The body pays documented losses up to a published limit.
+3. **Recover the cost.** The issuer at fault repays the body. Issuers accept that duty as a condition of accreditation. A service that skipped the recovery floor repays its share. A service that followed the floor can claim its own loss through the same body.
+4. **Report.** The body publishes counts by issuer. The oversight body uses them when it renews an accreditation.
+
+The scope is narrow. It covers a card that an issuer gave to the wrong person. A validly issued card that someone stole is a dispute under [A signature is evidence](#a-signature-is-evidence).
+
+Two agencies are candidates.
+
+| Candidate | For | Against |
+| --- | --- | --- |
+| **Social Security Administration** | It issues the number this proposal retires as proof of identity. It already [verifies records for lenders](https://www.ssa.gov/dataexchange/eCBSV/) with the holder’s consent. It runs [about 1,200 field offices](https://www.ssa.gov/policy/docs/statcomps/supplement/2024/2f1-2f3.html). | Its field offices have lost staff, and it [plans far fewer visits](https://www.nextgov.com/digital-government/2025/12/social-security-wants-about-15-million-fewer-visits-its-field-offices/409850). It has no authority over state issuers. Placing it at the center could look like a national ID run by one agency. |
+| **Federal Trade Commission** | Its [IdentityTheft.gov](https://www.consumer.ftc.gov/consumer-alerts/2022/02/stolen-identity-get-help-identitytheftgov) already gives victims of identity theft one place to report and a recovery plan. | It has no local offices and no fund to pay claims. |
+
+Four conditions apply to either choice.
+
+- **A statute.** Congress must fund the office, permit these claims and authorize recovery from issuers.
+- **Its own staff.** The office needs funded staff of its own. If the chosen agency cannot provide them, the duty moves to another federal body. It never falls back on the victim.
+- **Independence.** The body that pays claims must not judge its own work. If it also runs the federal enrollment option, a separate board decides claims against that option.
+- **No registry.** The body keeps claim files. It holds no list of cardholders and no record of where anyone uses a card.
 
 ### Close the side doors
 
@@ -386,6 +418,8 @@ Synthetic records test the protocol. They cannot test proofing, exceptions or re
 | A directory supplies a different key for a pending report. | The practice holds delivery until it verifies the recipient key through its existing relationship or recovery process. |
 | An insurer exposes its entire claim system. | For the test patient, the breach reveals only the authorized claim material. That material still names the diagnosis and procedure on each claim. The insurer’s keys cannot open the patient’s archive. |
 | A bank submits a debit using a budgeting app’s read permission. | The ledger refuses the debit and leaves the balance unchanged. |
+| An issuer gives a card to an impostor. The victim files one claim. | The federal body issues a signed finding. Each affected service reverses the impostor’s actions. The issuer repays the body. |
+| A wrongly moved phone number receives a recovery notice. | The owner still receives the notice through a second channel. The waiting period does not start on a phone notice alone. |
 
 Measure false acceptance and wrongful rejection separately. Report:
 
@@ -410,6 +444,8 @@ A requirement without a number cannot fail. The trial publishes each value below
 | Delay before a recovery card can enroll a replacement | 72 hours |
 | Life of an unconfirmed hold | 72 hours |
 | Grace period for a superseded card | 12 months |
+| Time for a carrier to reverse a line move that has no signed proof | 24 hours |
+| Period a carrier marks a line as recently changed | 30 days |
 | Ceilings for false acceptance and wrongful rejection at enrollment and at recovery | Set by the oversight body before the trial |
 | Cost per card, recovery card and certified reader | Measured in the trial |
 | Share of participants with a certified reader within reach | Measured in the trial |
@@ -417,13 +453,15 @@ A requirement without a number cannot fail. The trial publishes each value below
 National adoption depends on decisions about:
 
 - funding
-- liability for fraudulent issuance
+- the statute and funding for the [remedy office](#who-answers-for-a-wrongful-issuance)
 - retention limits
 - lawful exceptions
 - access for minors and estates
 - independent review
 
 A standard cannot settle those questions on its own. Participation should never become a requirement for anonymous or low-risk activities that have no legitimate identity requirement.
+
+Voting is out of scope. Ballot secrecy and voter eligibility raise different problems. This proposal offers no answer to them.
 
 Age checks carry a specific risk. Laws that require age verification for websites could turn a voluntary card into a condition of reading the internet. The standard permits an age proof only as an unlinkable answer that creates no account. A service may not retain it. No rule in the standard may make the card the only acceptable proof of age.
 
@@ -439,6 +477,12 @@ A wallet disappears while a budgeting app is connected, a joint owner is buying 
 
 [Who can authorize a payment?](banking.md)
 
+## Telecom case study
+
+A phone number receives the notices that protect every other recovery. A store employee or a transfer request can move it. The carrier needs to protect the line, and every other service needs to stop treating a number as proof.
+
+[Who controls your phone number?](telecom.md)
+
 ## Questions for public review
 
 - A resident has lost every device and document, and the issuing agency is also the subject of a dispute. How should that resident recover access?
@@ -446,6 +490,7 @@ A wallet disappears while a budgeting app is connected, a joint owner is buying 
 - How long should a person with no card wait before a high-risk rebind, and who may shorten that wait?
 - Which secure display can a person without a smartphone reach? Who pays for it?
 - Should a state office and an independent trustee be able to restore encrypted records together if the owner has lost every recovery secret?
+- Which federal body should answer for a wrongful issuance, and can it staff that duty?
 - What evidence would convince an independent reviewer that routine use cannot be tracked across services?
 
 The strongest test of a national identity system is what happens after a breach. Can a person keep using essential services, correct a mistake and regain control? Can they do it without giving any one institution the power to impersonate them?
