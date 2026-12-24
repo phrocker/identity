@@ -91,7 +91,7 @@ One supplier's flaw can affect a whole fleet. In 2017 a defect in a chip maker's
 
 ### Cards and phones
 
-Mobile driver's licenses built on ISO/IEC 18013-5 are [already accepted at TSA checkpoints](https://www.tsa.gov/travel/frequently-asked-questions/when-will-phased-digital-id-rollout-start-which-airportsstates) for participating states. The card complements them. An issuer should create both from one proofing event, and services should accept both under the same request rules. The card must never become the lesser credential.
+Mobile driver's licenses built on ISO/IEC 18013-5 are [already accepted at TSA checkpoints](https://www.tsa.gov/travel/frequently-asked-questions/when-will-phased-digital-id-rollout-start-which-airportsstates) for participating states. The card complements them. An issuer should create both from one proofing event. Services should accept both under the same request rules. The card must never become the lesser credential.
 
 ### What crosses the network
 
@@ -123,7 +123,7 @@ A card answers only a service that holds a request certificate. The certificate 
 
 The trust directory publishes registrars and revoked request certificates alongside issuers. Registration must be free and fast for small organizations. Otherwise only large institutions can pass the registrar.
 
-The card has no clock. It cannot tell that a request certificate expired last month. The certified reader or wallet app supplies a signed date from the directory, and the card remembers the latest date it has seen. Request certificates stay short-lived so that a stale date exposes little.
+The card has no clock. It cannot tell that a request certificate expired last month. The certified reader or wallet app supplies a signed date from the directory. The card remembers the latest date it has seen. Request certificates stay short-lived so that a stale date exposes little.
 
 **Privacy is a protocol requirement.** A stable certificate serial, shared holder key or person-specific status URL can undo the protection of separate service keys. The pilot must test the entire presentation for correlation, including metadata. It must demonstrate how an issuer-signed claim binds to the holder without exposing the same identifying proof everywhere. Key separation alone does not establish that property.
 
@@ -242,7 +242,7 @@ Keys never leave the card. Every renewal and every move to a new issuer therefor
 
 - **Keep the old card as a bridge.** After replacement, the old card remains valid for one purpose during a fixed grace period. It can introduce its successor to each service. It cannot approve new high-risk actions.
 - **Return the old card to the holder.** Many states collect the old license when they issue a new one. The issuer should void it visibly for driving and hand it back.
-- **Publish the right status.** The directory marks the old card as superseded. A revoked card signals loss or fraud, and services treat it differently.
+- **Publish the right status.** The directory marks the old card as superseded. A revoked card signals loss or fraud. Services treat it differently.
 - **Fall back to the floor.** A service that the holder does not visit during the grace period uses the recovery floor.
 - **Stagger the recovery card.** It renews on its own schedule so that both cards never expire together.
 
@@ -342,7 +342,7 @@ Age checks carry a specific risk. Laws that require age verification for website
 
 Banking puts the proposal under pressure because a single mistake can move money irrevocably. **Custody alone conveys no spending authority.** A bank may submit an instruction or decline to process it. The account owner’s keys authorize voluntary spending. The ledger must reject a debit unless it can verify the owner’s approval of that exact payment or a valid, limited delegation.
 
-The pilot uses a separate banking card with its own keys. The owner registers spending keys, joint-owner rules and an independent recovery policy with the ledger service. The bank has no administrative route to replace them. One physical card could hold isolated credentials, but losing it would interrupt both functions.
+The pilot uses a separate banking card with its own keys. The owner registers spending keys, joint-owner rules and an independent recovery policy with the ledger service. The bank has no administrative route to replace them. One physical card could hold isolated credentials. Losing it would interrupt both functions.
 
 The case study covers account transfers, mandates and read access. Card payments at merchant terminals keep their existing network rules. A merchant terminal is no trusted display.
 
@@ -369,7 +369,7 @@ A ledger that approves every debit sees every debit. Left unbounded, it would co
 
 - Each bank, or a group of banks, contracts its own independent ledger operator. There is no national ledger.
 - An operator sees only the accounts of its client banks. It stores the authorization evidence and the posting. It holds no more payment detail than the bank already has.
-- The operator is bound by the financial privacy rules that bind the bank.
+- The financial privacy rules that bind the bank also bind the operator.
 
 This proposal does not call for a central bank digital currency or a retail ledger run by any government. The common settlement service in the pilot is a test fixture for two simulated banks.
 
@@ -443,7 +443,7 @@ Suppose the owner wants a budgeting app to refresh a household budget while the 
 
 ### Replacing a lost card without closing the account
 
-A person loses a wallet containing the civil ID and the banking card. A budgeting app has an open session, a joint owner is buying groceries, and payroll arrives tomorrow. The system should contain the loss while preserving the other owner’s access and incoming wages.
+A person loses a wallet containing the civil ID and the banking card. A budgeting app has an open session. A joint owner is buying groceries. Payroll arrives tomorrow. The system should contain the loss while preserving the other owner’s access and incoming wages.
 
 ```mermaid
 flowchart TD
@@ -519,7 +519,7 @@ sequenceDiagram
 
 A sender that times out queries the existing transfer ID or retries it with identical terms. The service authenticates the caller before disclosing the result. Once T17 commits, the recipient can reconcile it even if its bank was offline. A request that reuses T17 with a new destination fails.
 
-If the banks operate separate ledgers, each must reserve its side and honor the same durable decision to commit or abort. A participant that loses contact keeps its reservation until it learns the outcome. A timeout alone cannot safely reverse an irrevocable transfer.
+If the banks operate separate ledgers, each must reserve its side. Each must honor the same durable decision to commit or abort. A participant that loses contact keeps its reservation until it learns the outcome. A timeout alone cannot safely reverse an irrevocable transfer.
 
 ### The boundary of the guarantee
 
@@ -562,9 +562,9 @@ An earlier draft described an optional model in which customers lend idle cash t
 ## Questions for public review
 
 - How should a resident recover access after losing every device and document when the issuing agency is also the subject of a dispute?
-- Who should accredit the registrars that decide what a service may request, and how does a refused service appeal?
+- Who should accredit the registrars that decide what a service may request? How does a refused service appeal?
 - How long should a person with no card wait before a high-risk rebind, and who may shorten that wait?
-- Which secure display can a person without a smartphone reach, and who pays for it?
+- Which secure display can a person without a smartphone reach? Who pays for it?
 - What evidence would convince an independent reviewer that routine use cannot be tracked across services?
 
 The strongest test of a national identity system is whether a person can keep using essential services, correct a mistake and regain control after a breach without giving any one institution the power to impersonate them.
