@@ -12,7 +12,9 @@ The United States should adopt a common standard for verifying identity and reco
 
 **What should be national?** The rules for accepting credentials, protecting privacy, recovering access and correcting errors. No central service needs a list of every person’s employers, doctors, benefit claims or purchases.
 
-[The identity model](#the-identity-model), [Everyday uses](#everyday-uses), [Recovery](#recovery), [National rollout](#national-rollout), [Banking case study](#banking-case-study)
+[Identity model](#the-identity-model) · [Everyday uses](#everyday-uses) · [Recovery](#recovery) · [National rollout](#national-rollout) · [Questions for review](#questions-for-public-review)
+
+**Case studies** · [Healthcare](healthcare.md) · [Banking](banking.md)
 
 ## The identity model
 
@@ -48,7 +50,7 @@ The card generates asymmetric key pairs and retains the private keys in its secu
 
 Each service gets a different public key. A service that needs continuity also gets a different opaque identifier. An age check can return a one-time answer without creating an account. A hospital can recognize a returning patient without learning the key that patient uses with a tax agency.
 
-[NIST’s digital identity guidance](https://pages.nist.gov/800-63-4/sp800-63/dirm/) separates proofing, authentication and federation decisions. Its guidance on [pairwise identifiers](https://pages.nist.gov/800-63-4/sp800-63c/Federation/) explains why different identifiers help. It also explains why shared names, addresses or other data can still link people across services. Germany’s [electronic ID](https://www.ausweisapp.bund.de/fuer-diensteanbieter/leitfaden/technische-hinweise) provides a working example of card-specific and service-specific pseudonyms. That scheme authenticates a card without producing a signature that a third party can check. This matters for [the two card functions](#two-card-functions) below.
+[NIST’s digital identity guidance](https://pages.nist.gov/800-63-4/sp800-63/dirm/) separates proofing, authentication and federation decisions. Its guidance on [pairwise identifiers](https://pages.nist.gov/800-63-4/sp800-63c/Federation/) explains why different identifiers help. It also explains why shared names, addresses or other data can still link people across services. Germany’s [electronic ID](https://www.ausweisapp.bund.de/fuer-diensteanbieter/leitfaden/technische-hinweise) provides a working example of card-specific and service-specific pseudonyms. That scheme authenticates a card without producing a signature that a third party can check. This matters for [the three card functions](#three-card-functions) below.
 
 ### Where the person sees what they sign
 
@@ -62,19 +64,21 @@ The standard defines three ways to approve a consequential action.
 | **Personal phone** | The holder's own phone running an accredited wallet app. | People who choose it. A phone runs other software, so the standard sets lower limits for this path. |
 | **Staffed desk** | A trained employee using a certified reader that the person can see. | Anyone, including people who cannot use the other two paths. |
 
-A plain tap on a kiosk or merchant terminal can prove presence or age. It cannot approve a new payment destination, a tax filing, a mandate or a delegation.
+A plain tap on a kiosk or merchant terminal can prove presence or age. A device that is not a certified reader must never ask for the PIN. A plain tap cannot approve a new payment destination, a tax filing, a mandate or a delegation.
 
 Libraries, post offices and benefit offices need certified readers before the program can claim to work without a smartphone. The pilot must report how many participants had a certified reader within reach.
 
-### Two card functions
+### Three card functions
 
-The card does two jobs with different privacy properties. The standard keeps them apart.
+The card does three jobs with different privacy and recovery properties. The standard keeps them apart.
 
 **Authentication.** The card proves to one service that the same genuine card has returned. It uses a pseudonym specific to that service. The proof convinces that service and nobody else. Germany's eID works this way. Germany's [federal security office contrasts it with signature-based schemes](https://www.bsi.bund.de/EN/Themen/Oeffentliche-Verwaltung/Elektronische-Identitaeten/Online-Ausweisfunktion/online-ausweisfunktion.html).
 
 **Signing.** The card signs a tax return, a payment mandate or a grant. An independent reviewer must be able to verify that signature years later. A signature is linkable evidence by design. The card holds a separate signing key for each service and registers it when the person enrolls there. The signature identifies the person only to the parties that hold the record.
 
-The two functions support different claims.
+**Receiving.** A service encrypts a report to a public key that the person gave it. The matching private key opens the report later. This key differs from a signing key in one way that matters. A signing key must never have a copy, because a copy could sign as the person. A key that opens stored records needs a recovery path, because losing the key loses the records. The [healthcare case study](healthcare.md#signing-delivery-and-recovery) works through that difference.
+
+The functions support different claims.
 
 - **Unlinkability** covers exchanges in which the service learns no identifying attribute, such as an age check.
 - **Breach resistance** covers every use. A tax agency, bank, clinic or benefit program learns a legal name and date of birth. Separate keys cannot hide that. They ensure that a key exposed at one service is useless at another. They also ensure that leaked personal data gives a verifier nothing to accept.
@@ -85,6 +89,7 @@ A state ID stays in service for years. NIST's [transition plan](https://csrc.nis
 
 - Every credential, request and directory entry names its algorithm. No format assumes one.
 - A card whose validity extends past 2030 carries a post-quantum signature key from the day of issue.
+- Encrypted records face an earlier deadline. An attacker can copy ciphertext today and decrypt it when the algorithm fails. Report delivery and record storage use hybrid encryption from the first day. A hybrid pairs a post-quantum algorithm with a current one.
 - No standardized post-quantum scheme yet provides the unlinkable proof that authentication needs. The pilot must name the scheme it uses, the date that scheme stops being acceptable and the migration path.
 
 One supplier's flaw can affect a whole fleet. In 2017 a defect in a chip maker's key generation library [affected about 800,000 Estonian ID cards](https://ria.ee/en/news/estonia-offers-recommendations-light-eid-vulnerability). Each issuer needs at least two independent chip suppliers. It needs a way to suspend an affected batch through the directory. It also needs a rehearsed procedure to rekey or replace cards without locking holders out.
@@ -92,6 +97,16 @@ One supplier's flaw can affect a whole fleet. In 2017 a defect in a chip maker's
 ### Cards and phones
 
 Airport security checkpoints [already accept mobile driver's licenses](https://www.tsa.gov/travel/frequently-asked-questions/when-will-phased-digital-id-rollout-start-which-airportsstates) from participating states. Those licenses follow the ISO/IEC 18013-5 standard. The card complements them. An issuer should create both from one proofing event. Services should accept both under the same request rules. The card must never become the lesser credential.
+
+### Who can look up a public key?
+
+A radiology practice needs a public key to send you a report while your card is in your wallet. A bank needs a public key to verify a payment you approved. Neither needs a way to discover your relationship with the other.
+
+**Publish issuer keys.** Anyone can check which institutions may certify which facts and whether their keys are current. Keep residents, their service relationships and their activity out of that directory.
+
+**Exchange personal keys directly.** When you enroll, each service verifies and stores the public keys you give it for specific purposes. A key for receiving reports cannot approve a payment. To replace a key, you must sign the change with an authorized key or complete that service’s recovery process. A directory update alone must never redirect a report or transfer control of an account.
+
+**Treat a key change as high-risk.** A thief may hold a card and its PIN. A change that one card signs therefore waits. The service notifies your contacts and delays the change. If you report the signing card lost during the delay, the service cancels the change.
 
 ### What crosses the network
 
@@ -161,6 +176,8 @@ The [Social Security Administration](https://www.ssa.gov/manage-benefits/update-
 If the request fails, preserve the existing destination unless separate fraud procedures require a hold. Give the person a case number and a way to contest the decision. A disputed change of address should never silently terminate eligibility.
 
 ### Getting medical care and acting for someone else
+
+An insurer processing an MRI claim receives the required claim fields and supporting evidence. The patient or authorized provider prepares that disclosure before sending it. If the insurer receives an entire chart and hides most of it on screen, a breach can still expose the chart. The [healthcare case study](healthcare.md) follows a patient who loses their card between the scan and the report.
 
 Consider an adult who asks a sibling to help schedule appointments. The sibling signs in with their own credential. The grant permits scheduling at one clinic for 60 days. It excludes clinical notes, treatment decisions and further delegation. The clinic records who acted and for whom.
 
@@ -242,10 +259,12 @@ These distinctions apply to immigration and residency as well. Proof of identity
 
 ### Losing a wallet and phone together
 
-1. **Contain the loss.** The recovery card, a previously enrolled backup or a staffed desk can suspend the lost card. A caller who knows only personal details can place a hold on new high-risk changes. That hold cannot disable the card's existing uses. Otherwise a leaked database would let a stranger freeze millions of people. A reporting channel cannot set a new PIN, install a key or change the notification address. Give the person a receipt and a safe route to contest a malicious freeze.
+1. **Contain the loss.** The recovery card, a previously enrolled backup or a staffed desk can suspend the lost card. A reporting channel cannot set a new PIN, install a key or change the notification address. Give the person a receipt and a safe route to contest a malicious freeze.
 2. **Replace the credential.** Use the recovery card or repeat proofing under the issuer’s published recovery rules. A fresh card generates fresh keys. Notify established contacts, with safe alternatives for people facing abuse.
 3. **Recover each relationship.** A service verifies its own prior binding and recovery policy. A replacement civil ID provides evidence. It cannot silently inherit a patient portal, a benefit claim, an employment role or a spending key. The [recovery floor](#a-recovery-floor-every-service-must-meet) states what else the service needs.
 4. **Reapprove sensitive grants.** Show what survived, what was suspended and what expired. A person with no remaining keys needs independent review, a decision deadline and an appeal. Essential services need a documented way to continue while a dispute is open.
+
+A hold is weaker than a suspension. A caller who knows only personal details can place a hold on new high-risk changes. That hold cannot disable the card's existing uses. It lapses after a short published period unless the person confirms it with a card or at a staffed desk. A service may refuse repeated unconfirmed holds on one record. Otherwise a leaked database would let a stranger freeze millions of people.
 
 A real tradeoff exists. Without a national registry of accounts, the issuer cannot instantly terminate every independent session. Use signed batch updates for credential status and direct revocation for local grants. Let users keep a private recovery list. Publish the worst-case delay for each operation. When status is too old, defer a high-risk change and offer assisted review. Never display “all accounts secured” without acknowledgments from the services concerned.
 
@@ -257,21 +276,36 @@ The two opening tests pull against each other here. A fire victim holds a genuin
 
 The standard sets a floor.
 
-1. **Issue two cards at enrollment.** The second is a recovery card that the person stores apart from the first. It can suspend the lost card and enroll a replacement. It cannot approve everyday actions, so a thief gains little from it.
-2. **Without either card, require time and notice.** A service binds a new high-risk key only after three things. The issuer supplies a replacement credential. The service confirms its own evidence from the earlier relationship. A published waiting period passes. During the wait the service notifies every contact on record. Any enrolled key or joint owner can cancel the change.
+1. **Issue two cards at enrollment.** The second is a recovery card that the person stores apart from the first. It can suspend the lost card and enroll a replacement. It cannot approve everyday actions. The rules for that card follow this list.
+2. **Without either card, require time and notice.** A service binds a new high-risk key only after three things. The issuer supplies a replacement credential. The service confirms its own evidence from the earlier relationship. A published waiting period passes. During the wait the service notifies every contact on record. Any enrolled key can object unless the service has suspended it. So can a joint owner. An objection sends the request to staffed review. It cannot end the request, or an abusive joint owner could block recovery forever.
 3. **Require two institutions.** The issuer and the service each approve. Neither can rebind a person alone, so one corrupt clerk is insufficient.
 4. **Keep essential access during the wait.** The replacement credential is enough to collect a prescription, receive a benefit at the existing destination and read records. Changing a destination, adding a delegate and moving money wait.
 
+The recovery card follows five rules.
+
+- **Its own PIN.** A burglar or a household member who takes the card cannot use it unaided.
+- **Immediate suspension.** Suspending the daily card takes effect at once.
+- **Delayed replacement.** Enrolling a replacement notifies the person’s contacts and waits for a published delay. The daily card can object during that delay.
+- **No automatic winner.** A thief may hold either card. When the cards conflict, high-risk actions pause on both until a staffed desk verifies the person.
+- **No travel.** The recovery card stays in storage. At each enrollment the daily card registers a recovery key for that service on its behalf. The pilot must show how the daily card derives that public key without holding the recovery card’s private key. Two services must not receive values they can match.
+
 Recovery is always a power that institutions hold. The design ensures that no single institution holds it. The pilot must measure both opening tests against the same policy. It reports how often an impostor succeeds and how long a real victim waits.
+
+### Recovering encrypted records
+
+You can regain access to a patient portal and still be unable to read ten years of encrypted records. The keys needed to open those records must have a recovery path before the loss. Restoring them must never reactivate an old signing key, change where a clinic sends new reports or reinstate a revoked grant. The [recovery floor](#a-recovery-floor-every-service-must-meet) governs new keys. It restores no old ones.
+
+One option is a [physical token held by the state](healthcare.md#a-physical-state-held-token). It stays available for recovery, with no power to open the archive on its own. If the state and a trustee can recover the archive together, they could also collude. Requiring a patient-held secret prevents those two parties from acting alone, but losing the last copy of that secret could make the archive unreadable forever.
 
 ### Renewing a card or moving to another state
 
-Keys never leave the card. Every renewal and every move to a new issuer therefore ends one set of keys and starts another. That happens to every cardholder every few years, far more often than a loss.
+Signing and authentication keys never leave the card. Every renewal and every move to a new issuer therefore ends one set of keys and starts another. That happens to every cardholder every few years, far more often than a loss.
 
 - **Keep the old card as a bridge.** After replacement, the old card remains valid for one purpose during a fixed grace period. It can introduce its successor to each service. It cannot approve new high-risk actions.
 - **Return the old card to the holder.** Many states collect the old license when they issue a new one. The issuer should void it visibly for driving and hand it back.
 - **Publish the right status.** The directory marks the old card as superseded. A revoked card signals loss or fraud. Services treat it differently.
 - **Fall back to the floor.** A service that the holder does not visit during the grace period uses the recovery floor.
+- **Carry the archive forward.** A new card gets new receiving keys. The old card rewraps the archive’s root key for the new card. It does so before the grace period ends.
 - **Stagger the recovery card.** It renews on its own schedule so that both cards never expire together.
 
 ### Correcting a record without losing a life history
@@ -311,7 +345,8 @@ Existing channels stay open during the trial. Each participating service must al
 
 Stronger authentication moves fraud toward the real person. A caller poses as a bank's fraud team and coaches the victim to approve a transfer. The card signs faithfully.
 
-- The display shows the recipient's verified legal name from its request certificate. A label that the sender chose is insufficient.
+- The display shows a verified name for the recipient. For an organization, the name comes from its request certificate. For a person, the receiving bank supplies the name it verified. A label that the sender chose is insufficient.
+- The display says when a payment is the first to that recipient.
 - A service may delay the first use of a new payment destination or delegate. It must tell the person about the delay in advance.
 - Services keep their own fraud monitoring. A valid signature is no reason to switch it off.
 - The acceptance tests include a coached victim.
@@ -324,7 +359,7 @@ In a dispute, the institution bears the burden of showing that the person author
 
 ### What to build first
 
-Begin with a voluntary trial using synthetic records, two independent issuing jurisdictions and services operated by different organizations. Demonstrate an age check, a change to a benefit destination, a caregiver grant and recovery after a move. Then add a bank as a test of financial authorization. Keep existing service channels available during evaluation.
+Begin with a voluntary trial using synthetic records, two independent issuing jurisdictions and services operated by different organizations. Demonstrate an age check, a change to a benefit destination, a caregiver grant and recovery after a move. Then test a medical claim and a bank payment with the same lost-card scenario. Keep existing service channels available during evaluation.
 
 Synthetic records test the protocol. They cannot test proofing, exceptions or recovery, where people decide. A second phase must use trained staff at real desks. Independent testers pose as applicants with forged, inconsistent and missing documents.
 
@@ -341,10 +376,16 @@ Synthetic records test the protocol. They cannot test proofing, exceptions or re
 | A compromised phone shows one payee and submits another. | The certified reader shows the submitted terms. The phone path stays within its lower limits. |
 | A service requests a legal name under an age-check certificate. | The card refuses the request. |
 | A caller with a leaked dossier asks to suspend 10,000 cards. | No card stops working. Each record gets a hold on new high-risk changes, and each holder receives notice. |
-| A person with no card and a genuine replacement ID asks a service to bind a new high-risk key. | The service applies the waiting period and notices. An enrolled key can cancel the request. |
-| A superseded card introduces its successor, then tries to change a benefit destination. | The introduction succeeds. The change fails. |
+| A person with no card and a genuine replacement ID asks a service to bind a new high-risk key. | The service applies the waiting period and notices. An enrolled key can object, which sends the request to staffed review. |
+| A superseded card introduces its successor, then tries to change a benefit destination. | The introduction succeeds after the published delay. The change fails. |
+| A thief with a stolen card and its PIN signs a key change. The owner reports the loss the next day. | The service cancels the change. The thief’s key never becomes active. |
+| A household member uses the recovery card while the owner still holds the daily card. | The owner receives notice and objects with the daily card. High-risk actions pause until a staffed desk verifies the owner. |
+| A thief with the daily card and its PIN objects when the owner uses the recovery card. | The same pause applies. The staffed desk verifies the owner, and the thief’s card stays suspended. |
 | A caller coaches a real cardholder to approve a transfer to a new recipient. | The display shows the recipient's verified name. The service applies its published delay. |
 | A chip supplier discloses a key generation flaw. | The issuer suspends the affected batch through the directory. Holders rekey or replace cards without losing any service relationship. |
+| A directory supplies a different key for a pending report. | The practice holds delivery until it verifies the recipient key through its existing relationship or recovery process. |
+| An insurer exposes its entire claim system. | For the test patient, the breach reveals only the authorized claim material. That material still names the diagnosis and procedure on each claim. The insurer’s keys cannot open the patient’s archive. |
+| A bank submits a debit using a budgeting app’s read permission. | The ledger refuses the debit and leaves the balance unchanged. |
 
 Measure false acceptance and wrongful rejection separately. Report:
 
@@ -365,6 +406,9 @@ A requirement without a number cannot fail. The trial publishes each value below
 | Oldest credential status that a service may accept for a high-risk change | 24 hours |
 | Oldest credential status that a service may accept for a routine check | 7 days |
 | Waiting period before a high-risk rebind without any card | 7 days |
+| Delay before a key change signed by one card takes effect | 72 hours |
+| Delay before a recovery card can enroll a replacement | 72 hours |
+| Life of an unconfirmed hold | 72 hours |
 | Grace period for a superseded card | 12 months |
 | Ceilings for false acceptance and wrongful rejection at enrollment and at recovery | Set by the oversight body before the trial |
 | Cost per card, recovery card and certified reader | Measured in the trial |
@@ -383,257 +427,17 @@ A standard cannot settle those questions on its own. Participation should never 
 
 Age checks carry a specific risk. Laws that require age verification for websites could turn a voluntary card into a condition of reading the internet. The standard permits an age proof only as an unlinkable answer that creates no account. A service may not retain it. No rule in the standard may make the card the only acceptable proof of age.
 
+## Healthcare case study
+
+An MRI on Monday, a lost wallet on Tuesday and a report on Wednesday. The patient needs the report and years of prior records. The insurer needs evidence for one claim. A state office can replace the card. Which keys should each of them hold?
+
+[Who can unlock a lifetime of health records?](healthcare.md)
+
 ## Banking case study
 
-Banking puts the proposal under pressure because a single mistake can move money irrevocably. **Custody alone conveys no spending authority.** A bank may submit an instruction or decline to process it. The account owner’s keys authorize voluntary spending. The ledger must reject a debit unless it can verify that the owner approved that exact payment. A valid, limited delegation also suffices.
+A wallet disappears while a budgeting app is connected, a joint owner is buying groceries and payroll is due. The owner needs to lock one card and replace one view while the account keeps working. **Custody alone conveys no spending authority.** The ledger must reject a voluntary debit unless it can verify the owner’s signature on that payment or a valid delegation that covers it.
 
-The pilot uses a separate banking card with its own keys. The owner registers spending keys, joint-owner rules and an independent recovery policy with the ledger service. The bank has no administrative route to replace them. One physical card could hold isolated credentials. Losing it would interrupt both functions.
-
-The case study covers account transfers, mandates and read access. Card payments at merchant terminals keep their existing network rules. A merchant terminal is no trusted display.
-
-This applies [zero trust principles](https://csrc.nist.gov/pubs/sp/800/207/final) to the bank itself. A useful test gives an attacker control of the bank’s application and local records. Can the attacker make an unauthorized transfer final or silently substitute a new owner key? Either outcome fails the design.
-
-```mermaid
-flowchart TD
-    Owner["Account owner"] -->|Signed payment or grant| Check
-    Actor["Bank or delegate"] -->|Specific request| Check
-    Records["Account records"] -->|Keys, limits and state| Check
-    Check{"Valid proof of authority?"} -->|Yes| Grant{"Within the active grant or direct approval?"}
-    Check -->|No| Stop["No new posting"]
-    Grant -->|No| Stop
-    Grant -->|Yes| State{"Current state allows a new, unique posting?"}
-    State -->|No| Stop
-    State -->|Yes| Post["Commit both entries"]
-```
-
-*Figure 2. The bank submits a request. The ledger checks the owner’s authorization before posting a debit.*
-
-### Who can see the ledger
-
-A ledger that approves every debit sees every debit. Left unbounded, it would contradict the rule that no central service holds a list of a person's purchases.
-
-- Each bank, or a group of banks, contracts its own independent ledger operator. No national ledger exists.
-- An operator sees only the accounts of its client banks. It stores the authorization evidence and the posting. It holds no more payment detail than the bank already has.
-- The financial privacy rules that bind the bank also bind the operator.
-
-This proposal does not call for a central bank digital currency or a retail ledger run by any government. The common settlement service in the pilot is a test fixture for two simulated banks.
-
-### Debits the owner did not sign
-
-Banks post many debits that no owner approves one by one. Fees, returned deposits, error corrections and court orders are examples. If the ledger accepted them on the bank's word, a compromised bank would label a theft as a fee.
-
-Each such debit belongs to a named class with its own evidence.
-
-| Class | Evidence the ledger requires | What the ledger rejects |
-| --- | --- | --- |
-| **Fees and interest charges** | A fee schedule that the owner signed as a mandate, with a cap for each period. | A charge outside the schedule or above the cap. |
-| **Reversal of a credit** | A reference to the original credit and the reason for return. | An amount above the original credit, or a second reversal. |
-| **Error correction** | The original entry and a compensating entry that references it. | A correction with no original entry. |
-| **Compulsory order** | The order's reference and issuing authority, recorded as a legal instruction. | An order recorded as owner consent. |
-
-The owner receives notice of each one unless the law forbids it. The ledger rejects a bank debit that fits no class.
-
-### Separate the ways an account can be used
-
-The account’s internal identifier stays inside the ledger. Payroll, read access, automatic payments and account administration each use a separate interface. Publishing a payroll address must never create a path for a withdrawal.
-
-| Interface | What it permits | What the ledger rejects |
-| --- | --- | --- |
-| **Deposit address** | An employer can send wages to an alias. | A debit or balance request using that alias. |
-| **Read-only view** | A named app can read selected fields. | A transfer or request to enroll a new credential. |
-| **Payment mandate** | A named biller can request payment within signed limits. | A substitute payee, excess amount or expired mandate. |
-| **Owner controls** | Enrolled keys can approve changes under account rules. | A bank administrator changing the owner or recovery rules alone. |
-
-### A $250 monthly utility mandate
-
-The card signs:
-
-- the utility’s verified identity
-- the fixed destination
-- the account
-- the currency
-- the expiry
-- a total cap of $250 per calendar month in the account’s time zone
-
-The owner sees those terms before signing. Every processor must use the same mandate and invoice identifiers.
-
-**First bill.** The utility submits invoice 41 for $180. The ledger checks the mandate and records the invoice, amount and remaining $70 allowance in one transaction.
-
-**Retry.** The reply is lost. A second processor resubmits invoice 41. The ledger returns the original receipt. A changed amount under that invoice ID triggers a conflict. A new $100 invoice exceeds the remaining allowance and fails.
-
-**Revocation.** Once the ledger records the revocation, it refuses new collections. It releases reservations that it can still cancel. It shows any irrevocably committed payment. The customer can see exactly what remains payable.
-
-### Compatibility with existing payment systems
-
-The Clearing House offers [credit-only identifiers](https://www.theclearinghouse.org/payment-systems/ACH) for organizations and [replaceable account tokens](https://www.theclearinghouse.org/payment-systems/TCH-Token-Exchange/FAQs). UK [variable recurring payments](https://openbankinguk.github.io/knowledge-base-pub/standards/general/vrp.html) support limits per payment and per period. These are precedents for individual features.
-
-[ACH rules](https://achdevguide.nacha.org/how-ach-works) already require authorization for consumer debits. A deployment needs a way to check that each incoming debit matches an active mandate before honoring it. If a legacy route can bypass the check, the owner’s guarantee stops at that boundary.
-
-Where a taxpayer identifier is required, keep it in compliance systems. [FinCEN’s 2025 orders](https://www.fincen.gov/news/news-releases/fincen-permits-banks-use-alternative-collection-method-obtaining-tin-information) allow covered banks to obtain that information from a third party under conditions. The collection obligation remains.
-
-<details>
-<summary><strong>Read-only access and card replacement</strong></summary>
-
-### A read-only view for a budgeting app
-
-Suppose the owner wants a budgeting app to refresh a household budget while the banking card stays at home. The owner reviews the following terms on a trusted display, then signs once with the banking card. These limits are illustrative.
-
-| Grant field | Terms the owner approves |
-| --- | --- |
-| **Recipient** | The budgeting app, bound to its registered application key. |
-| **Resource** | View 19 of joint checking. The identifier has no payment function. |
-| **Permitted data** | Balance and the last 365 days of posted transactions. Exclude routing numbers, account numbers and check images. |
-| **Frequency and term** | At most one refresh every four hours for 90 days. Renew only with fresh approval. |
-| **Restrictions** | No transfers, new payees, administrative changes or onward delegation. Suspend this view if the approving card is lost. |
-| **Evidence** | Record the grant ID, version, requester, fields returned, time and result. Keep transaction contents out of the activity log. |
-
-### Two ways to use the card
-
-**Interactive access.** A card tap and local PIN start a short session. The user can inspect a balance or approve a one-time disclosure. A lender that only needs proof of assets gets a dated, recipient-specific answer tied to its application.
-
-**Background access.** The recipient proves possession of its own key on each request. The service checks:
-
-- the active grant
-- the version
-- the account
-- the expiry
-- the rate limit
-
-It returns only the approved fields. A request to read another account fails even if the app authenticates correctly.
-
-[OAuth Rich Authorization Requests](https://www.rfc-editor.org/rfc/rfc9396.html) can describe separate read and payment actions. [FAPI 2.0](https://openid.net/specs/fapi-security-profile-2_0-final.html) binds access tokens to the requesting client. The ledger still has to check the transaction details and current policy.
-
-### Replacing a lost card without closing the account
-
-A person loses a wallet containing the civil ID and the banking card. A budgeting app has an open session. A joint owner is buying groceries. Payroll arrives tomorrow. The system should contain the loss while preserving the other owner’s access and incoming wages.
-
-```mermaid
-flowchart TD
-    Joint["Joint account retains balance, history and payroll address"]
-    Joint --> Owner["Card A active, view 19 active"]
-    Joint --> Other["Joint owner keeps an independent key throughout"]
-    Owner -->|Freeze recorded| Frozen["Card A blocked, view 19 paused"]
-    Frozen -->|Recovery verified| Recovered["Card C active, view 19 locked"]
-    Recovered -->|Owner approves| Restored["Card C active, view 20 active"]
-```
-
-*Figure 3. A fresh view restores approved access to the same account. The old credentials remain invalid.*
-
-**Bind the new key.** A genuine replacement civil ID alone cannot authorize the change. After independent recovery, the replacement card generates a fresh key pair. The service updates the account’s key version and rejects the old key. It records the recovery evidence. The owner reviews the app, scope and expiration before a new view becomes active.
-
-### Decide what survives a freeze
-
-The example keeps fixed-destination bills active under mandates recorded before the freeze. A separate emergency control suspends future collections if the owner suspects fraud. Joint owners retain independent credentials. The ledger keeps historical public keys to verify those grants while rejecting new instructions from the lost card.
-
-</details>
-
-<details>
-<summary><strong>Account-level consistency, settlement and outages</strong></summary>
-
-### A transactional database partitioned by account
-
-A signature shows which key approved a request. A database transaction determines whether the ledger can still apply it. If an owner signs two $80 payments against $100, both signatures may be valid. Only one payment can settle without an overdraft.
-
-### The minimum account record
-
-| Record | What it stores | What it prevents |
-| --- | --- | --- |
-| **Account policy** | Asset and issuer, active public keys, owner roles, recovery rules and policy version. | Substituting a signer or treating a retired key as current. |
-| **Grant** | Recipient key, scope, lifecycle state, limits and usage by period. | A merchant resetting its allowance by changing processors. |
-| **Journal** | Paired debit and credit entries, amount in minor currency units, transfer ID and proof reference. | An unbalanced posting or a second debit on retry. |
-| **Reservations** | Funds held for an unresolved transaction and the decision that can release them. | A second payment spending funds already committed elsewhere. |
-| **Balance and view** | Available balance derived from posted entries and active holds. Each view filters the result. | An app turning a display value into an instruction to spend. |
-
-### How a debit commits
-
-Verify that the signed request binds:
-
-- the account
-- the recipient
-- the amount
-- the currency
-- the unique transfer ID
-
-For a delegated payment, verify the owner’s grant and the actor’s signed request. Check the current keys, grant version and limits again at commit.
-
-In one [serializable transaction](https://www.postgresql.org/docs/current/transaction-iso.html), check for duplicates and consume the allowance. In the same transaction, update both balances and record the paired entries and receipt. A retry after a conflict must recheck the latest state. Corrections append compensating entries and preserve the original evidence.
-
-### Who needs to agree?
-
-Only competing uses of the same balances, grant limits or owner policies need a shared order. Independent accounts can progress in parallel. A partition may hold many accounts. There is no need for every institution to receive every transaction.
-
-[Corda’s notary service](https://docs.r3.com/en/platform/corda/5.2/developing-applications/ledger/notaries.html) illustrates a narrower form of agreement. A designated group checks whether specific inputs have already been spent. The proposed pilot uses ordinary database transactions for that check.
-
-### How a transfer becomes final
-
-For the pilot, two simulated banks use a common settlement service for a single test asset. Each bank has an application identity. Neither has administrative access to the service. The service checks the owner’s authorization independently and maintains both account partitions.
-
-```mermaid
-sequenceDiagram
-    participant A as Bank A
-    participant S as Settlement service
-    participant B as Bank B
-    Note over S: Holds both test accounts
-    A->>S: Send signed transfer T17 for $500
-    S->>S: Debit A, credit B and record T17 in one transaction
-    S--xA: Reply lost after commit
-    Note over B: The credit can be read later
-    A->>S: Retry T17 with the same terms
-    S-->>A: Return the original receipt
-    B->>S: Reconcile T17 after reconnecting
-```
-
-*Figure 4. Both postings commit together. The original receipt resolves a lost reply.*
-
-### One durable decision per transfer
-
-A sender that times out queries the existing transfer ID or retries it with identical terms. The service authenticates the caller before disclosing the result. Once T17 commits, the recipient can reconcile it even if its bank was offline. A request that reuses T17 with a new destination fails.
-
-If the banks operate separate ledgers, each must reserve its side. Each must honor the same durable decision to commit or abort. A participant that loses contact keeps its reservation until it learns the outcome. A timeout alone cannot safely reverse an irrevocable transfer.
-
-### The boundary of the guarantee
-
-The pilot trusts the independent service to run the checks and order conflicting requests. Tolerating a compromised operator takes more. Independent validators would have to verify the evidence before finality. They would also have to prevent conflicting decisions. An audit log alone can only expose an invalid entry after the fact.
-
-Actual [interbank settlement](https://www.federalreserve.gov/paymentsystems/fednow-additional-questions-and-answers.htm) also moves value between institutions. A pilot using a single simulated asset leaves funding, finality across payment systems and the identity of the real asset issuer open.
-
-</details>
-
-<details>
-<summary><strong>Financial acceptance tests and decisions before launch</strong></summary>
-
-Use synthetic balances, two bank clients, an independent ledger service and a physical signing card. Give one client administrative control of its own records. Test whether it can make an unauthorized debit appear final to others.
-
-### Acceptance tests
-
-| Attempt or failure | Required result |
-| --- | --- |
-| **Present a stolen SSN, payroll alias and authentic replacement ID.** | No new key, view, debt or debit appears on the existing account. |
-| **Have the compromised bank submit an unauthorized debit.** | The ledger rejects it. Altering the bank’s local statement leaves the independent balance unchanged. |
-| **Try a copied token from another app or a payment through a view.** | The recipient key check or scope check fails. Neither request discloses new account data. |
-| **Race two signed $80 transfers against $100. Retry the winner after losing its reply.** | One transfer settles. The payer has $20, one payee receives $80, and the retry returns the same receipt. |
-| **Revoke a payment grant while an invoice is in flight.** | The order of commitment decides the result. A later debit fails. An earlier commitment remains visible. |
-| **Lose card A, recover with card C and restore the read-only view.** | After freeze confirmation, the old session and view fail even with a cached token. The joint owner retains access and payroll arrives. |
-| **Have the compromised bank post a $50,000 fee.** | The ledger rejects it because the signed fee schedule caps the charge. |
-| **Have the bank reverse a $200 deposit twice.** | The first reversal posts. The second fails. |
-
-### Decisions before real funds move
-
-**Governance.** Decide:
-
-- who appoints validators
-- which failures the system can tolerate
-- how to contest conflicting records
-
-Record compulsory orders under their own legal authority, separate from owner consent.
-
-**Asset and access.** Identify the issuer, who can redeem each claim and who sees unencrypted data. Switching service providers can preserve a claim on the same issuer. Changing who owes the money requires a separate arrangement.
-
-**Pilot exit criterion.** An independent reviewer can reconstruct each debit from its owner authorization, applicable policy, prior balance and final receipt. A bank’s assertion alone can never satisfy that test.
-
-An earlier draft described an optional model in which customers lend idle cash to a bank. It is a separate proposal and now lives in [docs/optional-lending.md](docs/optional-lending.md).
-
-</details>
+[Who can authorize a payment?](banking.md)
 
 ## Questions for public review
 
@@ -641,6 +445,7 @@ An earlier draft described an optional model in which customers lend idle cash t
 - Who should accredit the registrars that decide what a service may request? How does a refused service appeal?
 - How long should a person with no card wait before a high-risk rebind, and who may shorten that wait?
 - Which secure display can a person without a smartphone reach? Who pays for it?
+- Should a state office and an independent trustee be able to restore encrypted records together if the owner has lost every recovery secret?
 - What evidence would convince an independent reviewer that routine use cannot be tracked across services?
 
 The strongest test of a national identity system is what happens after a breach. Can a person keep using essential services, correct a mistake and regain control? Can they do it without giving any one institution the power to impersonate them?
