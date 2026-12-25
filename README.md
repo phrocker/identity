@@ -16,6 +16,8 @@ The United States should adopt a common standard for verifying identity and reco
 
 **Case studies** · [Healthcare](healthcare.md) · [Banking](banking.md) · [Telecom](telecom.md) · [Propose one](case-study-template.md)
 
+**Current model** · [The current model](model.md) · It is newer than the sections below where they differ.
+
 **Objections** · [The case against this proposal](objections.md)
 
 ## The identity model
