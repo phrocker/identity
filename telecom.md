@@ -14,7 +14,7 @@ The proposal answers no. A number is an address. This case study tests two thing
 | --- | --- | --- |
 | Reach a person | Carries calls, texts and notices. | Approve an action. |
 | Identify a line | Tells the carrier which service to route and bill. | Identify the person to any other service. |
-| Recover an account | Today it receives a code that opens the account. | Under the standard it does nothing. Recovery follows the [recovery floor](README.md#a-recovery-floor-every-service-must-meet). |
+| Recover an account | Today it receives a code that opens the account. | Under the standard it does nothing. Recovery follows the [recovery floor](recovery.md#a-recovery-floor-every-service-must-meet). |
 
 [NIST restricts](https://pages.nist.gov/800-63-4/sp800-63b.html#restricted) codes sent over the phone network. No other authenticator carries that label. A service that follows this proposal sends notices to a number. It accepts no proof from one. Caller ID is no proof either, because a caller can fake it.
 
@@ -87,7 +87,7 @@ One account often covers several people. A parent, a partner or an employer may 
 
 - **Personal lines on a shared plan.** The line’s key belongs to the adult who uses the line. The account holder’s key controls billing. The account holder can stop paying after notice. The account holder cannot move the number, forward its calls or read its records. The bill shows totals for that line and no call details.
 - **Leaving a plan.** An adult can take a number to a new account without the account holder’s consent. A person leaving an abusive partner depends on that. Money owed on the old account stays with the old account.
-- **Children.** A parent or guardian holds the key for a child’s line. The handover follows the README’s rules for [authority over a lifetime](README.md#how-authority-changes-over-a-lifetime).
+- **Children.** A parent or guardian holds the key for a child’s line. The handover follows the rules for [authority over a lifetime](recovery.md#how-authority-changes-over-a-lifetime).
 - **Employer lines.** The number belongs to the employer and stays when the employee leaves. An employee should never register it as a personal contact.
 
 ## Lines without a name
@@ -127,4 +127,4 @@ Carriers already hold location and call records. Enrollment under the standard m
 | What does a breach reveal? | What carriers hold today. A line key adds no link to other services. |
 | What does the person without a phone do? | Nothing changes. The card works without one, and no service may require a number. Notices arrive by mail and in the card inbox. |
 
-[Return to the national proposal](README.md#telecom-case-study) · [Propose another case study](case-study-template.md)
+[Return to the national proposal](README.md#case-studies) · [Propose another case study](case-study-template.md)

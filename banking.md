@@ -33,7 +33,7 @@ flowchart TD
 
 No account opens unless the card is present. The person taps the card in a branch or on their own phone and enters the PIN. The bank checks the state’s certificate on the signing key and the signed claims. It then keeps that key for the life of the relationship.
 
-A thief with a name, a birth date and a Social Security number has no card and opens nothing. An invented person has no card either. The rule takes effect once free cards have reached nearly every adult. What a recent arrival or a visitor presents is an [open question](model.md#open-questions).
+A thief with a name, a birth date and a Social Security number has no card and opens nothing. An invented person has no card either. The rule takes effect once free cards have reached nearly every adult. What a recent arrival or a visitor presents is an [open question](README.md#open-questions).
 
 ### Who checks the bank
 
@@ -105,7 +105,7 @@ Where a taxpayer identifier is required, keep it in compliance systems. [FinCEN�
 
 ### A read-only view for a budgeting app
 
-Suppose the owner wants a budgeting app to refresh a household budget while the card stays at home. The owner reviews the following terms on their own phone, then signs once with the card. A read-only grant moves no money, so it needs no [certified reader](README.md#where-the-person-sees-what-they-sign). These limits are illustrative.
+Suppose the owner wants a budgeting app to refresh a household budget while the card stays at home. The owner reviews the following terms on their own phone, then signs once with the card. A read-only grant moves no money, so it needs no [certified reader](chip.md#where-the-person-sees-what-they-sign). These limits are illustrative.
 
 | Grant field | Terms the owner approves |
 | --- | --- |
@@ -148,7 +148,7 @@ flowchart TD
 
 *Figure 2. A fresh view restores approved access to the same account. The old credentials remain invalid.*
 
-**Bind the new key.** A genuine replacement civil ID alone cannot authorize the change. Recovery follows the [recovery floor](README.md#a-recovery-floor-every-service-must-meet). The card’s issuer and the bank each approve, and the joint owner can object. After that independent recovery, the replacement card generates a fresh key pair. The service updates the account’s key version and rejects the old key. It records the recovery evidence. The owner reviews the app, scope and expiration before a new view becomes active.
+**Bind the new key.** A genuine replacement civil ID alone cannot authorize the change. Recovery follows the [recovery floor](recovery.md#a-recovery-floor-every-service-must-meet). The card’s issuer and the bank each approve, and the joint owner can object. After that independent recovery, the replacement card generates a fresh key pair. The service updates the account’s key version and rejects the old key. It records the recovery evidence. The owner reviews the app, scope and expiration before a new view becomes active.
 
 ### Decide what survives a freeze
 
@@ -235,4 +235,4 @@ Record compulsory orders under their own legal authority, separate from owner co
 
 An optional model in which customers lend idle cash to a bank is a separate proposal. It lives in [docs/optional-lending.md](docs/optional-lending.md).
 
-[Return to the national proposal](README.md#banking-case-study) · [Compare healthcare recovery](healthcare.md#a-physical-state-held-token)
+[Return to the national proposal](README.md#case-studies) · [Compare healthcare recovery](healthcare.md#a-physical-state-held-token)

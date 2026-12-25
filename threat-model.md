@@ -1,6 +1,6 @@
 # Threat model
 
-[Securing identity in the United States](README.md) · [The current model](model.md) · Threat model · [Objections](objections.md)
+[Securing identity in the United States](README.md) · Threat model · [Objections](objections.md)
 
 This page assumes that cards will be stolen, that some will be copied and that an issuer will sometimes give one to the wrong person. It states what each attacker can do, what stops them and what remains. A claim that nothing remains is a claim nobody can defend.
 
@@ -158,4 +158,4 @@ If an assumption fails, the rows that depend on it fail too. The last section na
 
 A reader with its own screen is required for a change to where money goes and above a set amount. That closes gap 2 where it matters most. The cost is a device that people must own or reach at a staffed desk. The rule may change after a pilot shows how many people can reach one.
 
-[Return to the current model](model.md)
+[Return to the front page](README.md)

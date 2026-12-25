@@ -29,7 +29,7 @@ The most portable ideas here are rules, and none of them requires new hardware.
 
 A regulator could require each rule today. Passkeys and mobile driver’s licenses could meet them. The card is the most expensive part of the proposal and the slowest to deploy.
 
-**The current reply:** an institution cannot drop Social Security numbers and security questions until everyone it serves holds something stronger. Passkeys cover sign-in. They leave proofing and recovery to email, texts and personal facts. [The model](model.md) therefore keeps the card and drops the new protocol.
+**The current reply:** an institution cannot drop Social Security numbers and security questions until everyone it serves holds something stronger. Passkeys cover sign-in. They leave proofing and recovery to email, texts and personal facts. [The model](README.md) therefore keeps the card and drops the new protocol.
 
 **What would answer it:** a rules-only version of the standard that any strong authenticator can meet, with the card as one way to conform. The card then has to justify itself by serving people who have no smartphone.
 

@@ -8,7 +8,7 @@ A patient has an MRI on Monday, loses a wallet on Tuesday and receives the radio
 
 The starting point is a patient-controlled longitudinal record. People should be able to gather signed records from multiple providers and hold them in encrypted storage. They should choose which portions to share. A patient should be able to change insurers without giving the new insurer a permanent key to that history.
 
-The [current model](model.md) splits this study in two. The two records and the visit grant are short-term. The encrypted archive and its recovery shares are research.
+The [model](README.md) splits this study in two. The two records and the visit grant are short-term. The encrypted archive and its recovery shares are research.
 
 ## Two records and the visit
 
@@ -73,7 +73,7 @@ Three rules keep that structure sound over a lifetime.
 
 The state could hold a person-specific physical token offline, in secure custody, ready to participate whenever the patient needs recovery. Its only function would be to contribute to the recovery of the archive’s keys. It would have no ordinary login, signing, record lookup or independent decryption capability.
 
-An illustrative policy uses [split knowledge](https://csrc.nist.gov/glossary/term/split_knowledge). Any two of three independent shares can authorize recovery of the protected key material. The daily card is separate from those shares. The patient’s share can live on the [recovery card](README.md#a-recovery-floor-every-service-must-meet). The recovery process can restore access to old records. It cannot:
+An illustrative policy uses [split knowledge](https://csrc.nist.gov/glossary/term/split_knowledge). Any two of three independent shares can authorize recovery of the protected key material. The daily card is separate from those shares. The patient’s share can live on the [recovery card](recovery.md#a-recovery-floor-every-service-must-meet). The recovery process can restore access to old records. It cannot:
 
 - restore signing keys
 - authorize a new disclosure
@@ -112,7 +112,7 @@ A permanent, irrevocable token would eventually make a theft permanent too.
 3. The patient restores access to the archive, verifies the inventory and rotates compromised key material. If a thief could already read old ciphertext with stolen keys, changing a directory entry cannot reverse that exposure.
 4. The practice independently verifies the new delivery key under its own recovery rules. It encrypts the signed report for that key and issues the claim disclosure separately. If it already sent the report to the old key, it can reissue the report from its retained copy.
 
-A patient who kept the [recovery card](README.md#a-recovery-floor-every-service-must-meet) can bind a new delivery key after the short delay that the recovery card’s rules require. Without it, the longer waiting period applies. During the wait, the practice can show the report at a staffed desk or through the treating clinician. It sends nothing to a new key.
+A patient who kept the [recovery card](recovery.md#a-recovery-floor-every-service-must-meet) can bind a new delivery key after the short delay that the recovery card’s rules require. Without it, the longer waiting period applies. During the wait, the practice can show the report at a staffed desk or through the treating clinician. It sends nothing to a new key.
 
 Emergency care must not wait for that procedure. A patient could prepare a separate, limited emergency summary in advance, with auditable access by authorized clinicians. It may be stale or absent. Providers still need [emergency access procedures](https://www.law.cornell.edu/cfr/text/45/164.312) for the information they maintain.
 
@@ -150,4 +150,4 @@ The patient’s own device is the first monitor. The practice sends a signed rec
 - **Phantom claim.** Submit a claim with no proof of a visit. The insurer must refuse it.
 - **Custodian compromise.** Confirm that the state token by itself can neither read the archive nor register a new key. Explicitly test and document what the selected recovery quorum can do without the patient.
 
-[Return to the national proposal](README.md#healthcare-case-study) · [Compare banking recovery](banking.md#replacing-a-lost-card-without-closing-the-account)
+[Return to the national proposal](README.md#case-studies) · [Compare banking recovery](banking.md#replacing-a-lost-card-without-closing-the-account)
