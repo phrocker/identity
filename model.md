@@ -1,6 +1,6 @@
 # The current model
 
-[Securing identity in the United States](README.md) · The model · [Objections](objections.md)
+[Securing identity in the United States](README.md) · The current model · [Threat model](threat-model.md) · [Objections](objections.md)
 
 This page records the current position. Where an older section of another page disagrees, this page is newer. The last table lists those sections.
 
@@ -125,12 +125,13 @@ Germany issues cards with an online function to nearly everyone. A 2024 survey f
 | **Short term.** The parts exist. Rules must change. | The chip. Mandatory issuing. A lock on weak channels. Recovery with a second card, a wait, notice and two institutions. Signed grants with lanes. The check at both ends. The institution keeps the burden of proof. |
 | **Research.** No product exists. | A display the person can trust while signing. An age check that links nothing. Signatures that outlive the algorithm change. An encrypted archive with recovery shares. One grant format for merchants, caregivers and software agents. |
 
-Signing without a trusted display is the weak point of the short-term track. Software on a phone can show one grant and submit another. Caps, lanes and the person’s own ledger limit that harm. They do not remove it.
+Signing without a trusted display is the weak point of the short-term track. Software on a phone can show one grant and submit another. Caps, lanes and the person’s own ledger limit that harm. They do not remove it. The [threat model](threat-model.md) lists every attacker, each defense and what remains.
 
 ## Open questions
 
 - What does a person present who has no state card, such as a recent arrival or a visitor?
 - May a credential held in a phone stand in for the card, and for which actions?
+- Should a reader with its own screen be required above a set amount?
 - Should a lost phone number return the same day, with notice and fast reversal?
 - Which federal body answers for a wrongful issuance?
 - Does the grant use a strict token profile or a purpose-built format?
