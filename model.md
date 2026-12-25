@@ -14,7 +14,7 @@ In a relationship that already exists, no single institution can act as the pers
 
 ## The card
 
-- **Where.** A chip in every driver’s license and state ID card that a state issues, switched on by default.
+- **Where.** A chip in every driver’s license and state ID card that a state issues, switched on by default. That includes cards outside the federal standard. The chip carries no field for immigration status.
 - **Sign-in.** The chip works as a security key. It holds a separate key for each service and refuses a look-alike site. It taps to a phone or plugs into a laptop, so no reader network is needed.
 - **Signing.** The chip also holds one signing key that the state certifies. Any receiver can check a signature made with it.
 - **Claims.** The chip carries a statement that the state signed about who the holder is.
@@ -23,7 +23,7 @@ In a relationship that already exists, no single institution can act as the pers
 
 Issuing the chip is mandatory. Using it is the person’s choice. A card for people who do not drive is free. No service may demand the card for anonymous or low-risk activity.
 
-Federal rules already fix what a state card must contain before federal agencies accept it. They [name the barcode on the back](https://www.law.cornell.edu/cfr/text/6/37.19). A chip is an addition to that list. Coverage then takes one renewal cycle, so early replacement should be free.
+Federal rules already fix what a state card must contain before federal agencies accept it. They [name the barcode on the back](https://www.law.cornell.edu/cfr/text/6/37.19). A chip is an addition to that list. Those rules do not reach cards outside the federal standard, so the push must cover them by another route. Coverage then takes one renewal cycle, so early replacement should be free.
 
 ## What the card is for
 
@@ -32,6 +32,26 @@ Federal rules already fix what a state card must contain before federal agencies
 3. **Impersonation of people who claim benefits or tax refunds.** A payer can require the card before it changes where money goes.
 
 The card does not stop a scam in which the real holder approves the payment. The proposal has no loss estimate yet for the three problems above. It needs one.
+
+## First uses
+
+Three uses launch together.
+
+1. **Sign-in to federal accounts.** One integration reaches many agencies, and people use it several times a year.
+2. **A lock on changing where federal payments go.** A person turns it on. The payer then refuses a change that arrives without the card.
+3. **Opening a bank account.** A bank may accept the card as its check of who the customer is.
+
+A later stage adds benefit claims that states run, proof of a visit for Medicare and Medicaid, and age checks. Age checks also wait on research.
+
+## Children
+
+A child receives a provisional identity and no card.
+
+- **Locked by default.** No account or claim opens in a child’s name on its own.
+- **A guardian acts.** A parent or guardian uses their own card under a grant that names the child. The state signs the link between them.
+- **The lock lifts** when the young person receives a card.
+
+Having no card protects a child only where institutions require one. Until then the lock is the protection.
 
 ## Two ledgers
 
@@ -109,14 +129,13 @@ Signing without a trusted display is the weak point of the short-term track. Sof
 
 ## Open questions
 
-- Which use comes first? A lock on changing where federal payments go is the leading candidate.
-- Does a service need approval before it may ask for a full legal identity, and for nothing less?
+- How does a bank learn that a person holds a card, without a central list of cardholders? Until every adult has one, a thief can claim to have none.
 - Should a lost phone number return the same day, with notice and fast reversal?
 - Which federal body answers for a wrongful issuance?
 - Does the grant use a strict token profile or a purpose-built format?
-- How does the chip reach state cards that fall outside the federal standard?
-- What do children hold before they have a license?
 - Which outside reviewers read this before more is written?
+- What do the three problems cost today? The proposal has no estimate.
+- Are the proposed waits and delays in the README the right length?
 
 ## Older sections this page replaces
 
@@ -126,8 +145,9 @@ Signing without a trusted display is the weak point of the short-term track. Sof
 | README, readers and card functions | Existing security-key and signing standards. Certified readers move to research. | Settled |
 | Banking, independent ledger operator | The check at both ends, signed grants and the person’s own ledger. | Settled |
 | Healthcare, patient archive | Add the two records and the encounter grant. | Settled |
-| README, registering services | Approval only for requests for full legal identity. | Open |
+| README, registering services | Approval only for requests for full legal identity. | Settled |
 | Telecom, waiting for the original number | Same-day return with notice and fast reversal. | Open |
+| README, lifetime authority | Children hold a provisional identity, locked by default, and no card. | Settled |
 | README, remedy body | One paragraph and an open question. | Open |
 
 [Return to the national proposal](README.md)
