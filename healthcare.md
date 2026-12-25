@@ -8,6 +8,17 @@ A patient has an MRI on Monday, loses a wallet on Tuesday and receives the radio
 
 The starting point is a patient-controlled longitudinal record. People should be able to gather signed records from multiple providers and hold them in encrypted storage. They should choose which portions to share. A patient should be able to change insurers without giving the new insurer a permanent key to that history.
 
+The [current model](model.md) splits this study in two. The two records and the visit grant are short-term. The encrypted archive and its recovery shares are research.
+
+## Two records and the visit
+
+A hospital keeps its own record. Its notes, coding and insurance disposition live there, signed by the hospital. The patient cannot block or erase them. The patient keeps a separate record, and nothing enters it unless the patient was there or agreed.
+
+- **Check-in opens a window.** The patient signs a visit grant with the card. It names the care team, the orders placed that day, their results and a number of days. A lab result that arrives three days later is covered.
+- **An entry outside any visit stands out.** It is marked as written outside a visit, and the patient receives notice. It stays visible as pending to the next clinician. The patient can dispute it. The dispute attaches to the record and erases nothing.
+- **The insurer checks.** It refuses a claim that carries no proof of the visit. That stops a bill for a patient who was never there. It does not show that each billed service took place. A laboratory that never meets the patient bills under the order that the grant names.
+- **Emergencies are a named exception.** A clinician can treat a patient who has no card. The entry is flagged, and the patient receives notice afterward.
+
 ## A separate disclosure for each purpose
 
 | Recipient | What the recipient gets | What stays outside that permission |
@@ -46,7 +57,7 @@ An insurer also accumulates claims. Each claim names a diagnosis and a procedure
 
 ## Signing, delivery and recovery
 
-1. **Sign actions.** A service-specific signing key approves an instruction. Retire a lost card’s signing keys and enroll new ones. Keep historical public keys. They verify earlier signatures.
+1. **Sign actions.** The certified signing key on the card approves an instruction. Retire a lost card’s key and certify a new one. Keep historical public keys. They verify earlier signatures.
 2. **Receive records.** Give the radiology practice an authenticated, relationship-specific public encryption key. It can deliver an encrypted report while the patient is offline. The practice signs the report separately so the patient can verify the source.
 3. **Recover the archive.** Encrypt records with individual data keys. Protect those keys under a patient-controlled key hierarchy. At enrollment, establish a separate recovery path for the material that opens existing records. Include incoming records still encrypted to an older key. Test restoration of the encrypted index as well as the records themselves.
 
@@ -109,7 +120,7 @@ Decide who holds the key that opens the summary. A key that any licensed clinici
 
 ## Children, incapacity and death
 
-A parent or guardian holds the patient’s share for a child’s archive. A custody order can change who holds it. When the young person gains independent rights, replace the root key and issue new shares to them. Name in advance who may recover an archive after the patient dies or loses capacity. Name the legal authority too. The state token must never serve as that authority by default.
+A child has a provisional identity and no card, so a parent or guardian opens each visit with their own. A parent or guardian also holds the patient’s share for a child’s archive. A custody order can change who holds it. When the young person gains independent rights, replace the root key and issue new shares to them. Name in advance who may recover an archive after the patient dies or loses capacity. Name the legal authority too. The state token must never serve as that authority by default.
 
 ## The public-key register
 
@@ -135,6 +146,8 @@ The patient’s own device is the first monitor. The practice sends a signed rec
 - **Former trustee.** Replace a trustee. Then present the old trustee’s share with the state token. Recovery must fail.
 - **Suspended card.** Suspend a test card. Then use it to request archive ciphertext. The storage provider must refuse.
 - **Coming of age.** Transfer a child’s archive to the young person. Confirm that the parent’s shares no longer work.
+- **Outside a visit.** Add an entry with no visit behind it. It must be marked as written outside a visit, and the patient must receive notice.
+- **Phantom claim.** Submit a claim with no proof of a visit. The insurer must refuse it.
 - **Custodian compromise.** Confirm that the state token by itself can neither read the archive nor register a new key. Explicitly test and document what the selected recovery quorum can do without the patient.
 
 [Return to the national proposal](README.md#healthcare-case-study) · [Compare banking recovery](banking.md#replacing-a-lost-card-without-closing-the-account)

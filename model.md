@@ -2,7 +2,7 @@
 
 [Securing identity in the United States](README.md) · The current model · [Threat model](threat-model.md) · [Objections](objections.md)
 
-This page records the current position. Where an older section of another page disagrees, this page is newer. The last table lists those sections.
+This page records the current position. The other pages follow it, except where the last table marks a question as open.
 
 ## The basis
 
@@ -140,17 +140,17 @@ Below the set amount, a person signs without a trusted display. Software on a ph
 - What do the three problems cost today? The proposal has no estimate.
 - Are the proposed waits and delays in the README the right length?
 
-## Older sections this page replaces
+## Where the other pages stand
 
-| Page and section | What changes | Status |
+| Page and section | What changed | Status |
 | --- | --- | --- |
-| README, voluntary participation | Issuing is mandatory. Using stays optional. | Settled |
-| README, readers and card functions | Existing security-key and signing standards. A certified reader is required only for high-value actions. | Provisional |
-| Banking, independent ledger operator | The check at both ends, signed grants and the person’s own ledger. | Settled |
-| Healthcare, patient archive | Add the two records and the encounter grant. | Settled |
-| README, registering services | Approval only for requests for full legal identity. | Settled |
+| README, the chip | Mandatory issuing, existing standards, three things on the chip. | Rewritten |
+| README, legal identity requests | Approval only for a full legal identity. | Rewritten |
+| README, children | A provisional identity, locked by default, and no card. | Rewritten |
+| Banking | Checks at both ends, the owner’s ledger and card-present opening. The independent ledger moved to research. | Rewritten |
+| Healthcare | Two records and the visit grant. The archive is marked as research. | Rewritten |
+| README, certified reader | Required for high-value actions. | Provisional |
 | Telecom, waiting for the original number | Same-day return with notice and fast reversal. | Open |
-| README, lifetime authority | Children hold a provisional identity, locked by default, and no card. | Settled |
 | README, remedy body | One paragraph and an open question. | Open |
 
 [Return to the national proposal](README.md)

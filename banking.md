@@ -2,13 +2,15 @@
 
 [Securing identity in the United States](README.md) · Banking case study · [Healthcare case study](healthcare.md) · [Telecom case study](telecom.md)
 
-Banking puts the proposal under pressure because a single mistake can move money irrevocably. **Custody alone conveys no spending authority.** A bank may submit an instruction or decline to process it. The account owner’s keys authorize voluntary spending. The ledger must reject a debit unless it can verify that the owner approved that exact payment. A valid, limited delegation also suffices.
+Banking puts the proposal under pressure because a single mistake can move money irrevocably. **Custody alone conveys no spending authority.** A bank may submit an instruction or decline to process it. The account owner’s key authorizes voluntary spending. A bank at either end of a transfer must refuse it unless the owner approved that exact payment. A valid, limited grant also suffices.
 
-The pilot uses a separate banking card with its own keys. The owner registers spending keys, joint-owner rules and an independent recovery policy with the ledger service. The bank has no administrative route to replace them. One physical card could hold isolated credentials. Losing it would interrupt both functions.
+The owner signs with the certified signing key on the state card. Each bank keeps the key it first saw for an owner. The bank has no administrative route to replace it.
+
+In this page, “the ledger” means the paying bank’s own ledger.
 
 The case study covers account transfers, mandates and read access. Card payments at merchant terminals keep their existing network rules. A merchant terminal is no trusted display.
 
-This applies [zero trust principles](https://csrc.nist.gov/pubs/sp/800/207/final) to the bank itself. A useful test gives an attacker control of the bank’s application and local records. Can the attacker make an unauthorized transfer final or silently substitute a new owner key? Either outcome fails the design.
+This applies [zero trust principles](https://csrc.nist.gov/pubs/sp/800/207/final) to the bank itself. A useful test gives an attacker control of the bank’s application and local records. Can the attacker move money to another bank or silently substitute a new owner key? Either outcome fails the design. Three checks stand in the way: the bank at the other end, the owner’s own ledger and an audit. A false posting inside the one bank is a weaker case. The design detects it and does not prevent it.
 
 ```mermaid
 flowchart TD
@@ -23,36 +25,41 @@ flowchart TD
     State -->|Yes| Post["Commit both entries"]
 ```
 
-*Figure 1. The bank submits a request. The ledger checks the owner’s authorization before posting a debit.*
+*Figure 1. A bank checks the owner’s authorization before it posts a debit or accepts a transfer.*
 
 ## Payment authority
 
-### Who can see the ledger
+### Opening an account
 
-A ledger that approves every debit sees every debit. Left unbounded, it would contradict the rule that no central service holds a list of a person's purchases.
+No account opens unless the card is present. The person taps the card in a branch or on their own phone and enters the PIN. The bank checks the state’s certificate on the signing key and the signed claims. It then keeps that key for the life of the relationship.
 
-- Each bank, or a group of banks, contracts its own independent ledger operator. No national ledger exists.
-- An operator sees only the accounts of its client banks. It stores the authorization evidence and the posting. It holds no more payment detail than the bank already has.
-- The financial privacy rules that bind the bank also bind the operator.
-- A bank pays its operator, which strains the operator’s independence. The operator answers to the bank’s regulator. A bank cannot end the contract because the operator rejected a debit.
+A thief with a name, a birth date and a Social Security number has no card and opens nothing. An invented person has no card either. The rule takes effect once free cards have reached nearly every adult. What a recent arrival or a visitor presents is an [open question](model.md#open-questions).
 
-This proposal does not call for a central bank digital currency or a retail ledger run by any government. The common settlement service in the pilot is a test fixture for two simulated banks.
+### Who checks the bank
+
+- **The bank at the other end.** A transfer between banks carries the owner’s signature. The sending bank refuses to send without it. The receiving bank checks it against the state’s certificate and refuses to accept without it.
+- **The owner’s own ledger.** The owner keeps every grant and every receipt. Comparing that record with the bank’s postings exposes an entry that matches nothing.
+- **An audit.** An examiner can reconstruct each debit from its authorization.
+
+A posting inside one bank crosses no boundary. Only the last two checks reach it, and they detect a false entry after the fact. An earlier draft placed an independent ledger operator between the bank and every debit. That design prevents more and needs an institution that does not exist. It now lives in [docs/independent-ledger.md](docs/independent-ledger.md) as research.
+
+This proposal does not call for a central bank digital currency or a retail ledger run by any government.
 
 ### Debits the owner did not sign
 
-Banks post many debits that no owner approves one by one. Fees, returned deposits, error corrections and court orders are examples. If the ledger accepted them on the bank's word, a compromised bank would label a theft as a fee.
+Banks post many debits that no owner approves one by one. Fees, returned deposits, error corrections and court orders are examples. On the bank's word alone, a compromised bank would label a theft as a fee.
 
-Each such debit belongs to a named class with its own evidence.
+Each such debit resolves under a grant the owner signed or under a named exception with its own evidence.
 
-| Class | Evidence the ledger requires | What the ledger rejects |
+| Class | Evidence required | What is invalid |
 | --- | --- | --- |
 | **Fees and interest charges** | A fee schedule that the owner signed as a mandate, with a cap for each period. A new schedule takes effect only when the owner signs it. | A charge outside the schedule or above the cap. |
 | **Reversal of a credit** | A reference to the original credit and a return request signed by the institution that sent it. | A reversal the sender did not request, an amount above the original credit, or a second reversal. |
 | **Error correction** | An original entry that the bank itself created, and a compensating entry that references it within a published period. | A correction with no original entry, one above the original amount, or one against a credit that another institution sent. |
-| **Compulsory order** | The order's reference and issuing authority, recorded as a legal instruction. The operator confirms the order with that authority through a channel the bank does not control. | An order the operator cannot confirm, or an order recorded as owner consent. |
+| **Compulsory order** | The order's reference and issuing authority, recorded as a legal instruction. An auditor can confirm the order with that authority through a channel the bank does not control. | An order the authority does not confirm, or an order recorded as owner consent. |
 | **Closure or dormancy** | The notice the bank gave and a payout to a destination the owner registered. An unclaimed-property transfer counts as a compulsory order. | A payout to any other destination. |
 
-The owner receives notice of each one unless the law forbids it. The ledger rejects a bank debit that fits no class.
+The owner receives notice of each one unless the law forbids it. A bank debit that fits no class is invalid. The owner’s ledger shows it as unresolved, and an audit treats it as a false entry.
 
 ### Separate the ways an account can be used
 
@@ -78,6 +85,8 @@ The card signs:
 
 The owner sees those terms before signing. Every processor must use the same mandate and invoice identifiers.
 
+A mandate is a grant with a lane. The utility can create one kind of entry: a charge to itself within the cap. The bank issues short-lived tokens under the mandate. Each token names the mandate and is bound to the utility’s key, so a stolen token is useless to anyone else.
+
 **First bill.** The utility submits invoice 41 for $180. The ledger checks the mandate and records the invoice, amount and remaining $70 allowance in one transaction.
 
 **Retry.** The reply is lost. A second processor resubmits invoice 41. The ledger returns the original receipt. A changed amount under that invoice ID triggers a conflict. A new $100 invoice exceeds the remaining allowance and fails.
@@ -96,7 +105,7 @@ Where a taxpayer identifier is required, keep it in compliance systems. [FinCEN�
 
 ### A read-only view for a budgeting app
 
-Suppose the owner wants a budgeting app to refresh a household budget while the banking card stays at home. The owner reviews the following terms on a [certified reader or other approved display](README.md#where-the-person-sees-what-they-sign), then signs once with the banking card. These limits are illustrative.
+Suppose the owner wants a budgeting app to refresh a household budget while the card stays at home. The owner reviews the following terms on their own phone, then signs once with the card. A read-only grant moves no money, so it needs no [certified reader](README.md#where-the-person-sees-what-they-sign). These limits are illustrative.
 
 | Grant field | Terms the owner approves |
 | --- | --- |
@@ -125,7 +134,7 @@ It returns only the approved fields. A request to read another account fails eve
 
 ### Replacing a lost card without closing the account
 
-A person loses a wallet containing the civil ID and the banking card. A budgeting app has an open session. A joint owner is buying groceries. Payroll arrives tomorrow. The system should contain the loss while preserving the other owner’s access and incoming wages.
+A person loses a wallet containing the card. A budgeting app has an open session. A joint owner is buying groceries. Payroll arrives tomorrow. The system should contain the loss while preserving the other owner’s access and incoming wages.
 
 ```mermaid
 flowchart TD
@@ -139,7 +148,7 @@ flowchart TD
 
 *Figure 2. A fresh view restores approved access to the same account. The old credentials remain invalid.*
 
-**Bind the new key.** A genuine replacement civil ID alone cannot authorize the change. Recovery follows the [recovery floor](README.md#a-recovery-floor-every-service-must-meet). The card’s issuer and the ledger service each approve, and the joint owner can object. After that independent recovery, the replacement card generates a fresh key pair. The service updates the account’s key version and rejects the old key. It records the recovery evidence. The owner reviews the app, scope and expiration before a new view becomes active.
+**Bind the new key.** A genuine replacement civil ID alone cannot authorize the change. Recovery follows the [recovery floor](README.md#a-recovery-floor-every-service-must-meet). The card’s issuer and the bank each approve, and the joint owner can object. After that independent recovery, the replacement card generates a fresh key pair. The service updates the account’s key version and rejects the old key. It records the recovery evidence. The owner reviews the app, scope and expiration before a new view becomes active.
 
 ### Decide what survives a freeze
 
@@ -181,64 +190,41 @@ Only competing uses of the same balances, grant limits or owner policies need a 
 
 [Corda’s notary service](https://docs.r3.com/en/platform/corda/5.2/developing-applications/ledger/notaries.html) illustrates a narrower form of agreement. A designated group checks whether specific inputs have already been spent. The proposed pilot uses ordinary database transactions for that check.
 
-### How a transfer becomes final
+### How a transfer crosses between banks
 
-For the pilot, two simulated banks use a common settlement service for a single test asset. Each bank has an application identity. Neither has administrative access to the service. The service checks the owner’s authorization independently and maintains both account partitions.
+The sending bank attaches the owner’s signed approval. The receiving bank checks the signature against the state’s certificate and refuses a transfer that lacks one. Both banks record the same transfer ID, so a retry returns the original receipt.
 
-```mermaid
-sequenceDiagram
-    participant A as Bank A
-    participant S as Settlement service
-    participant B as Bank B
-    Note over S: Holds both test accounts
-    A->>S: Send signed transfer T17 for $500
-    S->>S: Debit A, credit B and record T17 in one transaction
-    S--xA: Reply lost after commit
-    Note over B: The credit can be read later
-    A->>S: Retry T17 with the same terms
-    S-->>A: Return the original receipt
-    B->>S: Reconcile T17 after reconnecting
-```
+Each bank must reserve its side and honor the same durable decision to commit or abort. A participant that loses contact keeps its reservation until it learns the outcome. A timeout alone cannot safely reverse an irrevocable transfer.
 
-*Figure 3. Both postings commit together. The original receipt resolves a lost reply.*
-
-### One durable decision per transfer
-
-A sender that times out queries the existing transfer ID or retries it with identical terms. The service authenticates the caller before disclosing the result. Once T17 commits, the recipient can reconcile it even if its bank was offline. A request that reuses T17 with a new destination fails.
-
-If the banks operate separate ledgers, each must reserve its side. Each must honor the same durable decision to commit or abort. A participant that loses contact keeps its reservation until it learns the outcome. A timeout alone cannot safely reverse an irrevocable transfer.
-
-### The boundary of the guarantee
-
-The pilot trusts the independent service to run the checks and order conflicting requests. Tolerating a compromised operator takes more. Independent validators would have to verify the evidence before finality. They would also have to prevent conflicting decisions. An audit log alone can only expose an invalid entry after the fact.
-
-Actual [interbank settlement](https://www.federalreserve.gov/paymentsystems/fednow-additional-questions-and-answers.htm) also moves value between institutions. A pilot using a single simulated asset leaves funding, finality across payment systems and the identity of the real asset issuer open.
+Actual [interbank settlement](https://www.federalreserve.gov/paymentsystems/fednow-additional-questions-and-answers.htm) also moves value between institutions. This case study leaves funding and finality across payment systems open.
 
 ## Financial acceptance tests and decisions before launch
 
-Use synthetic balances, two bank clients, an independent ledger service and a physical signing card. Give one client administrative control of its own records. Test whether it can make an unauthorized debit appear final to others.
+Use synthetic balances, two banks and a physical card. Give one client administrative control of its own records. Test whether it can make an unauthorized debit appear final to others.
 
 ### Acceptance tests
 
 | Attempt or failure | Required result |
 | --- | --- |
 | **Present a stolen SSN, payroll alias and authentic replacement ID.** | No new key, view, debt or debit appears on the existing account. |
-| **Have the compromised bank submit an unauthorized debit.** | The ledger rejects it. Altering the bank’s local statement leaves the independent balance unchanged. |
+| **Present a full identity dossier and no card to open an account.** | The bank refuses. |
+| **Have the compromised bank send an unsigned transfer to another bank.** | The receiving bank refuses it. The owner’s ledger shows no matching approval. |
+| **Present a token that names no mandate.** | The receiving bank refuses it. |
 | **Try a copied token from another app or a payment through a view.** | The recipient key check or scope check fails. Neither request discloses new account data. |
 | **Race two signed $80 transfers against $100. Retry the winner after losing its reply.** | One transfer settles. The payer has $20, one payee receives $80, and the retry returns the same receipt. |
 | **Revoke a payment grant while an invoice is in flight.** | The order of commitment decides the result. A later debit fails. An earlier commitment remains visible. |
 | **Lose card A, recover with card C and restore the read-only view.** | After freeze confirmation, the old session and view fail even with a cached token. The joint owner retains access and payroll arrives. |
-| **Have the compromised bank post a $50,000 fee.** | The ledger rejects it because the signed fee schedule caps the charge. |
-| **Have the bank reverse a $200 deposit twice.** | The first reversal posts. The second fails. |
-| **Have the compromised bank reverse a payroll credit that the employer’s bank never asked to return.** | The ledger rejects it because no signed return request exists. |
-| **Have the compromised bank submit a court order that the court never issued.** | The operator cannot confirm the order, and the ledger rejects the debit. |
+| **Have the compromised bank post a $50,000 fee inside its own ledger.** | No other bank sees it. The owner’s ledger flags it as unresolved because the signed fee schedule caps the charge. The audit treats it as a false entry. |
+| **Have the bank reverse a $200 deposit twice.** | The first reversal resolves. The owner’s ledger flags the second. |
+| **Have the compromised bank reverse a payroll credit that the employer’s bank never asked to return.** | The owner’s ledger flags it because no signed return request exists. |
+| **Have the compromised bank submit a court order that the court never issued.** | The auditor cannot confirm the order. The owner’s ledger shows the debit as unresolved. |
 
 ### Decisions before real funds move
 
 **Governance.** Decide:
 
-- who appoints validators
-- which failures the system can tolerate
+- who audits entries inside a single bank
+- how fast a flagged entry must be reversed
 - how to contest conflicting records
 
 Record compulsory orders under their own legal authority, separate from owner consent.

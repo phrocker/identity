@@ -47,7 +47,7 @@ The recovery floor makes a fire victim wait a week for high-risk changes. The te
 
 ## 6. Several parts are research
 
-The authors know of no certified card that offers post-quantum signatures, hybrid encryption and an unlinkable proof together. Banks do not have independent ledger operators. A state does not hold a recovery token for each resident. Each may be sound. None is a product.
+The authors know of no certified card that offers post-quantum signatures, hybrid encryption and an unlinkable proof together. A state does not hold a recovery token for each resident. Each may be sound. None is a product.
 
 **What would answer it:** a label on every section. Mark each one as deployable now, deployable with engineering, or research.
 

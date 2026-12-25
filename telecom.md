@@ -61,7 +61,7 @@ A person without the original number misses calls from an employer, a school or 
 
 ## When the carrier fails anyway
 
-A bribed employee or a breached provisioning system can still move a line. A bank in this proposal has an independent ledger that checks its work. A carrier has no such checker for a SIM change inside its own network. The pilot cannot make a wrongful move impossible. It can make one loud, short and nearly worthless.
+A bribed employee or a breached provisioning system can still move a line. A transfer between banks meets a second bank that checks it. A SIM change inside one carrier meets nobody. The pilot cannot make a wrongful move impossible. It can make one loud, short and nearly worthless.
 
 - **Loud.** The provisioning system records the signed proof for every move. A move with no proof alerts an auditor outside the retail and support chain. The subscriber receives notice through a channel that is not the phone.
 - **Short.** The carrier reverses a move with no proof within a published time. For a transfer, the number portability administrator keeps the signed authorization. A transfer without one goes back.
