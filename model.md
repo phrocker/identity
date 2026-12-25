@@ -21,7 +21,7 @@ In a relationship that already exists, no single institution can act as the pers
 - **Privacy.** The chip must reveal nothing that identifies the holder before the holder enters the PIN.
 - **Standards.** Each part exists today in government and commercial cards. The proposal adds no new protocol.
 
-Issuing the chip is mandatory. Using it is the person’s choice. A card for people who do not drive is free. No service may demand the card for anonymous or low-risk activity.
+Issuing the chip is mandatory. Using it is the person’s choice, with one exception: a bank account needs it. That makes the card necessary in practice, so a card for people who do not drive is free and a staffed desk serves people with few documents. No service may demand the card for anonymous or low-risk activity.
 
 Federal rules already fix what a state card must contain before federal agencies accept it. They [name the barcode on the back](https://www.law.cornell.edu/cfr/text/6/37.19). A chip is an addition to that list. Those rules do not reach cards outside the federal standard, so the push must cover them by another route. Coverage then takes one renewal cycle, so early replacement should be free.
 
@@ -39,7 +39,7 @@ Three uses launch together.
 
 1. **Sign-in to federal accounts.** One integration reaches many agencies, and people use it several times a year.
 2. **A lock on changing where federal payments go.** A person turns it on. The payer then refuses a change that arrives without the card.
-3. **Opening a bank account.** A bank may accept the card as its check of who the customer is.
+3. **Opening a bank account.** No account opens unless the card is present. The person taps the card in a branch or on their own phone. The rule takes effect once free cards have reached nearly every adult.
 
 A later stage adds benefit claims that states run, proof of a visit for Medicare and Medicaid, and age checks. Age checks also wait on research.
 
@@ -129,7 +129,8 @@ Signing without a trusted display is the weak point of the short-term track. Sof
 
 ## Open questions
 
-- How does a bank learn that a person holds a card, without a central list of cardholders? Until every adult has one, a thief can claim to have none.
+- What does a person present who has no state card, such as a recent arrival or a visitor?
+- May a credential held in a phone stand in for the card, and for which actions?
 - Should a lost phone number return the same day, with notice and fast reversal?
 - Which federal body answers for a wrongful issuance?
 - Does the grant use a strict token profile or a purpose-built format?
