@@ -15,9 +15,10 @@ In a relationship that already exists, no single institution can act as the pers
 ## The card
 
 - **Where.** A chip in every driver’s license and state ID card that a state issues, switched on by default. That includes cards outside the federal standard. The chip carries no field for immigration status.
-- **Sign-in.** The chip works as a security key. It holds a separate key for each service and refuses a look-alike site. It taps to a phone or plugs into a laptop, so no reader network is needed.
+- **Sign-in.** The chip works as a security key. It holds a separate key for each service and refuses a look-alike site. It taps to a phone or plugs into a laptop, so sign-in needs no reader.
 - **Signing.** The chip also holds one signing key that the state certifies. Any receiver can check a signature made with it.
 - **Claims.** The chip carries a statement that the state signed about who the holder is.
+- **High-value actions.** A change to where money goes, and any action above a set amount, needs a reader with its own screen. The reader shows what the chip will sign. A person owns one or uses one at a staffed desk. This rule is provisional and may change after a pilot.
 - **Privacy.** The chip must reveal nothing that identifies the holder before the holder enters the PIN.
 - **Standards.** Each part exists today in government and commercial cards. The proposal adds no new protocol.
 
@@ -38,7 +39,7 @@ The card does not stop a scam in which the real holder approves the payment. The
 Three uses launch together.
 
 1. **Sign-in to federal accounts.** One integration reaches many agencies, and people use it several times a year.
-2. **A lock on changing where federal payments go.** A person turns it on. The payer then refuses a change that arrives without the card.
+2. **A lock on changing where federal payments go.** A person turns it on. The payer then refuses a change that arrives without the card. Such a change is a high-value action, so it needs the reader or a staffed desk.
 3. **Opening a bank account.** No account opens unless the card is present. The person taps the card in a branch or on their own phone. The rule takes effect once free cards have reached nearly every adult.
 
 A later stage adds benefit claims that states run, proof of a visit for Medicare and Medicaid, and age checks. Age checks also wait on research.
@@ -122,16 +123,16 @@ Germany issues cards with an online function to nearly everyone. A 2024 survey f
 
 | Track | What belongs in it |
 | --- | --- |
-| **Short term.** The parts exist. Rules must change. | The chip. Mandatory issuing. A lock on weak channels. Recovery with a second card, a wait, notice and two institutions. Signed grants with lanes. The check at both ends. The institution keeps the burden of proof. |
-| **Research.** No product exists. | A display the person can trust while signing. An age check that links nothing. Signatures that outlive the algorithm change. An encrypted archive with recovery shares. One grant format for merchants, caregivers and software agents. |
+| **Short term.** The parts exist. Rules must change. | The chip. Mandatory issuing. A lock on weak channels. Recovery with a second card, a wait, notice and two institutions. A reader with its own screen for high-value actions, which needs engineering. Signed grants with lanes. The check at both ends. The institution keeps the burden of proof. |
+| **Research.** No product exists. | An age check that links nothing. Signatures that outlive the algorithm change. An encrypted archive with recovery shares. One grant format for merchants, caregivers and software agents. |
 
-Signing without a trusted display is the weak point of the short-term track. Software on a phone can show one grant and submit another. Caps, lanes and the person’s own ledger limit that harm. They do not remove it. The [threat model](threat-model.md) lists every attacker, each defense and what remains.
+Below the set amount, a person signs without a trusted display. Software on a phone can show one grant and submit another. Caps, lanes and the person’s own ledger limit that harm. They do not remove it. The [threat model](threat-model.md) lists every attacker, each defense and what remains.
 
 ## Open questions
 
 - What does a person present who has no state card, such as a recent arrival or a visitor?
 - May a credential held in a phone stand in for the card, and for which actions?
-- Should a reader with its own screen be required above a set amount?
+- What amount triggers the reader, and who pays for it?
 - Should a lost phone number return the same day, with notice and fast reversal?
 - Which federal body answers for a wrongful issuance?
 - Does the grant use a strict token profile or a purpose-built format?
@@ -144,7 +145,7 @@ Signing without a trusted display is the weak point of the short-term track. Sof
 | Page and section | What changes | Status |
 | --- | --- | --- |
 | README, voluntary participation | Issuing is mandatory. Using stays optional. | Settled |
-| README, readers and card functions | Existing security-key and signing standards. Certified readers move to research. | Settled |
+| README, readers and card functions | Existing security-key and signing standards. A certified reader is required only for high-value actions. | Provisional |
 | Banking, independent ledger operator | The check at both ends, signed grants and the person’s own ledger. | Settled |
 | Healthcare, patient archive | Add the two records and the encounter grant. | Settled |
 | README, registering services | Approval only for requests for full legal identity. | Settled |

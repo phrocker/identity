@@ -104,7 +104,8 @@ If an assumption fails, the rows that depend on it fail too. The last section na
 
 | Threat | Defense | What remains | Test |
 | --- | --- | --- | --- |
-| Malware shows one grant and submits another | Caps and lanes bound the grant. The receipt in the person’s ledger shows what was signed. | **The altered action goes through, within the cap.** A reader with its own screen would stop it. | Alter a grant in transit on a test phone. Confirm the cap holds and the ledger shows the altered terms. |
+| Malware shows one grant and submits another | A reader with its own screen shows what the chip will sign. It is required for a change to where money goes and above a set amount. Elsewhere, caps and lanes bound the grant, and the receipt in the person’s ledger shows what was signed. | **Below that amount the altered action goes through, within the cap.** | Alter a grant in transit on a test phone. Confirm the cap holds and the ledger shows the altered terms. |
+| A tampered reader shows false terms | Each certified reader carries a maker’s certificate. The chip checks it before a high-value signature. | A flaw in a certified model. | Present an uncertified reader for a high-value action. The chip refuses. |
 | A scammer coaches the real cardholder | The display shows a verified payee name and marks a first payment. A service may delay a new destination. | **A person who is persuaded will sign.** No cryptography prevents that. | Coach a test subject through a transfer. Measure how often the warnings stop it. |
 | The person’s own ledger is read or lost | It is encrypted, and recovery shares can restore it. | Malware on an unlocked device can read it. | Take a copy of the stored ledger. It cannot be read without the key. |
 | A willing person opens an account for a criminal | The account is tied to a real, proofed person. | The account exists. It is attributable. | None. This is a matter for enforcement. |
@@ -117,6 +118,7 @@ If an assumption fails, the rows that depend on it fail too. The last section na
 | A lost or broken card locks the owner out | The recovery card. Essential access continues during any wait. | No new bank account until recovery ends. | Destroy a test card. Confirm benefits and prescriptions still work. |
 | A person cannot get a card | A free card for people who do not drive. A staffed desk for people with few documents. | **A person the desk still refuses has no bank account.** | Send applicants with thin documents to a desk. Count refusals and appeals. |
 | An issuer revokes a card to punish its holder | Revoking a card closes no existing account, because each account is bound to a key. Revocation needs a stated cause, notice and an appeal to independent reviewers. | **The person can open no new account while the card is revoked.** | Revoke a test card. Existing accounts keep working. The appeal reaches a reviewer outside the issuer. |
+| A person cannot reach a reader | A staffed desk has one. A bank branch or a post office can serve. | A trip for each high-value action. | Count the participants who live within a set distance of a reader. |
 | The desk network is closed or overloaded | Published service levels. | Recovery is slower. | Measure recovery time when half the desks are closed. |
 
 ## Privacy
@@ -141,7 +143,7 @@ If an assumption fails, the rows that depend on it fail too. The last section na
 ## The gaps, stated plainly
 
 1. **Wrongful issuance.** The whole design rests on the desk that first checks who a person is. A forged document or two colluding clerks defeat it. Notice and the remedy body limit the harm. They do not prevent it.
-2. **Malware on the person’s device.** It can change what the person signs. Caps bound the harm.
+2. **Malware on the person’s device.** Below the amount that triggers the reader, it can change what the person signs. Caps bound the harm.
 3. **A persuaded cardholder.** The card proves who approved. It cannot prove that the approval was wise.
 4. **The recovery path.** It is as strong as its rules and its desks, and attackers will go there once the card holds.
 5. **Exclusion.** A bank account now needs a card. A person the desk refuses, or whose card an issuer revokes, can open no new account.
@@ -152,8 +154,8 @@ If an assumption fails, the rows that depend on it fail too. The last section na
 - Force or threats against the cardholder.
 - An attacker who controls a chip laboratory and an issuer together.
 
-## Open decision
+## A provisional decision
 
-A small reader with its own screen would close gap 2 for the actions where it matters. One option is to require it above a set amount and for a change of payment destination. The cost is a device that people must own or reach at a staffed desk.
+A reader with its own screen is required for a change to where money goes and above a set amount. That closes gap 2 where it matters most. The cost is a device that people must own or reach at a staffed desk. The rule may change after a pilot shows how many people can reach one.
 
 [Return to the current model](model.md)
