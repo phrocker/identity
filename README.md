@@ -26,7 +26,7 @@ Personal facts are valuable to a thief because institutions accept them as proof
 
 | What a thief takes | What it buys today | What it buys under this proposal | What remains |
 | --- | --- | --- | --- |
-| A name, a birth date, a Social Security number, a scan of an ID | A new account, a tax refund, a benefit claim, a pass through a recovery quiz. | Nothing at a record its owner has used with the card. Nothing at any covered institution once its stage begins. | Value during the first year at records nobody has locked, and at any institution the rules do not reach. |
+| A name, a birth date, a Social Security number, a scan of an ID | A new account, a tax refund, a benefit claim, a pass through a recovery quiz. | Nothing at a record its owner has used with the card. Nothing at any covered institution once its stage begins. | Value during the first year at records nobody has locked, and at any institution the rules do not reach. A forged physical ID can still deceive a clerk at a desk. |
 | Account, card and phone numbers | A debit, a purchase, a texted code. | Nothing. A number receives. It never authorizes. | Card purchases, until grants replace stored card numbers. |
 | Who a person’s bank and doctor are, and what happened there | A convincing call from “your bank”. | Less. A real institution signs what it sends, so an unsigned call proves nothing. | A person who trusts the caller anyway. |
 | The records themselves | Exposure, blackmail and discrimination. | The same. | Only holding less reduces this. |
@@ -38,7 +38,7 @@ Four rules do that work.
 3. **Institutions prove themselves too.** A bank, an agency or a clinic signs its calls and messages, and the person’s phone checks the signature. An institution never asks for an approval, a PIN or a payment on a call that the person did not start. That second rule protects a person whose phone cannot check a signature. Some banks [already let a customer confirm a call in their app](https://android-developers.googleblog.com/2024/03/battling-impersonation-scams-monzo-innovative-approach.html?hl=en).
 4. **Hold less.** An institution checks a signed claim and keeps a receipt in place of the facts. A bank still needs a name and an address to serve a customer. It does not need a birth date, a Social Security number or a copy of an ID once it has checked the claim. Where the law requires an identifier, the chip seals one for the agency that needs it, and nobody else can read it. Austria [derives a separate identifier for each sector](https://www.digitalaustria.gv.at/eng/insights/E-Gov-A-Z_EN/Key-technologies/Sector-specific-personal-identifier-ssPIN.html) from a source number that agencies may not store.
 
-A person with no card is not turned away. That person shows a physical ID to a clerk, who compares a living face. An object in a hand is no copy. States also issue a card early and free to anyone who asks.
+A person with no card is not shut out. A state issues a card early and free to anyone who asks. On an existing record, that person goes to a staffed desk with a physical ID. The desk applies the [recovery rules](#recovery): a wait, and notice to the owner. A new bank account still needs the card.
 
 Rules 1 and 2 take away the value of stolen facts for impersonation. Rule 3 takes away part of their value for deception. Rule 4 shrinks what there is to steal. The rest of this page describes the card and the records that make those rules workable.
 
@@ -80,7 +80,7 @@ Three uses launch together.
 
 1. **Sign-in to federal accounts.** One integration reaches many agencies, and people use it several times a year.
 2. **A lock on changing where federal payments go.** The record locks the first time its owner uses the card with that payer. The payer then refuses a change that arrives without the card. Such a change is a high-value action, so it needs the reader or a staffed desk.
-3. **Opening a bank account.** No account opens unless the card is present. The person taps the card in a branch or on their own phone. The rule takes effect once free cards have reached nearly every adult.
+3. **Opening a bank account.** No account opens unless the card is present. The person taps the card in a branch or on their own phone. The rule takes effect at the banks’ stage, eight months after the first cards.
 
 A later stage adds benefit claims that states run, proof of a visit for Medicare and Medicaid, grants in place of card numbers stored at merchants, and age checks. Age checks also wait on research.
 
@@ -185,7 +185,7 @@ Below the set amount, a person signs without a trusted display. Software on a ph
 ## Open questions
 
 - Which institutions fall in which stage of the one-year end to copies as proof?
-- Can issuers supply a free card early to everyone who asks within that year?
+- Can issuers supply a free card early to everyone who asks within that year? At renewal pace alone, most adults would hold no chip card when the last stage begins.
 - Which stored facts can an institution drop today, and which need a rule change first?
 - What does a person present who has no state card, such as a recent arrival or a visitor?
 - May a credential held in a phone stand in for the card, and for which actions?

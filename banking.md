@@ -33,7 +33,7 @@ flowchart TD
 
 No account opens unless the card is present. The person taps the card in a branch or on their own phone and enters the PIN. The bank checks the state’s certificate on the signing key and the signed claims. It then keeps that key for the life of the relationship.
 
-A thief with a name, a birth date and a Social Security number has no card and opens nothing. An invented person has no card either. The rule takes effect once free cards have reached nearly every adult. What a recent arrival or a visitor presents is an [open question](README.md#open-questions).
+A thief with a name, a birth date and a Social Security number has no card and opens nothing. An invented person has no card either. The rule takes effect at the banks’ stage, eight months after the first cards. A person with no card asks the state for one, free and ahead of renewal. What a recent arrival or a visitor presents is an [open question](README.md#open-questions).
 
 ### Who checks the bank
 

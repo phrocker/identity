@@ -92,11 +92,18 @@ An institution may not accept a fact, a number, a document image or a recording 
 | 2 | Month 8 | Banks: opening an account and recovering access. |
 | 3 | Month 12 | Carriers, insurers and every other institution that the statute names. |
 
-Three conditions keep the deadline from shutting people out.
+These conditions keep the deadline from shutting people out.
 
 - **A free card on request.** A state issues one early to anyone who asks. Nobody waits for a renewal date.
-- **A desk for people with no card.** A clerk who compares a living face with a physical ID has accepted no copy.
+- **A staffed desk for an existing record.** A person with no card brings a physical ID. The desk applies the waiting period and sends notice to the owner, as the recovery rules require. A forged ID can deceive a clerk. The wait and the notice give the real owner time to object.
+- **No desk path for a new bank account.** That needs the card. A person without one asks for the free card first.
+- **An institution with no desk uses one.** An online bank sends the person to a post office or a partner branch.
+- **The desk is a duty.** An institution could answer the liability rule by refusing everyone who has no card. The statute must require the desk path.
 - **The recovery rules still apply.** A person who has lost a card follows them. The institution owns no loss for a recovery that met them.
+
+The rule does not move a loss that the cardholder approved with their own card. [When the real cardholder is deceived](#when-the-real-cardholder-is-deceived) covers that case.
+
+**The year is the risk in this section.** States replace cards on a cycle of several years. At that pace most adults would hold no chip card at month 12. The deadline then rests on two things: how many early cards a state can issue, and how many people a desk can serve. The pilot must measure both before the statute fixes the months.
 
 ## Measure what a stolen record is worth
 
@@ -142,6 +149,7 @@ Synthetic records test the protocol. They cannot test proofing, exceptions or re
 | A caller with a stolen record poses as the subject’s bank. | The subject’s phone shows that the call carries no signature from the bank. |
 | A tester submits a recorded face and a scan of an ID to a remote identity check. | A service that follows the standard accepts neither as proof. |
 | A person signs in once with the card, and a tester then tries a change by phone with personal facts. | The record is locked. The service refuses. |
+| A person with a forged physical ID and no card asks a desk to change where a payment goes. | The desk applies the waiting period and sends notice. The owner objects, and nothing changes. |
 | A service accepts a birth date and a Social Security number to reset access. | The service fails the standard. Once its stage has begun, it owns any loss. |
 | A tester reads a participating bank’s customer table. | It holds public keys, receipts and relationship identifiers. It holds no Social Security number in readable form. |
 | A tester presents an account number alone to pull money. | The bank refuses. |
