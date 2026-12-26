@@ -32,7 +32,7 @@ The goal is to make stolen information worth less. The first step removes its va
 
 The [front page](README.md#the-card) says which cards carry the chip and who must issue it. This section covers how the chip works.
 
-The chip uses standards that exist today. It generates key pairs and retains the private keys in its secure element. A PIN unlocks it, with limits on failed attempts. It taps to a phone or plugs into a laptop, so sign-in needs no reader. It must reveal nothing that identifies the holder before the PIN is entered. The card has no screen, so [a high-value action needs a reader that shows what the chip will sign](#where-the-person-sees-what-they-sign).
+The chip uses standards that exist today. It generates key pairs and retains the private keys in its secure element. A PIN unlocks it, with limits on failed attempts. It taps to a phone, and a sign-in on a laptop goes through the phone. Sign-in needs no reader. It must reveal nothing that identifies the holder before the PIN is entered. The card has no screen, so [a high-value action needs a reader that shows what the chip will sign](#where-the-person-sees-what-they-sign).
 
 Each service gets a different sign-in key. A hospital can recognize a returning patient without learning the key that patient uses with a tax agency.
 
@@ -45,7 +45,7 @@ The card has no screen. Whatever shows the recipient and terms is part of the se
 | Level | Actions | What shows the terms |
 | --- | --- | --- |
 | **Everyday** | Sign-in. A grant within a cap. A payment below a set amount. | The person’s own phone or laptop. Caps bound what a false display can cost. |
-| **High-value, away from a desk** | A change to where money goes. Any action above the set amount. | The person’s own phone. The action takes effect only after a wait and a notice through a second channel. |
+| **High-value, away from a desk** | A change to where money goes. Any action above the set amount. | The person’s own phone. The action takes effect only after a wait and a notice. One copy of the notice travels off that phone. |
 | **High-value, at a staffed desk** | The same actions, with no wait. | A certified reader with its own display and PIN pad. |
 
 No phone offers a display that malware cannot alter and that every app may use. Android built one. Its own source notes say [few device makers or developers adopted it](https://gitlab.e.foundation/e/os/android_frameworks_base/-/commit/3d9d17788fb713787bda740a335304d1b346e19b). Away from a desk, the defense is therefore time: the wait and the notice let the person stop a change they did not make. Nobody needs a reader at home, though a person may buy one.
@@ -62,7 +62,7 @@ The chip holds three things with different privacy properties. The standard keep
 
 **One identity key, with signed claims.** The state certifies this key and signs a statement about who the holder is. The person presents them only to open or recover an account that requires a legal identity. Such an institution learns the name anyway, so the key tells it nothing more. The key signs no payment, no grant and no sign-in. A service that may ask for the claims can check them without calling the state.
 
-**An account key for each institution.** When an account opens, the chip creates a signing key for that institution alone. The institution stores the public half. Later instructions carry a signature from that key. Two institutions hold different keys and cannot match them. The identity key signs each new account key once, at opening, so the institution knows that both keys live on one genuine card.
+**An account key for each institution.** When an account opens, the chip creates a signing key for that institution alone. The institution stores the public half. Later instructions carry a signature from that key. Two institutions hold different keys and cannot match them. The identity key signs each new account key once, at opening, so the institution knows that both keys live on one genuine card. The chip signs only a key that it derived itself. Malware therefore cannot have a key of its own certified.
 
 The chip stores none of these per-service keys. It derives each one from a secret that never leaves it, and the service keeps a sealed handle that only the chip can open. Security keys on sale today work this way. A card therefore serves any number of accounts over its life.
 

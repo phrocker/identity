@@ -90,7 +90,7 @@ An earlier draft ended the practice everywhere within one year of the first card
 
 The trigger is therefore availability, with a fixed backstop.
 
-- **A stage begins in a state** once a free card can be had within a week in every county of that state.
+- **A stage begins in a state** once a free card can be had within a week in every county of that state. The oversight body measures this with test applicants. It does not take the state’s word.
 - **The backstop** is a date in the statute. The starting proposal is 36 months after the first cards. Every stage begins everywhere on that date.
 
 | Stage | Begins in a state | Who it covers |
@@ -116,7 +116,8 @@ Federal law cannot order a state to issue one. Some state may still issue none o
 
 The backstop therefore never forbids service. It moves the loss.
 
-- An institution may still serve a resident of that state who shows a physical ID in person. This is the one exception to the rule that a new bank account needs the card.
+- An institution may still serve a resident of that state who shows a physical ID in person. This is the one exception to the rule that a new bank account needs the card. The institution checks the ID against that state’s own records.
+- A thief anywhere can pose as a resident of that state with a forged ID. The institution owns the loss, and the victim still has a false account to clear.
 - The institution owns every loss on that account, and high-risk changes wait longer.
 - The federal money that pays for chips goes only to states that issue them.
 
@@ -226,5 +227,23 @@ A standard cannot settle those questions on its own. Participation should never 
 Voting is out of scope. Ballot secrecy and voter eligibility raise different problems. This proposal offers no answer to them.
 
 Age checks carry a specific risk. Laws that require age verification for websites could turn the card into a condition of reading the internet. The standard permits an age proof only as an unlinkable answer that creates no account. A service may not retain it. No rule in the standard may make the card the only acceptable proof of age.
+
+## Open questions
+
+The [front page](README.md#open-questions) lists the questions that block the core. These remain.
+
+- How does a person watch the public log of issued cards when the log names nobody?
+- Where does a person’s own ledger live? It must survive a house fire without becoming one large store worth stealing.
+- How does a grant handle a bill whose amount varies, such as a utility bill or a hotel hold?
+- Which stored facts can an institution drop today, and which need a rule change first?
+- What does a person present who has no state card, such as a recent arrival or a visitor?
+- What amount triggers the wait, and how long is it?
+- Who approves a service that asks for a full legal identity, and how does a refused service appeal?
+- Should a lost phone number return the same day, with notice and fast reversal?
+- Does the grant use a strict token profile or a purpose-built format?
+- Are the [proposed waits and delays](rollout.md#numbers-the-pilot-must-publish) the right length?
+- A resident has lost every device and document, and the issuing agency is also the subject of a dispute. How does that resident recover access?
+- Should a state office and an independent trustee be able to restore encrypted records together?
+- What evidence would convince an independent reviewer that routine use cannot be tracked across services?
 
 [Return to the front page](README.md)

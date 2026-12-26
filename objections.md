@@ -18,7 +18,7 @@ Germany has issued chip cards with an online function since 2010. A 2024 survey 
 
 **What would answer it:** one use that people need often and that works on the first day.
 
-**The current reply:** issuing is now mandatory and the chip is on by default. Three uses launch together: sign-in to federal accounts, a lock on payment changes and opening a bank account. Whether people use them often enough is still unproven.
+**The current reply:** a state that takes part puts the chip in every card, switched on by default. Three uses launch together: sign-in to federal accounts, a lock on payment changes and opening a bank account. Whether people use them often enough is still unproven.
 
 ## 3. The rules may not need the card
 
