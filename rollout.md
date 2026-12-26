@@ -82,15 +82,22 @@ Germany issues cards with an online function to nearly everyone. A 2024 survey f
 - People use the PIN often enough to remember it, and a desk can reset it quickly.
 - A real use exists on the day the first cards go out.
 
-## The one-year end to copies as proof
+## The staged end to copies as proof
 
-An institution may not accept a fact, a number, a document image or a recording as proof once its stage begins. An institution that does so owns the whole loss. The clock starts when the first cards go out. The stages below are a starting proposal.
+An institution may not accept a fact, a number, a document image or a recording as proof once its stage begins. An institution that does so owns the whole loss.
 
-| Stage | Starts | Who it covers |
+An earlier draft ended the practice everywhere within one year of the first cards. States replace cards on a cycle of several years, so that deadline would have arrived before the cards. A deadline tied to the share of adults who hold a card fails the other way. Every state and every bank can wait for the others, and the date slips for decades.
+
+The trigger is therefore availability, with a fixed backstop.
+
+- **A stage begins in a state** once a free card can be had within a week in every county of that state.
+- **The backstop** is a date in the statute. The starting proposal is 36 months after the first cards. Every stage begins everywhere on that date.
+
+| Stage | Begins in a state | Who it covers |
 | --- | --- | --- |
-| 1 | Month 4 | Federal payers: changes to where a payment or a refund goes. |
-| 2 | Month 8 | Banks: opening an account and recovering access. |
-| 3 | Month 12 | Carriers, insurers and every other institution that the statute names. |
+| 1 | When the availability test is met | Federal payers: changes to where a payment or a refund goes. |
+| 2 | Four months later | Banks: opening an account and recovering access. |
+| 3 | Eight months later | Carriers, insurers and every other institution that the statute names. |
 
 These conditions keep the deadline from shutting people out.
 
@@ -103,7 +110,21 @@ These conditions keep the deadline from shutting people out.
 
 The rule does not move a loss that the cardholder approved with their own card. [When the real cardholder is deceived](#when-the-real-cardholder-is-deceived) covers that case.
 
-**The year is the risk in this section.** States replace cards on a cycle of several years. At that pace most adults would hold no chip card at month 12. The deadline then rests on two things: how many early cards a state can issue, and how many people a desk can serve. The pilot must measure both before the statute fixes the months.
+### A state that issues no chip card
+
+Federal law cannot order a state to issue one. Some state may still issue none on the backstop date. If banks then turned its residents away, regulators would extend the date, and the delay that the federal ID standard suffered would repeat.
+
+The backstop therefore never forbids service. It moves the loss.
+
+- An institution may still serve a resident of that state who shows a physical ID in person. This is the one exception to the rule that a new bank account needs the card.
+- The institution owns every loss on that account, and high-risk changes wait longer.
+- The federal money that pays for chips goes only to states that issue them.
+
+Residents of that state stay exposed, because their stolen records keep their value. The [federal enrollment option](#who-runs-what) closes the gap. It serves people an existing issuer cannot serve, and a resident of such a state is one of them. Its card must carry no field for citizenship or immigration status. A passport card fails that test twice: only a national may hold one, so showing it reveals citizenship. The liability rule covers the time before the federal option reaches a county.
+
+### What an institution gets for complying
+
+An institution that enforces the card, the wait and the notice is safe from regulatory penalties for the fraud that still gets through. It is not safe from its customer. A shield against claims of unauthorized access would move losses from malware and coercion onto the person, which is the outcome [a signature is evidence](#a-signature-is-evidence) exists to prevent.
 
 ## Measure what a stolen record is worth
 
@@ -127,7 +148,11 @@ Synthetic records test the protocol. They cannot test proofing, exceptions or re
 | A caregiver’s grant expires during an open session. | The clinic checks again before the next protected action and refuses it. |
 | Two residents are matched incorrectly. | Neither history merges automatically. Both residents can seek review and correction. |
 | A resident lacks a phone, fixed address or standard evidence. | A staffed path can reach a decision, explain a denial and accept an appeal without requiring a new online account. |
-| A compromised phone shows one payee and submits another. | The certified reader shows the submitted terms. The phone path stays within its lower limits. |
+| A compromised phone shows one payee and submits another. | The change waits. Notice reaches the person through a second channel, and the person cancels it. At a staffed desk, the certified reader shows the submitted terms. |
+| A sending bank posts a payment to a stranger’s bank with no signature from the payer. | The payment may go through. In the dispute the sending bank cannot produce a signed receipt and owns the loss. |
+| A person enrolls a passkey that syncs through a cloud account as a backup. | The service refuses it. |
+| A clerk issues a second card in a resident’s name. | The card appears in the public log, and the resident receives notice. A card missing from the log is refused. |
+| Two institutions compare everything a card gave them at sign-in. | They find no value in common. |
 | A service requests a legal name with no request certificate. | The chip refuses the request. |
 | A caller with a leaked dossier asks to suspend 10,000 cards. | No card stops working. Each record gets a hold on new high-risk changes, and each holder receives notice. |
 | A person with no card and a genuine replacement ID asks a service to bind a new high-risk key. | The service applies the waiting period and notices. An enrolled key can object, which sends the request to staffed review. |
@@ -180,8 +205,9 @@ A requirement without a number cannot fail. The trial publishes each value below
 | Time for a carrier to reverse a line move that has no signed proof | 24 hours |
 | Period a carrier marks a line as recently changed | 30 days |
 | Ceilings for false acceptance and wrongful rejection at enrollment and at recovery | Set by the oversight body before the trial |
-| Amount above which a certified reader is required | Set in the trial |
-| Time from the first cards to the last stage of the end to copies as proof | 12 months |
+| Amount above which a change waits unless signed at a desk | Set in the trial |
+| Backstop for the end to copies as proof | 36 months after the first cards |
+| Time for a resident to obtain a free card, by county | Measured in the trial |
 | Share of dossier-test attempts that succeed | Measured in the trial |
 | Cost per card, recovery card and certified reader | Measured in the trial |
 | Share of participants with a certified reader within reach | Measured in the trial |

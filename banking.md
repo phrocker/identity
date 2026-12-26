@@ -4,7 +4,7 @@
 
 Banking puts the proposal under pressure because a single mistake can move money irrevocably. **Custody alone conveys no spending authority.** A bank may submit an instruction or decline to process it. The account owner’s key authorizes voluntary spending. A bank at either end of a transfer must refuse it unless the owner approved that exact payment. A valid, limited grant also suffices.
 
-The owner signs with the certified signing key on the state card. Each bank keeps the key it first saw for an owner. The bank has no administrative route to replace it.
+The owner signs with an account key that the state card creates for that bank alone. Each bank keeps the key it first saw for an owner. The bank has no administrative route to replace it.
 
 In this page, “the ledger” means the paying bank’s own ledger.
 
@@ -31,9 +31,9 @@ flowchart TD
 
 ### Opening an account
 
-No account opens unless the card is present. The person taps the card in a branch or on their own phone and enters the PIN. The bank checks the state’s certificate on the signing key and the signed claims. It then keeps that key for the life of the relationship.
+No account opens unless the card is present. The person taps the card in a branch or on their own phone and enters the PIN. The bank checks the state’s certificate on the identity key and the signed claims. The card then creates an account key for that bank, and the bank keeps it for the life of the relationship.
 
-A thief with a name, a birth date and a Social Security number has no card and opens nothing. An invented person has no card either. The rule takes effect at the banks’ stage, eight months after the first cards. A person with no card asks the state for one, free and ahead of renewal. What a recent arrival or a visitor presents is an [open question](README.md#open-questions).
+A thief with a name, a birth date and a Social Security number has no card and opens nothing. An invented person has no card either. The rule takes effect in each state at [the banks’ stage](rollout.md#the-staged-end-to-copies-as-proof). A person with no card asks the state for one, free and ahead of renewal. The one exception is [a state that issues no chip card](rollout.md#a-state-that-issues-no-chip-card). What a recent arrival or a visitor presents is an [open question](README.md#open-questions).
 
 ### Who checks the bank
 
@@ -148,7 +148,7 @@ flowchart TD
 
 *Figure 2. A fresh view restores approved access to the same account. The old credentials remain invalid.*
 
-**Bind the new key.** A genuine replacement civil ID alone cannot authorize the change. Recovery follows the [recovery floor](recovery.md#a-recovery-floor-every-service-must-meet). The card’s issuer and the bank each approve, and the joint owner can object. After that independent recovery, the replacement card generates a fresh key pair. The service updates the account’s key version and rejects the old key. It records the recovery evidence. The owner reviews the app, scope and expiration before a new view becomes active.
+**Bind the new key.** A genuine replacement civil ID alone cannot authorize the change. Recovery follows the [recovery floor](recovery.md#a-recovery-floor-every-service-must-meet). The issuer supplies the new card and the bank applies its own wait and notice, with no call between them. The joint owner can object. After that independent recovery, the replacement card generates a fresh key pair. The service updates the account’s key version and rejects the old key. It records the recovery evidence. The owner reviews the app, scope and expiration before a new view becomes active.
 
 ### Decide what survives a freeze
 
@@ -192,7 +192,7 @@ Only competing uses of the same balances, grant limits or owner policies need a 
 
 ### How a transfer crosses between banks
 
-The sending bank attaches the owner’s signed approval. The receiving bank checks the signature against the state’s certificate and refuses a transfer that lacks one. Both banks record the same transfer ID, so a retry returns the original receipt.
+The sending bank checks the owner’s signature against the account key it holds and keeps the signed receipt. When the owner also holds the receiving account, the owner signs there too, and the receiving bank checks its own key. When the receiving account belongs to someone else, the receiving bank relies on the sender’s statement that the owner signed. The sender must produce the receipt in a dispute. [The chip page](chip.md#how-a-receiver-checks-a-signer) gives the reason. Both banks record the same transfer ID, so a retry returns the original receipt.
 
 Each bank must reserve its side and honor the same durable decision to commit or abort. A participant that loses contact keeps its reservation until it learns the outcome. A timeout alone cannot safely reverse an irrevocable transfer.
 
