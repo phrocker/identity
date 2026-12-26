@@ -73,6 +73,15 @@ A valid signature shows that someone used the card and PIN. It cannot show that 
 
 In a dispute, the institution bears the burden of showing that the person authorized the action. The signature is one piece of that evidence. Existing consumer protections for unauthorized transfers continue to apply. Without this rule, the program would move fraud losses onto the people least able to prove what they did not do.
 
+## Why a first use matters
+
+Germany issues cards with an online function to nearly everyone. A 2024 survey found that [35% of adults had activated it](https://www.ip.mpg.de/en/research/research-news/digital-identity-in-practice.html). The study points to a lack of occasions to use it. Four rules follow.
+
+- The chip is on by default.
+- Sign-in needs no reader.
+- People use the PIN often enough to remember it, and a desk can reset it quickly.
+- A real use exists on the day the first cards go out.
+
 ## Measure what a stolen record is worth
 
 The headline measure of the pilot is the dossier test. Testers receive a complete stolen record for each test subject: name, birth date, Social Security number, address, account numbers, a scan of an ID and a history of recent transactions. They try to open an account, redirect a payment, recover access and deceive the subject. The pilot reports how many attempts succeed at services that follow the standard and at a comparison group that does not.
@@ -117,7 +126,7 @@ Synthetic records test the protocol. They cannot test proofing, exceptions or re
 | A caller with a stolen record poses as the subject’s bank. | The subject’s phone shows that the call carries no signature from the bank. |
 | A tester submits a recorded face and a scan of an ID to a remote identity check. | A service that follows the standard accepts neither as proof. |
 | A person signs in once with the card, and a tester then tries a change by phone with personal facts. | The record is locked. The service refuses. |
-| A service accepts a birth date and a Social Security number to reset access. | The service fails the standard. After the end date it bears any loss. |
+| A service accepts a birth date and a Social Security number to reset access. | The service fails the standard. |
 | A tester reads a participating bank’s customer table. | It holds public keys, receipts and relationship identifiers. It holds no Social Security number in readable form. |
 | A tester presents an account number alone to pull money. | The bank refuses. |
 
@@ -148,7 +157,6 @@ A requirement without a number cannot fail. The trial publishes each value below
 | Period a carrier marks a line as recently changed | 30 days |
 | Ceilings for false acceptance and wrongful rejection at enrollment and at recovery | Set by the oversight body before the trial |
 | Amount above which a certified reader is required | Set in the trial |
-| Date after which personal facts are no proof | Set in statute, after cards reach nearly every adult |
 | Share of dossier-test attempts that succeed | Measured in the trial |
 | Cost per card, recovery card and certified reader | Measured in the trial |
 | Share of participants with a certified reader within reach | Measured in the trial |

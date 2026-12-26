@@ -53,7 +53,7 @@ The goal is to make stolen information worth less. Each row asks what a thief ca
 
 | What is taken | Defense | What remains | Test |
 | --- | --- | --- | --- |
-| Names, birth dates and Social Security numbers | Nothing that can be copied is proof. A record locks on first use of the card. After the end date an institution that accepts a copy bears the loss. | **Value before the end date at records nobody has locked, and at institutions the rules do not reach.** | Run the dossier test. No attempt succeeds at a service that follows the standard. |
+| Names, birth dates and Social Security numbers | Nothing that can be copied is proof. A record locks on first use of the card. | **Value at records nobody has locked yet, and at institutions the rules do not reach.** | Run the dossier test. No attempt succeeds at a service that follows the standard. |
 | A scan of an ID, or a recording of a face or a voice | The same rule. A copy is never proof. A clerk at a desk compares a living face. | A remote check outside the standard that still accepts a recording. | Submit a recorded face to a remote check. A service that follows the standard refuses it. |
 | Account and card numbers | A number receives. It never authorizes. A debit needs a grant. | Card purchases until grants replace stored card numbers. | Present an account number alone to pull money. The bank refuses. |
 | A table of public keys | A public key cannot sign. | Nothing. | Take a copy of the keys. No service accepts a signature made without the chip. |
