@@ -42,7 +42,7 @@ Copies of personal data that institutions already hold are outside this list. Th
 - The person’s phone or laptop may be hostile.
 - A certified chip keeps its key from anyone without a laboratory.
 - The PIN lock on the chip works.
-- Of any two institutions that must both approve, one is honest.
+- Of the issuer and the service in a recovery, one is honest.
 - Desk staff are mostly honest and always audited.
 
 If an assumption fails, the rows that depend on it fail too. The last section names the ones that matter most.
@@ -53,7 +53,7 @@ The goal is to make stolen information worth less. Each row asks what a thief ca
 
 | What is taken | Defense | What remains | Test |
 | --- | --- | --- | --- |
-| Names, birth dates and Social Security numbers | Nothing that can be copied is proof. A record locks on first use of the card. Within a year an institution that accepts a copy owns the loss. | **Value during that year at records nobody has locked, and at institutions the statute does not name.** | Run the dossier test. No attempt succeeds at a service that follows the standard. |
+| Names, birth dates and Social Security numbers | Nothing that can be copied is proof. A record locks on first use of the card. Once its stage begins, an institution that accepts a copy owns the loss. | **Value until then at records nobody has locked, at institutions the statute does not name, and in a state that issues no chip card.** | Run the dossier test. No attempt succeeds at a service that follows the standard. |
 | A scan of an ID, or a recording of a face or a voice | The same rule. A copy is never proof. A desk that serves a person with no card applies the waiting period and sends notice. | A forged physical ID deceives a clerk, and the owner misses the notice. A remote check outside the standard still accepts a recording. | Submit a recorded face to a remote check. A service that follows the standard refuses it. |
 | Account and card numbers | A number receives. It never authorizes. A debit needs a grant. | Card purchases until grants replace stored card numbers. | Present an account number alone to pull money. The bank refuses. |
 | A table of public keys | A public key cannot sign. | Nothing. | Take a copy of the keys. No service accepts a signature made without the chip. |
@@ -76,7 +76,7 @@ The goal is to make stolen information worth less. Each row asks what a thief ca
 | --- | --- | --- | --- |
 | A look-alike site relays between the person and the real service | The chip signs for the real site’s address. A signature captured elsewhere is useless there. | Nothing, where the service accepts no weaker sign-in. | Relay a sign-in through a proxy. The real service rejects it. |
 | A hidden reader taps a card in a pocket and relays it | The chip signs nothing before the PIN. | Nothing. | Relay a tap with no PIN. The chip refuses. |
-| A swapped key when an account opens | The bank checks the state’s certificate on the signing key. | Depends on the issuer’s key. See “Institutions”. | Open an account with an uncertified key. The bank refuses. |
+| A swapped key when an account opens | The bank checks the state’s certificate on the identity key, then binds an account key under it. | Depends on the issuer’s key. See “Institutions”. | Open an account with an uncertified key. The bank refuses. |
 | A code on one screen ties the person’s phone to the attacker’s session | The phone and the other device must be physically near each other. | Nothing, if no flow skips that check. | Start a session from another city. It fails. |
 | A push to a weaker channel: “I lost my card” | No fallback for opening an account. The recovery floor applies everywhere else. | The recovery rules become the target. | Ask support to proceed without the card. It refuses. |
 | A replayed signature, token or grant | Each one names its recipient, a fresh value and an end date. | Nothing within those limits. | Replay a used token. The receiver refuses it. |
@@ -99,7 +99,7 @@ The goal is to make stolen information worth less. Each row asks what a thief ca
 | Forged or stolen documents at the desk | Checks against the issuing sources. A photograph and the clerk’s name go into the enrollment record. | A good forgery passes. This is the root risk of the whole design. | Present high-quality forged documents to trained staff. Count how many pass. |
 | A corrupt clerk issues a card | Two staff approve. The enrollment record names both. Audits sample issuances. This two-person rule is new in this page. | Two clerks who collude. | Have one clerk attempt an issuance alone. The system refuses. |
 | A second certificate in the person’s name | Each institution keeps the key it first saw. The person receives notice of every certificate. | The impostor can open new relationships until the person sees the notice. | Certify a second key. Existing services ignore it. The person receives notice. |
-| A false recovery with a genuine replacement ID | A wait, notice through two kinds of channel, approval by two institutions, and an objection right. | An attacker who also controls the person’s mail and devices for the whole wait. | Attempt recovery with a replacement ID. An enrolled key objects and the request stops. |
+| A false recovery with a genuine replacement ID | A wait, notice through two kinds of channel, a public log of issued cards, and an objection right. | An attacker who also controls the person’s mail and devices for the whole wait. | Attempt recovery with a replacement ID. An enrolled key objects and the request stops. |
 | A hijacked phone number swallows the notice | One notice channel is never a phone number. | A person whose mail is also intercepted. | Move a number wrongly, then start a recovery. The owner still receives notice. |
 
 ## Institutions
@@ -112,13 +112,14 @@ The goal is to make stolen information worth less. Each row asks what a thief ca
 | A carrier moves a line with no signed request | The other carrier refuses a transfer that lacks one. An outside auditor sees every move with no proof. | A move inside one carrier until the audit catches it. | Move a line with no proof. The auditor is alerted and the move is reversed. |
 | An issuer’s signing key is stolen | The directory suspends the key. Institutions keep the keys they first saw. | New relationships opened before the suspension. | Suspend a test issuer key. Existing relationships continue. New ones stop. |
 | The trust directory publishes a false issuer key | Several independent operators distribute the same signed directory. A change needs more than one approval. | Operators who collude. | Change a directory entry with one approval. Verifiers reject the update. |
+| A sending institution posts a payment to a stranger’s bank that the payer never signed | The sender must produce the signed receipt in a dispute and owns the loss without one. | **The false payment is found in the dispute, not stopped at the moment of payment.** | Post an unsigned payment. Confirm the sender cannot produce a receipt. |
 | Both institutions in a transaction are compromised | The person’s own ledger shows the mismatch. | Harm until the person or their software compares the ledgers. | Post a false entry at both ends. The comparison flags it. |
 
 ## The person’s device and choices
 
 | Threat | Defense | What remains | Test |
 | --- | --- | --- | --- |
-| Malware shows one grant and submits another | A reader with its own screen shows what the chip will sign. It is required for a change to where money goes and above a set amount. Elsewhere, caps and lanes bound the grant, and the receipt in the person’s ledger shows what was signed. | **Below that amount the altered action goes through, within the cap.** | Alter a grant in transit on a test phone. Confirm the cap holds and the ledger shows the altered terms. |
+| Malware shows one grant and submits another | A change to where money goes, and any action above a set amount, waits and sends notice through a second channel. A staffed desk has a reader with its own screen. Elsewhere, caps bound the action. | **The defense away from a desk is time, not a trusted display. A person who misses the notice loses up to the cap.** | Alter a grant in transit on a test phone. Confirm the cap holds and the ledger shows the altered terms. |
 | A tampered reader shows false terms | Each certified reader carries a maker’s certificate. The chip checks it before a high-value signature. | A flaw in a certified model. | Present an uncertified reader for a high-value action. The chip refuses. |
 | A scammer coaches the real cardholder | Institutions sign their calls, so an unsigned caller proves nothing. The display shows a verified payee name and marks a first payment. A service may delay a new destination. | **A person who is persuaded will sign.** No cryptography prevents that. | Coach a test subject through a transfer. Measure how often the warnings stop it. |
 | The person’s own ledger is read or lost | It is encrypted, and recovery shares can restore it. | Malware on an unlocked device can read it. | Take a copy of the stored ledger. It cannot be read without the key. |
@@ -141,7 +142,9 @@ The goal is to make stolen information worth less. Each row asks what a thief ca
 | --- | --- | --- | --- |
 | Tracking a person by the chip | The chip reveals nothing that identifies the holder before the PIN. | Nothing, if the chip meets that rule. | Query a locked chip. No stable identifier comes back. |
 | Two services compare sign-in keys | Each service gets a different key. | Shared names and addresses still link people. | Compare the keys two test services hold. None match. |
-| The certified signing key links a person’s signatures | It is used only for actions between parties that already know the person. | Those parties can link what they receive. | Sign in with the signing key. The chip or the service refuses. |
+| A key links a person across institutions | Each institution holds its own account key. The identity key goes only to an institution that learns the legal name. | Institutions that hold the legal name can match on the name, as today. | Compare what two institutions received at sign-in. Nothing matches. |
+| A card’s place in the status list links its uses | Only an institution that holds the legal identity receives it. | The same matching as the row above. | Sign in to a service that holds no legal identity. No status value is sent. |
+| A signature counter links a card’s uses | The pilot chooses between one shared counter and one for each service. | A shared counter lets two services compare values. | Read the counter at two services and compare. |
 | A service asks for more than it needs | A request for full legal identity needs approval. | A service that is approved and still over-collects. | Ask for a legal name with no approval. The chip refuses. |
 | Enrollment records are stolen | A published retention limit. Disclosure only to the applicant, the remedy body and a court. | Photographs and document copies inside the retention period. | Request a record with no authority. The issuer refuses and logs the attempt. |
 | A later law makes the card a condition of ordinary activity | The rule against it belongs in statute and in the protocol. | A legislature can repeal a statute. | None. This is a political risk. |
@@ -157,11 +160,13 @@ The goal is to make stolen information worth less. Each row asks what a thief ca
 ## The gaps, stated plainly
 
 1. **Wrongful issuance.** The whole design rests on the desk that first checks who a person is. A forged document or two colluding clerks defeat it. Notice and the remedy body limit the harm. They do not prevent it.
-2. **Malware on the person’s device.** Below the amount that triggers the reader, it can change what the person signs. Caps bound the harm.
+2. **Malware on the person’s device.** Away from a staffed desk it can change what the person signs. The wait, the notice and the caps bound the harm. None of them is a trusted display.
 3. **A persuaded cardholder.** The card proves who approved. It cannot prove that the approval was wise.
 4. **The recovery path.** It is as strong as its rules and its desks, and attackers will go there once the card holds.
 5. **Information keeps some value.** A stolen medical or financial record can still expose a person. It can still help a scammer sound convincing. The rules shrink that value and do not end it.
-6. **Exclusion.** A bank account now needs a card. A person the desk refuses, or whose card an issuer revokes, can open no new account.
+6. **A state that issues no chip card.** Its residents’ stolen records keep their value, and the only pressure is the loss that institutions own.
+7. **A payment to a stranger’s bank.** The receiving bank trusts the sender at the moment of payment.
+8. **Exclusion.** A bank account now needs a card. A person the desk refuses, or whose card an issuer revokes, can open no new account.
 
 ## Out of scope
 
@@ -170,8 +175,10 @@ The goal is to make stolen information worth less. Each row asks what a thief ca
 - Force or threats against the cardholder.
 - An attacker who controls a chip laboratory and an issuer together.
 
-## A provisional decision
+## Two decisions and their costs
 
-A reader with its own screen is required for a change to where money goes and above a set amount. That closes gap 2 where it matters most. The cost is a device that people must own or reach at a staffed desk. The rule may change after a pilot shows how many people can reach one.
+**No reader at home.** An earlier draft required a reader with its own screen for every high-value action. People will not buy one, and no phone offers a display that malware cannot alter. High-value actions away from a desk now rest on a wait and a notice. The cost is gap 2.
+
+**No key that every receiver can check.** An earlier draft gave each person one state-certified signing key. It let any bank check any payer, and it gave every person a number that followed them. Each institution now holds its own key. The cost is gap 7.
 
 [Return to the front page](README.md)

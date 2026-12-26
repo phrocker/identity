@@ -57,7 +57,7 @@ An insurer also accumulates claims. Each claim names a diagnosis and a procedure
 
 ## Signing, delivery and recovery
 
-1. **Sign actions.** The certified signing key on the card approves an instruction. Retire a lost card’s key and certify a new one. Keep historical public keys. They verify earlier signatures.
+1. **Sign actions.** The account key that the card created for that provider approves an instruction. Retire a lost card’s key and bind a new one. Keep historical public keys. They verify earlier signatures.
 2. **Receive records.** Give the radiology practice an authenticated, relationship-specific public encryption key. It can deliver an encrypted report while the patient is offline. The practice signs the report separately so the patient can verify the source.
 3. **Recover the archive.** Encrypt records with individual data keys. Protect those keys under a patient-controlled key hierarchy. At enrollment, establish a separate recovery path for the material that opens existing records. Include incoming records still encrypted to an older key. Test restoration of the encrypted index as well as the records themselves.
 

@@ -17,11 +17,11 @@ The [IRS Identity Protection PIN](https://www.irs.gov/identity-theft-fraud-scams
 
 The card signs the complete return’s digital fingerprint and those terms. The preparer submits it under their own credential.
 
-Changing one digit in the refund destination invalidates the approval. An amendment needs a new authorization. A refund sent to a destination the agency has not used before is a high-value action, so it needs a certified reader or a staffed desk. The taxpayer receives a receipt identifying the exact version accepted. Joint filings and legally authorized representatives follow their own approval rules.
+Changing one digit in the refund destination invalidates the approval. An amendment needs a new authorization. A refund sent to a destination the agency has not used before is a high-value action. It waits and sends notice unless the taxpayer signs it at a staffed desk. The taxpayer receives a receipt identifying the exact version accepted. Joint filings and legally authorized representatives follow their own approval rules.
 
 ## Redirecting public benefits
 
-The [Social Security Administration](https://www.ssa.gov/manage-benefits/update-direct-deposit) describes several ways to update direct deposit, including through a bank. In a pilot, any participating channel could prepare the change. The beneficiary or recognized representative approves the exact new destination under the program’s rules. A change of destination is a high-value action, so the approval happens on a certified reader or at a staffed desk. A person can also lock the record, and the payer then refuses any change that arrives without the card.
+The [Social Security Administration](https://www.ssa.gov/manage-benefits/update-direct-deposit) describes several ways to update direct deposit, including through a bank. In a pilot, any participating channel could prepare the change. The beneficiary or recognized representative approves the exact new destination under the program’s rules. A change of destination is a high-value action. It waits and sends notice unless the person signs it at a staffed desk. The record locks the first time its owner uses the card with the payer, and the payer then refuses any change that arrives without the card.
 
 If the request fails, preserve the existing destination unless separate fraud procedures require a hold. Give the person a case number and a way to contest the decision. A disputed change of address should never silently terminate eligibility.
 

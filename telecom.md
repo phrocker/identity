@@ -54,7 +54,7 @@ Today a store can hand a replacement SIM to a person with a photo ID in minutes.
 
 1. **Suspend.** The owner suspends the line with the recovery card or at a staffed store. A stolen phone stops receiving calls and texts.
 2. **Restore service the same day.** The store checks the replacement credential and opens a temporary line with a new number. The owner can place calls and reach emergency services. Calls to the original number go to voicemail. The owner hears them after recovery.
-3. **Return the original number.** With the recovery card, the number returns after the short published delay. With no card, the waiting period applies. The carrier sends notice by mail and email. The card’s issuer and the carrier each approve.
+3. **Return the original number.** With the recovery card, the number returns after the short published delay. With no card, the waiting period applies. The carrier sends notice by mail and email. The issuer supplies the new card, and the carrier checks it and applies its own wait.
 4. **Mark the line.** For a published period the carrier records that the line changed recently.
 
 A person without the original number misses calls from an employer, a school or a clinic. The pilot must count those hours and report them.
