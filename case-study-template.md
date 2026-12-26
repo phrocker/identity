@@ -49,5 +49,5 @@ Voting is out of scope. Ballot secrecy and voter eligibility raise different pro
 
 1. Add one page at the top level of the repository, named for the industry.
 2. Answer the five questions in a table at the end of the page.
-3. Link the page from the case studies line in the README and add a short section there.
+3. Link the page from the case studies line on the front page and add a row to the table there.
 4. Open a pull request. Reviewers attack the page in rounds until one round finds nothing new.

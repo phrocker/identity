@@ -20,6 +20,8 @@ The United States should adopt a common standard for verifying identity and reco
 
 ## The basis
 
+A Social Security number can match records. It proves nothing about who presents it, and [the proposal retires it as proof of identity](chip.md#replace-the-ssn-as-proof-of-identity).
+
 A key that a person holds authorizes actions in that person’s name. An institution can certify the key. It cannot use it.
 
 The promise is control of authority. It is no promise of control over data. A hospital, a bank and a carrier each keep their own copy of what they know, and a breach still exposes that copy. The copy cannot act.
@@ -129,6 +131,16 @@ A person who loses everything still needs a way back, and that way must not serv
 
 [Recovery](recovery.md) gives the full rules.
 
+## Disputes
+
+A valid signature shows that someone used the card and the PIN. It cannot show that the person understood the terms or acted freely.
+
+- **The institution keeps the burden.** In a dispute it must show that the person authorized the action. The signature is one piece of that evidence.
+- **A lock closes weak channels.** Once a person turns it on, a service refuses high-risk actions through any channel that skips the card.
+- **A wrongful issuance needs one place to go.** A person harmed by a card issued to an impostor files once with a federal body. Which body is an open question.
+
+[Rollout and pilot](rollout.md#a-signature-is-evidence) gives the rules.
+
 ## Visits
 
 At check-in the person signs an encounter grant. It names the care team, the orders placed that day, their results and a number of days. A lab result that arrives later resolves under that grant. An entry that traces to no grant is marked as written outside a visit.
@@ -140,7 +152,7 @@ An insurer refuses a claim that carries no proof of the visit. Medicaid already 
 Germany issues cards with an online function to nearly everyone. A 2024 survey found that [35% of adults had activated it](https://www.ip.mpg.de/en/research/research-news/digital-identity-in-practice.html). The study points to a lack of occasions to use it. Four rules follow.
 
 - The chip is on by default.
-- It needs no reader.
+- Sign-in needs no reader.
 - People use the PIN often enough to remember it, and a desk can reset it quickly.
 - A real use exists on the day the first cards go out.
 
@@ -166,7 +178,7 @@ Below the set amount, a person signs without a trusted display. Software on a ph
 - Does the grant use a strict token profile or a purpose-built format?
 - Which outside reviewers read this before more is written?
 - What do the three problems cost today? The proposal has no estimate.
-- Are the proposed waits and delays in the README the right length?
+- Are the [proposed waits and delays](rollout.md#numbers-the-pilot-must-publish) the right length?
 - A resident has lost every device and document, and the issuing agency is also the subject of a dispute. How does that resident recover access?
 - Should a state office and an independent trustee be able to restore encrypted records together?
 - What evidence would convince an independent reviewer that routine use cannot be tracked across services?
