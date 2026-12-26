@@ -1,6 +1,6 @@
 # An independent ledger for bank debits
 
-*This design moved out of the [banking case study](../banking.md). It is research. The [current model](../model.md) relies on a check at both ends of a transfer and on the owner’s own ledger.*
+*This design moved out of the [banking case study](../banking.md). It is research. The [model](../README.md) relies on a check at both ends of a transfer and on the owner’s own ledger.*
 
 An independent operator would stand between a bank and every debit. It would refuse a debit that lacks the owner’s authorization, including one inside a single bank. That prevents what the current model can only detect. It needs an institution that does not exist, and that institution would see every debit it approves.
 
@@ -23,7 +23,7 @@ sequenceDiagram
     B->>S: Reconcile T17 after reconnecting
 ```
 
-*Figure 3. Both postings commit together. The original receipt resolves a lost reply.*
+*Figure 1. Both postings commit together. The original receipt resolves a lost reply.*
 
 ## One durable decision per transfer
 

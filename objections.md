@@ -14,7 +14,9 @@ The FTC received reports of [$15.9 billion in fraud losses for 2025](https://www
 
 Germany has issued chip cards with an online function since 2010. A 2024 survey found that [35% of adults had activated it](https://www.ip.mpg.de/en/research/research-news/digital-identity-in-practice.html). The study points to a lack of occasions to use it. Services wait for cardholders, and cardholders wait for services. The United States adds dozens of issuers and no mandate.
 
-**What would answer it:** one use that people need often and that works on the first day. The README lists many uses and ranks none.
+**What would answer it:** one use that people need often and that works on the first day.
+
+**The current reply:** issuing is now mandatory and the chip is on by default. Three uses launch together: sign-in to federal accounts, a lock on payment changes and opening a bank account. Whether people use them often enough is still unproven.
 
 ## 3. The rules may not need the card
 
@@ -29,7 +31,7 @@ The most portable ideas here are rules, and none of them requires new hardware.
 
 A regulator could require each rule today. Passkeys and mobile driver’s licenses could meet them. The card is the most expensive part of the proposal and the slowest to deploy.
 
-**The current reply:** an institution cannot drop Social Security numbers and security questions until everyone it serves holds something stronger. Passkeys cover sign-in. They leave proofing and recovery to email, texts and personal facts. [The model](model.md) therefore keeps the card and drops the new protocol.
+**The current reply:** an institution cannot drop Social Security numbers and security questions until everyone it serves holds something stronger. Passkeys cover sign-in. They leave proofing and recovery to email, texts and personal facts. [The model](README.md) therefore keeps the card and drops the new protocol.
 
 **What would answer it:** a rules-only version of the standard that any strong authenticator can meet, with the card as one way to conform. The card then has to justify itself by serving people who have no smartphone.
 
@@ -60,5 +62,7 @@ Repeated adversarial rounds made this text consistent with itself. They cannot s
 ## A smaller proposal
 
 A narrower version would keep the rules in objection 3 and the acceptance tests. It would name the card as one conforming option. It would pick a single first use. A lock on tax filing and benefit payment changes is a candidate, since the IRS already runs one. The larger architecture would become a research agenda attached to that core.
+
+**Where this stands:** the front page now takes that shape, with one difference. It keeps the card at the center and separates a short-term track from research.
 
 [Return to the national proposal](README.md)
