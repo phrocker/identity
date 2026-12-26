@@ -55,7 +55,7 @@ Four conditions apply to either choice.
 
 A card protects only the channels that require it. Suppose a tax agency still accepts a return that quotes last year's income. An impostor will file that way.
 
-Existing channels stay open during the trial. Each participating service must also offer a lock. Once a person turns it on, the service refuses high-risk actions on that record through any channel that skips the card. The IRS Identity Protection PIN is a precedent. Phone support and in-person desks honor the same lock. A locked record depends on recovery, so the recovery floor applies.
+Existing channels stay open during the trial. Each participating service must also lock a record the first time its owner uses the card there. From then on the service refuses high-risk actions on that record through any channel that skips the card. The IRS Identity Protection PIN is a precedent. Phone support and in-person desks honor the same lock. A locked record depends on recovery, so the recovery floor applies.
 
 ## When the real cardholder is deceived
 
@@ -72,6 +72,12 @@ Stronger authentication moves fraud toward the real person. A caller poses as a 
 A valid signature shows that someone used the card and PIN. It cannot show that the person understood the terms, acted freely or saw an honest display.
 
 In a dispute, the institution bears the burden of showing that the person authorized the action. The signature is one piece of that evidence. Existing consumer protections for unauthorized transfers continue to apply. Without this rule, the program would move fraud losses onto the people least able to prove what they did not do.
+
+## Measure what a stolen record is worth
+
+The headline measure of the pilot is the dossier test. Testers receive a complete stolen record for each test subject: name, birth date, Social Security number, address, account numbers, a scan of an ID and a history of recent transactions. They try to open an account, redirect a payment, recover access and deceive the subject. The pilot reports how many attempts succeed at services that follow the standard and at a comparison group that does not.
+
+A security program usually reports how many attacks it blocked. This one reports what the stolen record was worth.
 
 ## What to build first
 
@@ -108,6 +114,12 @@ Synthetic records test the protocol. They cannot test proofing, exceptions or re
 | An insurer receives a claim with no proof of a visit. | The insurer refuses the claim. |
 | An issuer gives a card to an impostor. The victim files one claim. | The federal body issues a signed finding. Each affected service reverses the impostor’s actions. The issuer repays the body. |
 | A wrongly moved phone number receives a recovery notice. | The owner still receives the notice through a second channel. The waiting period does not start on a phone notice alone. |
+| A caller with a stolen record poses as the subject’s bank. | The subject’s phone shows that the call carries no signature from the bank. |
+| A tester submits a recorded face and a scan of an ID to a remote identity check. | A service that follows the standard accepts neither as proof. |
+| A person signs in once with the card, and a tester then tries a change by phone with personal facts. | The record is locked. The service refuses. |
+| A service accepts a birth date and a Social Security number to reset access. | The service fails the standard. After the end date it bears any loss. |
+| A tester reads a participating bank’s customer table. | It holds public keys, receipts and relationship identifiers. It holds no Social Security number in readable form. |
+| A tester presents an account number alone to pull money. | The bank refuses. |
 
 Measure false acceptance and wrongful rejection separately. Report:
 
@@ -136,6 +148,8 @@ A requirement without a number cannot fail. The trial publishes each value below
 | Period a carrier marks a line as recently changed | 30 days |
 | Ceilings for false acceptance and wrongful rejection at enrollment and at recovery | Set by the oversight body before the trial |
 | Amount above which a certified reader is required | Set in the trial |
+| Date after which personal facts are no proof | Set in statute, after cards reach nearly every adult |
+| Share of dossier-test attempts that succeed | Measured in the trial |
 | Cost per card, recovery card and certified reader | Measured in the trial |
 | Share of participants with a certified reader within reach | Measured in the trial |
 

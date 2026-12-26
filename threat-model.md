@@ -15,7 +15,7 @@ This page assumes that cards will be stolen, that some will be copied and that a
 | The person’s own ledger | It is the check on every institution. |
 | Access to essential services | A person locked out of banking, benefits or care is harmed as surely as one who is impersonated. |
 
-Copies of personal data that institutions already hold are outside this list. The model does not protect them.
+Copies of personal data that institutions already hold are outside this list. The model does not stop a thief from reading them. It lowers what they are worth afterward.
 
 ## Who attacks
 
@@ -46,6 +46,20 @@ Copies of personal data that institutions already hold are outside this list. Th
 - Desk staff are mostly honest and always audited.
 
 If an assumption fails, the rows that depend on it fail too. The last section names the ones that matter most.
+
+## What a breach is worth
+
+The goal is to make stolen information worth less. Each row asks what a thief can do with a kind of record after taking it.
+
+| What is taken | Defense | What remains | Test |
+| --- | --- | --- | --- |
+| Names, birth dates and Social Security numbers | Nothing that can be copied is proof. A record locks on first use of the card. After the end date an institution that accepts a copy bears the loss. | **Value before the end date at records nobody has locked, and at institutions the rules do not reach.** | Run the dossier test. No attempt succeeds at a service that follows the standard. |
+| A scan of an ID, or a recording of a face or a voice | The same rule. A copy is never proof. A clerk at a desk compares a living face. | A remote check outside the standard that still accepts a recording. | Submit a recorded face to a remote check. A service that follows the standard refuses it. |
+| Account and card numbers | A number receives. It never authorizes. A debit needs a grant. | Card purchases until grants replace stored card numbers. | Present an account number alone to pull money. The bank refuses. |
+| A table of public keys | A public key cannot sign. | Nothing. | Take a copy of the keys. No service accepts a signature made without the chip. |
+| Who a person banks with and what they did there | Institutions sign their calls and messages. They never ask for an approval on a call the person did not start. | **A person who trusts an unsigned call.** | Pose as the subject’s bank with accurate details. The phone shows no signature. |
+| The records themselves | Receipts in place of stored facts. Retention limits. | **Whatever an institution still holds can expose, embarrass or endanger a person.** | Read a participating service’s tables. Count the personal fields per customer. |
+| Enrollment records at an issuer | A published retention limit and narrow disclosure. | Photographs and document copies inside that period. This store is one the proposal creates. | Request a record with no authority. The issuer refuses and logs the attempt. |
 
 ## Copying the card
 
@@ -106,7 +120,7 @@ If an assumption fails, the rows that depend on it fail too. The last section na
 | --- | --- | --- | --- |
 | Malware shows one grant and submits another | A reader with its own screen shows what the chip will sign. It is required for a change to where money goes and above a set amount. Elsewhere, caps and lanes bound the grant, and the receipt in the person’s ledger shows what was signed. | **Below that amount the altered action goes through, within the cap.** | Alter a grant in transit on a test phone. Confirm the cap holds and the ledger shows the altered terms. |
 | A tampered reader shows false terms | Each certified reader carries a maker’s certificate. The chip checks it before a high-value signature. | A flaw in a certified model. | Present an uncertified reader for a high-value action. The chip refuses. |
-| A scammer coaches the real cardholder | The display shows a verified payee name and marks a first payment. A service may delay a new destination. | **A person who is persuaded will sign.** No cryptography prevents that. | Coach a test subject through a transfer. Measure how often the warnings stop it. |
+| A scammer coaches the real cardholder | Institutions sign their calls, so an unsigned caller proves nothing. The display shows a verified payee name and marks a first payment. A service may delay a new destination. | **A person who is persuaded will sign.** No cryptography prevents that. | Coach a test subject through a transfer. Measure how often the warnings stop it. |
 | The person’s own ledger is read or lost | It is encrypted, and recovery shares can restore it. | Malware on an unlocked device can read it. | Take a copy of the stored ledger. It cannot be read without the key. |
 | A willing person opens an account for a criminal | The account is tied to a real, proofed person. | The account exists. It is attributable. | None. This is a matter for enforcement. |
 
@@ -146,11 +160,13 @@ If an assumption fails, the rows that depend on it fail too. The last section na
 2. **Malware on the person’s device.** Below the amount that triggers the reader, it can change what the person signs. Caps bound the harm.
 3. **A persuaded cardholder.** The card proves who approved. It cannot prove that the approval was wise.
 4. **The recovery path.** It is as strong as its rules and its desks, and attackers will go there once the card holds.
-5. **Exclusion.** A bank account now needs a card. A person the desk refuses, or whose card an issuer revokes, can open no new account.
+5. **Information keeps some value.** A stolen medical or financial record can still expose a person. It can still help a scammer sound convincing. The rules shrink that value and do not end it.
+6. **Exclusion.** A bank account now needs a card. A person the desk refuses, or whose card an issuer revokes, can open no new account.
 
 ## Out of scope
 
-- Copies of personal data that institutions already hold.
+- The secrecy of data that institutions already hold. The model lowers its value and does not hide it.
+- The legal sale of personal data by brokers.
 - Force or threats against the cardholder.
 - An attacker who controls a chip laboratory and an issuer together.
 

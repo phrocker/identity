@@ -63,7 +63,7 @@ The owner receives notice of each one unless the law forbids it. A bank debit th
 
 ### Separate the ways an account can be used
 
-The account’s internal identifier stays inside the ledger. Payroll, read access, automatic payments and account administration each use a separate interface. Publishing a payroll address must never create a path for a withdrawal.
+The account’s internal identifier stays inside the ledger. Payroll, read access, automatic payments and account administration each use a separate interface. Publishing a payroll address must never create a path for a withdrawal. An account number receives. It never authorizes. A thief who copies one can send money in and take none out.
 
 | Interface | What it permits | What the ledger rejects |
 | --- | --- | --- |
