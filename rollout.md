@@ -82,6 +82,22 @@ Germany issues cards with an online function to nearly everyone. A 2024 survey f
 - People use the PIN often enough to remember it, and a desk can reset it quickly.
 - A real use exists on the day the first cards go out.
 
+## The one-year end to copies as proof
+
+An institution may not accept a fact, a number, a document image or a recording as proof once its stage begins. An institution that does so owns the whole loss. The clock starts when the first cards go out. The stages below are a starting proposal.
+
+| Stage | Starts | Who it covers |
+| --- | --- | --- |
+| 1 | Month 4 | Federal payers: changes to where a payment or a refund goes. |
+| 2 | Month 8 | Banks: opening an account and recovering access. |
+| 3 | Month 12 | Carriers, insurers and every other institution that the statute names. |
+
+Three conditions keep the deadline from shutting people out.
+
+- **A free card on request.** A state issues one early to anyone who asks. Nobody waits for a renewal date.
+- **A desk for people with no card.** A clerk who compares a living face with a physical ID has accepted no copy.
+- **The recovery rules still apply.** A person who has lost a card follows them. The institution owns no loss for a recovery that met them.
+
 ## Measure what a stolen record is worth
 
 The headline measure of the pilot is the dossier test. Testers receive a complete stolen record for each test subject: name, birth date, Social Security number, address, account numbers, a scan of an ID and a history of recent transactions. They try to open an account, redirect a payment, recover access and deceive the subject. The pilot reports how many attempts succeed at services that follow the standard and at a comparison group that does not.
@@ -126,7 +142,7 @@ Synthetic records test the protocol. They cannot test proofing, exceptions or re
 | A caller with a stolen record poses as the subject’s bank. | The subject’s phone shows that the call carries no signature from the bank. |
 | A tester submits a recorded face and a scan of an ID to a remote identity check. | A service that follows the standard accepts neither as proof. |
 | A person signs in once with the card, and a tester then tries a change by phone with personal facts. | The record is locked. The service refuses. |
-| A service accepts a birth date and a Social Security number to reset access. | The service fails the standard. |
+| A service accepts a birth date and a Social Security number to reset access. | The service fails the standard. Once its stage has begun, it owns any loss. |
 | A tester reads a participating bank’s customer table. | It holds public keys, receipts and relationship identifiers. It holds no Social Security number in readable form. |
 | A tester presents an account number alone to pull money. | The bank refuses. |
 
@@ -157,6 +173,7 @@ A requirement without a number cannot fail. The trial publishes each value below
 | Period a carrier marks a line as recently changed | 30 days |
 | Ceilings for false acceptance and wrongful rejection at enrollment and at recovery | Set by the oversight body before the trial |
 | Amount above which a certified reader is required | Set in the trial |
+| Time from the first cards to the last stage of the end to copies as proof | 12 months |
 | Share of dossier-test attempts that succeed | Measured in the trial |
 | Cost per card, recovery card and certified reader | Measured in the trial |
 | Share of participants with a certified reader within reach | Measured in the trial |
