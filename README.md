@@ -192,7 +192,8 @@ Away from a staffed desk, a person signs without a trusted display. Software on 
 ## Open questions
 
 - What backstop date ends copies as proof everywhere? The rollout page proposes 36 months.
-- What happens to residents of a state that issues no chip card by that date? The rollout page proposes that institutions may still serve them and own every loss.
+- What happens to residents of a state that issues no chip card by that date? The rollout page proposes a federal card with no status field, and until it arrives, institutions may still serve them and own every loss.
+- How does a person watch the public log of issued cards when the log names nobody?
 - How does a receiving bank check a payer it has never met without a key that tracks the payer? [The chip page](chip.md#how-a-receiver-checks-a-signer) records the choice made for now.
 - Where does a person’s own ledger live? It must survive a house fire without becoming one large store worth stealing.
 - How does a grant handle a bill whose amount varies, such as a utility bill or a hotel hold?

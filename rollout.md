@@ -120,7 +120,7 @@ The backstop therefore never forbids service. It moves the loss.
 - The institution owns every loss on that account, and high-risk changes wait longer.
 - The federal money that pays for chips goes only to states that issue them.
 
-Residents of that state stay exposed, because their stolen records keep their value. A federal card for people whose state issues none would close the gap. It must carry no field for citizenship or immigration status. A passport card fails that test twice: only a national may hold one, so showing it reveals citizenship. Whether to create such a card is an open question.
+Residents of that state stay exposed, because their stolen records keep their value. The [federal enrollment option](#who-runs-what) closes the gap. It serves people an existing issuer cannot serve, and a resident of such a state is one of them. Its card must carry no field for citizenship or immigration status. A passport card fails that test twice: only a national may hold one, so showing it reveals citizenship. The liability rule covers the time before the federal option reaches a county.
 
 ### What an institution gets for complying
 
