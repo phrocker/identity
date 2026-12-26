@@ -10,6 +10,8 @@ The FTC received reports of [$15.9 billion in fraud losses for 2025](https://www
 
 **What would answer it:** a loss estimate, by category, for the frauds the standard does stop. Benefit redirection, tax refund theft, account takeover and new accounts in a stolen name are the candidates. The README has no such estimate.
 
+**The current reply:** the proposal now requires institutions to sign their calls and messages. A caller who knows a victim’s bank and recent payments can no longer prove to be that bank. That helps against impersonation scams. It does little against an investment scam, where the victim seeks out the fraudster.
+
 ## 2. Voluntary government credentials stall
 
 Germany has issued chip cards with an online function since 2010. A 2024 survey found that [35% of adults had activated it](https://www.ip.mpg.de/en/research/research-news/digital-identity-in-practice.html). The study points to a lack of occasions to use it. Services wait for cardholders, and cardholders wait for services. The United States adds dozens of issuers and no mandate.
@@ -58,6 +60,12 @@ The authors know of no certified card that offers post-quantum signatures, hybri
 Repeated adversarial rounds made this text consistent with itself. They cannot show that a motor vehicle office, a bank fraud team or a disability advocate would accept it.
 
 **What would answer it:** named outside reviewers from an issuing agency, a bank fraud unit, a privacy group, a disability group and a card engineering firm.
+
+## 8. Holding less collides with rules that require holding more
+
+The goal is to make stolen information worth less, and the surest way is to store less of it. Bank rules [require a bank to keep identifying information](https://www.law.cornell.edu/cfr/text/31/1020.220) for five years after an account closes. Tax reporting needs a taxpayer number. Hospitals must keep charts for years. An institution cannot drop what the law tells it to keep.
+
+**What would answer it:** a list of which stored facts each sector could drop today, which need a rule change, and which could become an identifier sealed for one agency. The proposal has none of the three lists.
 
 ## A smaller proposal
 

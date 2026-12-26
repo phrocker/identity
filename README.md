@@ -18,6 +18,30 @@ The United States should adopt a common standard for verifying identity and reco
 
 **Review** · [Threat model](threat-model.md) · [Objections](objections.md)
 
+## The goal
+
+Most security work defends the systems that hold personal data. Breaches continue anyway. This proposal takes the other route. It makes the data worth less to whoever takes it.
+
+Personal facts are valuable to a thief because institutions accept them as proof. The same holds for anything else that can be copied: a number, an image of a document, a recording of a face or a voice. Change what institutions accept, and the copies lose that value. The proof moves to a chip that the person holds. An institution then stores a public key, which is useless to a thief.
+
+| What a thief takes | What it buys today | What it buys under this proposal | What remains |
+| --- | --- | --- | --- |
+| A name, a birth date, a Social Security number, a scan of an ID | A new account, a tax refund, a benefit claim, a pass through a recovery quiz. | Nothing at a record its owner has used with the card. Nothing at any covered institution once its stage begins. | Value during the first year at records nobody has locked, and at any institution the rules do not reach. A forged physical ID can still deceive a clerk at a desk. |
+| Account, card and phone numbers | A debit, a purchase, a texted code. | Nothing. A number receives. It never authorizes. | Card purchases, until grants replace stored card numbers. |
+| Who a person’s bank and doctor are, and what happened there | A convincing call from “your bank”. | Less. A real institution signs what it sends, so an unsigned call proves nothing. | A person who trusts the caller anyway. |
+| The records themselves | Exposure, blackmail and discrimination. | The same. | Only holding less reduces this. |
+
+Four rules do that work.
+
+1. **Nothing that can be copied is proof.** That covers facts, numbers, document images and recordings of a face or a voice. A record locks the first time its owner uses the card there, and copies open nothing on it from then on. The rule covers opening an account, changing where money goes and recovering access. It takes effect in stages within one year of the first cards. After its stage begins, an institution that accepts a copy as proof owns the whole loss.
+2. **A number is never authority.** An account number, a card number and a phone number can receive. None can approve.
+3. **Institutions prove themselves too.** A bank, an agency or a clinic signs its calls and messages, and the person’s phone checks the signature. An institution never asks for an approval, a PIN or a payment on a call that the person did not start. That second rule protects a person whose phone cannot check a signature. Some banks [already let a customer confirm a call in their app](https://android-developers.googleblog.com/2024/03/battling-impersonation-scams-monzo-innovative-approach.html?hl=en).
+4. **Hold less.** An institution checks a signed claim and keeps a receipt in place of the facts. A bank still needs a name and an address to serve a customer. It does not need a birth date, a Social Security number or a copy of an ID once it has checked the claim. Where the law requires an identifier, the chip seals one for the agency that needs it, and nobody else can read it. Austria [derives a separate identifier for each sector](https://www.digitalaustria.gv.at/eng/insights/E-Gov-A-Z_EN/Key-technologies/Sector-specific-personal-identifier-ssPIN.html) from a source number that agencies may not store.
+
+A person with no card is not shut out. A state issues a card early and free to anyone who asks. On an existing record, that person goes to a staffed desk with a physical ID. The desk applies the [recovery rules](#recovery): a wait, and notice to the owner. A new bank account still needs the card.
+
+Rules 1 and 2 take away the value of stolen facts for impersonation. Rule 3 takes away part of their value for deception. Rule 4 shrinks what there is to steal. The rest of this page describes the card and the records that make those rules workable.
+
 ## The basis
 
 A Social Security number can match records. It proves nothing about who presents it, and [the proposal retires it as proof of identity](chip.md#replace-the-ssn-as-proof-of-identity).
@@ -55,10 +79,10 @@ The card does not stop a scam in which the real holder approves the payment. The
 Three uses launch together.
 
 1. **Sign-in to federal accounts.** One integration reaches many agencies, and people use it several times a year.
-2. **A lock on changing where federal payments go.** A person turns it on. The payer then refuses a change that arrives without the card. Such a change is a high-value action, so it needs the reader or a staffed desk.
-3. **Opening a bank account.** No account opens unless the card is present. The person taps the card in a branch or on their own phone. The rule takes effect once free cards have reached nearly every adult.
+2. **A lock on changing where federal payments go.** The record locks the first time its owner uses the card with that payer. The payer then refuses a change that arrives without the card. Such a change is a high-value action, so it needs the reader or a staffed desk.
+3. **Opening a bank account.** No account opens unless the card is present. The person taps the card in a branch or on their own phone. The rule takes effect at the banks’ stage, eight months after the first cards.
 
-A later stage adds benefit claims that states run, proof of a visit for Medicare and Medicaid, and age checks. Age checks also wait on research.
+A later stage adds benefit claims that states run, proof of a visit for Medicare and Medicaid, grants in place of card numbers stored at merchants, and age checks. Age checks also wait on research.
 
 ## Children
 
@@ -135,8 +159,8 @@ A person who loses everything still needs a way back, and that way must not serv
 
 A valid signature shows that someone used the card and the PIN. It cannot show that the person understood the terms or acted freely.
 
-- **The institution keeps the burden.** In a dispute it must show that the person authorized the action. The signature is one piece of that evidence.
-- **A lock closes weak channels.** Once a person turns it on, a service refuses high-risk actions through any channel that skips the card.
+- **The institution keeps the burden.** In a dispute it must show that the person authorized the action. The signature is one piece of that evidence. After its stage begins, an institution that accepted a copy as proof owns the loss.
+- **A lock closes weak channels.** A record locks the first time its owner uses the card there. The service then refuses high-risk actions through any channel that skips the card. Only the card or the recovery rules can lift the lock.
 - **A wrongful issuance needs one place to go.** A person harmed by a card issued to an impostor files once with a federal body. Which body is an open question.
 
 [Rollout and pilot](rollout.md#a-signature-is-evidence) gives the rules.
@@ -147,21 +171,12 @@ At check-in the person signs an encounter grant. It names the care team, the ord
 
 An insurer refuses a claim that carries no proof of the visit. Medicaid already [requires electronic visit verification](https://www.medicaid.gov/medicaid/home-community-based-services/home-community-based-services-guidance-additional-resources/electronic-visit-verification) for home care. That proof shows the patient was present. It does not show that each billed service took place.
 
-## Adoption
-
-Germany issues cards with an online function to nearly everyone. A 2024 survey found that [35% of adults had activated it](https://www.ip.mpg.de/en/research/research-news/digital-identity-in-practice.html). The study points to a lack of occasions to use it. Four rules follow.
-
-- The chip is on by default.
-- Sign-in needs no reader.
-- People use the PIN often enough to remember it, and a desk can reset it quickly.
-- A real use exists on the day the first cards go out.
-
 ## Two tracks
 
 | Track | What belongs in it |
 | --- | --- |
-| **Short term.** The parts exist. Rules must change. | The chip. Mandatory issuing. A lock on weak channels. Recovery with a second card, a wait, notice and two institutions. A reader with its own screen for high-value actions, which needs engineering. Signed grants with lanes. The check at both ends. The institution keeps the burden of proof. |
-| **Research.** No product exists. | An age check that links nothing. Signatures that outlive the algorithm change. An encrypted archive with recovery shares. One grant format for merchants, caregivers and software agents. |
+| **Short term.** The parts exist. Rules must change. | The chip. Mandatory issuing. A staged end to copies as proof within a year. Signed calls and messages from institutions. Receipts in place of stored facts. A lock on weak channels. Recovery with a second card, a wait, notice and two institutions. A reader with its own screen for high-value actions, which needs engineering. Signed grants with lanes. The check at both ends. The institution keeps the burden of proof. |
+| **Research.** No product exists. | An identifier that the chip seals for one agency. An age check that links nothing. Signatures that outlive the algorithm change. An encrypted archive with recovery shares. One grant format for merchants, caregivers and software agents. |
 
 Below the set amount, a person signs without a trusted display. Software on a phone can show one grant and submit another. Caps, lanes and the person’s own ledger limit that harm. They do not remove it. The [threat model](threat-model.md) lists every attacker, each defense and what remains.
 
@@ -169,6 +184,9 @@ Below the set amount, a person signs without a trusted display. Software on a ph
 
 ## Open questions
 
+- Which institutions fall in which stage of the one-year end to copies as proof?
+- Can issuers supply a free card early to everyone who asks within that year? At renewal pace alone, most adults would hold no chip card when the last stage begins.
+- Which stored facts can an institution drop today, and which need a rule change first?
 - What does a person present who has no state card, such as a recent arrival or a visitor?
 - May a credential held in a phone stand in for the card, and for which actions?
 - What amount triggers the reader, and who pays for it?
