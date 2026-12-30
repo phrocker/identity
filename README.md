@@ -4,7 +4,7 @@
 
 **Knowing your personal history should never be enough to act as you.**
 
-Consider what happens when a bank suffers a data breach. A thief may obtain your name, address, Social Security number, routing number and account number. Without ever signing in to your account or defeating your multifactor authentication, the thief could [falsely claim you authorized a withdrawal](https://www.justice.gov/usao-md/pr/maryland-man-pleads-guilty-his-role-bank-fraud-scheme-steal-more-15-million-victims).
+Consider what happens when a bank suffers a data breach. A thief may obtain your name, address, Social Security number, routing number, and account number. Without ever signing in to your account or defeating your multifactor authentication, the thief could [falsely claim you authorized a withdrawal](https://www.justice.gov/usao-md/pr/maryland-man-pleads-guilty-his-role-bank-fraud-scheme-steal-more-15-million-victims).
 
 Why should the information your employer needs to deposit your paycheck also put you at risk of an unauthorized withdrawal?
 
@@ -22,7 +22,7 @@ The chip works without a smartphone, uses a separate cryptographic key for each 
 
 The card alone cannot stop fraudulent withdrawals. In a [later phase](banking.md#compatibility-with-existing-payment-systems), your bank would check each debit request against a payment or standing authorization you signed. That protection depends on every payment channel enforcing the check.
 
-**What should be national?** The rules for accepting credentials, protecting privacy, recovering access and correcting errors. No central service needs a list of every person’s employers, doctors, benefit claims, or purchases.
+**What should be national?** The rules for accepting credentials, protecting privacy, recovering access, and correcting errors. No central service needs a list of every person’s employers, doctors, benefit claims, or purchases.
 
 **Detail** · [The chip](chip.md) · [Everyday uses](uses.md) · [Recovery](recovery.md) · [Records and grants](records.md) · [Rollout and pilot](rollout.md)
 
@@ -32,16 +32,16 @@ The card alone cannot stop fraudulent withdrawals. In a [later phase](banking.md
 
 ## The goal
 
-The goal is to limit what a thief can do after a breach. In the [proposed pilot](rollout.md#measure-what-a-stolen-record-is-worth), testers receive a complete identity record for a fictional person. Can they open a bank account, redirect a payment or take over an existing account?
+The goal is to limit what a thief can do after a breach. In the [proposed pilot](rollout.md#measure-what-a-stolen-record-is-worth), testers receive a complete identity record for a fictional person. Can they open a bank account, redirect a payment, or take over an existing account?
 
 Personal facts are valuable to a thief because institutions accept them as proof, and the same holds for anything else that can be copied: a number, an image of a document, or a recording of a face or a voice. If we change what institutions accept, the copies lose that value. The proof moves to a chip that the person holds; therefore, an institution stores only a public key, which is useless to a thief.
 
 | What a thief takes | What it buys today | What it buys under this proposal | What remains |
 | --- | --- | --- | --- |
 | A name, a birth date, a Social Security number, a scan of an ID | A new account, a tax refund, a benefit claim, a pass through a recovery quiz. | Nothing at a record its owner has used with the card. Nothing at any covered institution once its stage begins. | Value until that stage begins at records nobody has locked, and at any institution the rules do not reach. A forged physical ID can still deceive a clerk at a desk. |
-| Account, card and phone numbers | A debit, a purchase, a texted code. | No new account, no change to where money goes and no texted code for a high-risk action. | Card purchases and direct debits, until the grants layer replaces stored numbers. |
+| Account, card, and phone numbers | A debit, a purchase, a texted code. | No new account, no change to where money goes and no texted code for a high-risk action. | Card purchases and direct debits, until the grants layer replaces stored numbers. |
 | Who a person’s bank and doctor are, and what happened there | A convincing call from “your bank”. | Less. No real institution asks for an approval on a call the person did not start, so such a request marks a fraud. | A person who trusts the caller anyway. |
-| The records themselves | Exposure, blackmail and discrimination. | The same. | Only holding less reduces this. |
+| The records themselves | Exposure, blackmail, and discrimination. | The same. | Only holding less reduces this. |
 
 Four rules do that work.
 
@@ -136,9 +136,9 @@ The card must not wait for the rest; rather, each layer below can ship without t
 
 | Layer | What belongs in it |
 | --- | --- |
-| **Core.** The parts exist. Rules must change. | The chip in every card. A staged end to copies as proof. The lock on first use. Recovery with a backup, a wait and notice. A public log of issued cards. The rule that an institution never asks for approval on a call the person did not start. The institution keeps the burden of proof. |
+| **Core.** The parts exist. Rules must change. | The chip in every card. A staged end to copies as proof. The lock on first use. Recovery with a backup, a wait, and notice. A public log of issued cards. The rule that an institution never asks for approval on a call the person did not start. The institution keeps the burden of proof. |
 | **Companion layers.** Each needs its own standard and its own industry. | Two ledgers and proof of a visit. Signed grants with lanes, built on the tokens that card networks already issue to merchants. Signed calls and messages from institutions. Receipts in place of stored facts. |
-| **Research.** No product exists. | A signature that a stranger can check and nobody can link. An identifier that the chip seals for one agency. An age check that links nothing. Signatures that outlive the algorithm change. An encrypted archive with recovery shares. One grant format for merchants, caregivers and software agents. |
+| **Research.** No product exists. | A signature that a stranger can check and nobody can link. An identifier that the chip seals for one agency. An age check that links nothing. Signatures that outlive the algorithm change. An encrypted archive with recovery shares. One grant format for merchants, caregivers, and software agents. |
 
 Away from a staffed desk, a person signs without a trusted display. The wait, the notice, and the caps limit that harm. The [threat model](threat-model.md) lists every attacker, each defense, and what remains.
 
@@ -160,10 +160,10 @@ Away from a staffed desk, a person signs without a trusted display. The wait, th
 
 | Study | The question it asks |
 | --- | --- |
-| [Healthcare](healthcare.md) | An MRI on Monday, a lost wallet on Tuesday and a report on Wednesday. Who can read ten years of records? |
+| [Healthcare](healthcare.md) | An MRI on Monday, a lost wallet on Tuesday, and a report on Wednesday. Who can read ten years of records? |
 | [Banking](banking.md) | A wallet disappears while payroll is due and a joint owner is shopping. Who can authorize a payment? |
 | [Telecom](telecom.md) | A phone number receives the notices that protect every other recovery. Who controls it? |
 
 [Propose another case study](case-study-template.md).
 
-The strongest test of a national identity system is what happens after a breach. Can a person keep using essential services, correct a mistake and regain control? Can they do it without giving any one institution the power to impersonate them?
+The strongest test of a national identity system is what happens after a breach. Can a person keep using essential services, correct a mistake, and regain control? Can they do it without giving any one institution the power to impersonate them?

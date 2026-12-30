@@ -6,7 +6,7 @@ An independent operator would stand between a bank and every debit. It would ref
 
 ## How a transfer becomes final
 
-For the pilot, two simulated banks use a common settlement service for a single test asset. Each bank has an application identity. Neither has administrative access to the service. The service checks the owner’s authorization independently and maintains both account partitions.
+For the pilot, two simulated banks use a common settlement service for a single test asset. Each bank has an application identity, but neither has administrative access to the service. The service checks the owner’s authorization independently and maintains both account partitions.
 
 ```mermaid
 sequenceDiagram
@@ -33,6 +33,6 @@ If the banks operate separate ledgers, each must reserve its side. Each must hon
 
 ## The boundary of the guarantee
 
-The pilot trusts the independent service to run the checks and order conflicting requests. Tolerating a compromised operator takes more. Independent validators would have to verify the evidence before finality. They would also have to prevent conflicting decisions. An audit log alone can only expose an invalid entry after the fact.
+The pilot trusts the independent service to run the checks and order conflicting requests. Tolerating a compromised operator takes more: independent validators would have to verify the evidence before finality, and they would also have to prevent conflicting decisions. An audit log alone can only expose an invalid entry after the fact.
 
-Actual interbank settlement also moves value between institutions. A pilot using a single simulated asset leaves funding, finality across payment systems and the identity of the real asset issuer open.
+Actual interbank settlement also moves value between institutions. A pilot using a single simulated asset leaves funding, finality across payment systems, and the identity of the real asset issuer open.
