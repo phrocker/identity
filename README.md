@@ -2,11 +2,11 @@
 
 *An independent proposal for a national digital identity standard. Draft for public review, December 2026.*
 
-Suppose someone publishes your Social Security number, date of birth, address and a scan of your driver’s license tomorrow. Could a stranger file your tax return, redirect your benefits, recover your health portal account or move your phone number to another device?
+The exposure of your Social Security Number, DOB, address, or your license creates true friction for most Americans. The goal of this proposal is to offset the exposure risk by supporting a physical cryptographic token. This would reduce the risk of identity theft and financial subterfuge. 
 
 **Knowing your personal history should never be enough to act as you.**
 
-Now reverse the problem. You lose your wallet and phone in a fire. You still need to pick up a prescription and apply for assistance. You also need to prove that the accounts you had yesterday belong to you today. Any national design has to pass both tests.
+If you lose your wallet for any reason, you still need to pick up a prescription or apply for assistance. You also need to prove that the accounts you had yesterday belong to you today. Any national design must pass ensure these risk domains are supported while preserving privacy.
 
 The United States should adopt a common standard for verifying identity and recording who authorized an action. The proposal puts a chip in every driver’s license and state ID card. The chip works without a smartphone. It gives each service a separate key and keeps records with the organizations responsible for them.
 
