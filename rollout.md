@@ -125,7 +125,7 @@ An institution that enforces the card, the wait, and the notice is safe from reg
 
 ## Measure what a stolen record is worth
 
-The headline measure of the pilot is the dossier test. Testers receive a complete stolen record for each test subject: name, birth date, Social Security number, address, account numbers, a scan of an ID, and a history of recent transactions. They try to open an account, redirect a payment, recover access, and deceive the subject. The pilot reports how many attempts succeed at services that follow the standard and at a comparison group that does not.
+In the dossier test, testers receive a complete stolen record for each test subject: name, birth date, Social Security number, address, account numbers, a scan of an ID, and a history of recent transactions. They try to open an account, redirect a payment, recover access, and deceive the subject. The pilot reports how many attempts succeed at services that follow the standard and at a comparison group that does not.
 
 A security program usually reports how many attacks it blocked; this one reports what the stolen record was worth.
 
