@@ -2,20 +2,20 @@
 
 [Securing identity in the United States](README.md) · Threat model · [Objections](objections.md)
 
-This page assumes that cards will be stolen, that some will be copied and that an issuer will sometimes give one to the wrong person. It states what each attacker can do, what stops them and what remains. A claim that nothing remains is a claim nobody can defend.
+This page assumes that cards will be stolen, that some will be copied and that an issuer will sometimes give one to the wrong person. It states what each attacker can do, what stops them, and what remains. A claim that nothing remains is a claim nobody can defend.
 
 ## What is protected
 
 | Asset | Why it matters |
 | --- | --- |
-| Authority to act as a person | Opening an account, moving money, redirecting a payment and disclosing a record all depend on it. |
+| Authority to act as a person | Opening an account, moving money, redirecting a payment, and disclosing a record all depend on it. |
 | The keys in the chip | They carry that authority. |
 | The recovery path | It can replace the keys, so it is worth as much as they are. |
 | The issuer’s signing key | It certifies who holds which key. |
 | The person’s own ledger | It is the check on every institution. |
-| Access to essential services | A person locked out of banking, benefits or care is harmed as surely as one who is impersonated. |
+| Access to essential services | A person locked out of banking, benefits, or care is harmed as surely as one who is impersonated. |
 
-Copies of personal data that institutions already hold are outside this list. The model does not stop a thief from reading them. It lowers what they are worth afterward.
+Copies of personal data that institutions already hold are outside this list. The model does not stop a thief from reading them; rather, it lowers what they are worth afterward.
 
 ## Who attacks
 
@@ -24,20 +24,20 @@ Copies of personal data that institutions already hold are outside this list. Th
 | Remote fraudster | A full dossier from a breach: name, birth date, Social Security number, address. |
 | Phishing operator | A look-alike site and the victim’s attention. |
 | Thief | The card, with or without the PIN. |
-| Lab attacker | The card, costly equipment and time. |
-| Household member | Access to the card, the recovery card and the victim’s habits. |
+| Lab attacker | The card, costly equipment, and time. |
+| Household member | Access to the card, the recovery card, and the victim’s habits. |
 | Scammer | A phone line to the real cardholder. |
 | Malware author | Control of the person’s phone or laptop. |
 | Corrupt clerk | A desk at an issuer or a recovery office. |
-| Compromised institution | The systems of a bank, a carrier, a hospital or an issuer. |
+| Compromised institution | The systems of a bank, a carrier, a hospital, or an issuer. |
 | Chip supplier | A flaw, or a deliberate weakness, in every chip of a batch. |
 | Willing account opener | A genuine card of their own, used for someone else’s crime. |
-| Overreaching authority | Legal power over an issuer, a registrar or the rules themselves. |
+| Overreaching authority | Legal power over an issuer, a registrar, or the rules themselves. |
 | Future attacker | A machine that breaks today’s signature algorithms. |
 
 ## What the design assumes
 
-- Personal facts are public. Knowing them proves nothing.
+- Personal facts are public; knowing them proves nothing.
 - The network is hostile.
 - The person’s phone or laptop may be hostile.
 - A certified chip keeps its key from anyone without a laboratory.
@@ -53,21 +53,21 @@ The goal is to make stolen information worth less. Each row asks what a thief ca
 
 | What is taken | Defense | What remains | Test |
 | --- | --- | --- | --- |
-| Names, birth dates and Social Security numbers | Nothing that can be copied is proof. A record locks on first use of the card. Once its stage begins, an institution that accepts a copy owns the loss. | **Value until then at records nobody has locked, at institutions the statute does not name, and in a state that issues no chip card.** | Run the dossier test. No attempt succeeds at a service that follows the standard. |
+| Names, birth dates, and Social Security numbers | Nothing that can be copied is proof. A record locks on first use of the card. Once its stage begins, an institution that accepts a copy owns the loss. | **Value until then at records nobody has locked, at institutions the statute does not name, and in a state that issues no chip card.** | Run the dossier test. No attempt succeeds at a service that follows the standard. |
 | A scan of an ID, or a recording of a face or a voice | The same rule. A copy is never proof. A desk that serves a person with no card applies the waiting period and sends notice. | A forged physical ID deceives a clerk, and the owner misses the notice. A remote check outside the standard still accepts a recording. | Submit a recorded face to a remote check. A service that follows the standard refuses it. |
-| Account and card numbers | A number receives. It never authorizes. A debit needs a grant. | Card purchases until grants replace stored card numbers. | Present an account number alone to pull money. The bank refuses. |
+| Account and card numbers | A number alone confers no authority. The paying bank checks the signed payment or grant. | Direct debits and card purchases on channels that have yet to adopt these checks. | Try a debit with just an account number on every supported channel. The paying bank refuses each attempt. |
 | A table of public keys | A public key cannot sign. | Nothing. | Take a copy of the keys. No service accepts a signature made without the chip. |
 | Who a person banks with and what they did there | Institutions sign their calls and messages. They never ask for an approval on a call the person did not start. | **A person who trusts an unsigned call.** | Pose as the subject’s bank with accurate details. The phone shows no signature. |
-| The records themselves | Receipts in place of stored facts. Retention limits. | **Whatever an institution still holds can expose, embarrass or endanger a person.** | Read a participating service’s tables. Count the personal fields per customer. |
+| The records themselves | Receipts in place of stored facts. Retention limits. | **Whatever an institution still holds can expose, embarrass, or endanger a person.** | Read a participating service’s tables. Count the personal fields per customer. |
 | Enrollment records at an issuer | A published retention limit and narrow disclosure. | Photographs and document copies inside that period. This store is one the proposal creates. | Request a record with no authority. The issuer refuses and logs the attempt. |
 
 ## Copying the card
 
 | Threat | Defense | What remains | Test |
 | --- | --- | --- | --- |
-| Copy the barcode, the printed data or the state’s signed statement | The chip must sign a fresh challenge each time. Copied data cannot. | Nothing. | Present copied data with no chip. Every service refuses. |
+| Copy the barcode, the printed data, or the state’s signed statement | The chip must sign a fresh challenge each time. Copied data cannot. | Nothing. | Present copied data with no chip. Every service refuses. |
 | Present software that imitates a chip | Each chip carries a maker’s certificate for a certified model. | A stolen maker key would defeat this for one model. | Present an uncertified device. Enrollment fails. |
-| Extract the key in a laboratory | The attack needs the physical card, equipment and work on that one card. A [2024 attack on a common security key](https://eprint.iacr.org/2024/1380) needed all three. The standard requires the chip to count signatures for each key, so a clone falls out of step. | A patient attacker can copy one card. The copy works until the count or the owner exposes it. A count reveals a clone only at a service that both devices use. | Use two devices with one key. The service detects the mismatch and suspends the key. |
+| Extract the key in a laboratory | The attack needs the physical card, equipment, and work on that one card. A [2024 attack on a common security key](https://eprint.iacr.org/2024/1380) needed all three. The standard requires the chip to count signatures for each key, so a clone falls out of step. | A patient attacker can copy one card. The copy works until the count or the owner exposes it. A count reveals a clone only at a service that both devices use. | Use two devices with one key. The service detects the mismatch and suspends the key. |
 | A flaw or a planted weakness in every chip of a batch | Two independent suppliers. An independent laboratory evaluates each model. The directory can suspend a batch. Holders replace cards without losing relationships. | Cards in the batch are weak until replaced. A weakness that no laboratory finds stays. | Announce a flaw in a test batch. Suspend it and replace every card. |
 
 ## In the middle
@@ -79,7 +79,7 @@ The goal is to make stolen information worth less. Each row asks what a thief ca
 | A swapped key when an account opens | The bank checks the state’s certificate on the identity key, then binds an account key under it. | Depends on the issuer’s key. See “Institutions”. | Open an account with an uncertified key. The bank refuses. |
 | A code on one screen ties the person’s phone to the attacker’s session | The phone and the other device must be physically near each other. | Nothing, if no flow skips that check. | Start a session from another city. It fails. |
 | A push to a weaker channel: “I lost my card” | No fallback for opening an account. The recovery floor applies everywhere else. | The recovery rules become the target. | Ask support to proceed without the card. It refuses. |
-| A replayed signature, token or grant | Each one names its recipient, a fresh value and an end date. | Nothing within those limits. | Replay a used token. The receiver refuses it. |
+| A replayed signature, token, or grant | Each one names its recipient, a fresh value, and an end date. | Nothing within those limits. | Replay a used token. The receiver refuses it. |
 
 ## A stolen or misused card
 
@@ -106,13 +106,13 @@ The goal is to make stolen information worth less. Each row asks what a thief ca
 
 | Threat | Defense | What remains | Test |
 | --- | --- | --- | --- |
-| A bank moves money with no signature | The receiving bank refuses a transfer that lacks one. | A transfer inside one bank. Only audit and the person’s ledger catch it. | Send an unsigned transfer. The receiver refuses. |
-| A bank issues a token with no grant behind it | Each token names its grant. A receiver can demand the grant. | A receiver that does not ask. | Present a token with no grant. The receiver refuses. |
+| A compromised bank claims the owner approved a transfer between their own accounts at two banks | Each bank verifies the owner’s signature for its own account. | A false posting inside one bank is visible only through an audit or comparison with the owner’s ledger. | Omit the destination signature or change the amount after signing. The receiving bank refuses both transfers. |
+| A bank issues a token with no grant behind it | The paying bank must match a collection to an active grant. A token alone cannot authorize it. | A compromised paying bank can lie about having checked the grant. | Present a token with no grant to a bank enforcing the rule. It refuses the collection. |
 | A hospital bills for a visit that never happened | The insurer refuses a claim with no proof of the visit. | Billing for more than was done during a real visit. | Submit a claim with no visit proof. The insurer refuses. |
 | A carrier moves a line with no signed request | The other carrier refuses a transfer that lacks one. An outside auditor sees every move with no proof. | A move inside one carrier until the audit catches it. | Move a line with no proof. The auditor is alerted and the move is reversed. |
 | An issuer’s signing key is stolen | The directory suspends the key. Institutions keep the keys they first saw. | New relationships opened before the suspension. | Suspend a test issuer key. Existing relationships continue. New ones stop. |
 | The trust directory publishes a false issuer key | Several independent operators distribute the same signed directory. A change needs more than one approval. | Operators who collude. | Change a directory entry with one approval. Verifiers reject the update. |
-| A sending institution posts a payment to a stranger’s bank that the payer never signed | The sender must produce the signed receipt in a dispute and owns the loss without one. | **The false payment is found in the dispute, not stopped at the moment of payment.** | Post an unsigned payment. Confirm the sender cannot produce a receipt. |
+| A sending bank falsely claims the payer approved a payment to someone else | Under [Option C](chip.md#how-a-receiver-checks-a-signer), the sender must produce a matching signed receipt in a dispute or bear the loss. | The receiver relies on the sender’s statement, so the payment can go through. | Dispute the posted payment. Verify that the sender’s statement alone fails and the sender bears the loss. |
 | Both institutions in a transaction are compromised | The person’s own ledger shows the mismatch. | Harm until the person or their software compares the ledgers. | Post a false entry at both ends. The comparison flags it. |
 
 ## The person’s device and choices
@@ -132,7 +132,7 @@ The goal is to make stolen information worth less. Each row asks what a thief ca
 | A stranger with a dossier freezes thousands of people | A caller with personal facts can place only a hold. A hold never disables existing uses, and it lapses. | Short delays to high-risk changes. | Request holds on 10,000 records. No card stops working. |
 | A lost or broken card locks the owner out | The recovery card. Essential access continues during any wait. | No new bank account until recovery ends. | Destroy a test card. Confirm benefits and prescriptions still work. |
 | A person cannot get a card | A free card for people who do not drive. A staffed desk for people with few documents. | **A person the desk still refuses has no bank account.** | Send applicants with thin documents to a desk. Count refusals and appeals. |
-| An issuer revokes a card to punish its holder | Revoking a card closes no existing account, because each account is bound to a key. Revocation needs a stated cause, notice and an appeal to independent reviewers. | **The person can open no new account while the card is revoked.** | Revoke a test card. Existing accounts keep working. The appeal reaches a reviewer outside the issuer. |
+| An issuer revokes a card to punish its holder | Revoking a card closes no existing account, because each account is bound to a key. Revocation needs a stated cause, notice, and an appeal to independent reviewers. | **The person can open no new account while the card is revoked.** | Revoke a test card. Existing accounts keep working. The appeal reaches a reviewer outside the issuer. |
 | A person cannot reach a reader | A staffed desk has one. A bank branch or a post office can serve. | A trip for each high-value action. | Count the participants who live within a set distance of a reader. |
 | The desk network is closed or overloaded | Published service levels. | Recovery is slower. | Measure recovery time when half the desks are closed. |
 
@@ -146,7 +146,7 @@ The goal is to make stolen information worth less. Each row asks what a thief ca
 | A card’s place in the status list links its uses | Only an institution that holds the legal identity receives it. | The same matching as the row above. | Sign in to a service that holds no legal identity. No status value is sent. |
 | A signature counter links a card’s uses | The pilot chooses between one shared counter and one for each service. | A shared counter lets two services compare values. | Read the counter at two services and compare. |
 | A service asks for more than it needs | A request for full legal identity needs approval. | A service that is approved and still over-collects. | Ask for a legal name with no approval. The chip refuses. |
-| Enrollment records are stolen | A published retention limit. Disclosure only to the applicant, the remedy body and a court. | Photographs and document copies inside the retention period. | Request a record with no authority. The issuer refuses and logs the attempt. |
+| Enrollment records are stolen | A published retention limit. Disclosure only to the applicant, the remedy body, and a court. | Photographs and document copies inside the retention period. | Request a record with no authority. The issuer refuses and logs the attempt. |
 | A later law makes the card a condition of ordinary activity | The rule against it belongs in statute and in the protocol. | A legislature can repeal a statute. | None. This is a political risk. |
 | The issuer learns where a card is used | Services check signed statements and published status. They do not call the issuer. | An issuer that operates a service sees its own traffic. | Present a card with the issuer offline. It works. |
 
@@ -159,13 +159,13 @@ The goal is to make stolen information worth less. Each row asks what a thief ca
 
 ## The gaps, stated plainly
 
-1. **Wrongful issuance.** The whole design rests on the desk that first checks who a person is. A forged document or two colluding clerks defeat it. Notice and the remedy body limit the harm. They do not prevent it.
-2. **Malware on the person’s device.** Away from a staffed desk it can change what the person signs. The wait, the notice and the caps bound the harm. None of them is a trusted display.
-3. **A persuaded cardholder.** The card proves who approved. It cannot prove that the approval was wise.
+1. **Wrongful issuance.** The whole design rests on the desk that first checks who a person is. A forged document or two colluding clerks defeat it. Notice and the remedy body limit the harm; they do not prevent it.
+2. **Malware on the person’s device.** Away from a staffed desk it can change what the person signs. The wait, the notice, and the caps bound the harm; however, none of them is a trusted display.
+3. **A persuaded cardholder.** The card proves who approved; it cannot prove that the approval was wise.
 4. **The recovery path.** It is as strong as its rules and its desks, and attackers will go there once the card holds.
-5. **Information keeps some value.** A stolen medical or financial record can still expose a person. It can still help a scammer sound convincing. The rules shrink that value and do not end it.
+5. **Information keeps some value.** A stolen medical or financial record can still expose a person, and it can still help a scammer sound convincing. The rules shrink that value and do not end it.
 6. **A state that issues no chip card.** Its residents’ stolen records keep their value, and the only pressure is the loss that institutions own.
-7. **A payment to a stranger’s bank.** The receiving bank trusts the sender at the moment of payment.
+7. **A payment to someone else.** The receiving bank relies on the sender’s statement at payment time. Each bank can verify the owner’s approval independently for [transfers between that owner’s accounts at two banks](banking.md#who-checks-the-bank).
 8. **Exclusion.** A bank account now needs a card. A person the desk refuses, or whose card an issuer revokes, can open no new account.
 
 ## Out of scope
@@ -179,6 +179,6 @@ The goal is to make stolen information worth less. Each row asks what a thief ca
 
 **No reader at home.** An earlier draft required a reader with its own screen for every high-value action. People will not buy one, and no phone offers a display that malware cannot alter. High-value actions away from a desk now rest on a wait and a notice. The cost is gap 2.
 
-**No key that every receiver can check.** An earlier draft gave each person one state-certified signing key. It let any bank check any payer, and it gave every person a number that followed them. Each institution now holds its own key. The cost is gap 7.
+**No key that every receiver can check.** An earlier draft gave each person one state-certified signing key. It let any bank check any payer; however, it gave every person a number that followed them. Each institution now holds its own key, and the cost is gap 7.
 
 [Return to the front page](README.md)

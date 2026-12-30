@@ -17,7 +17,7 @@ The [IRS Identity Protection PIN](https://www.irs.gov/identity-theft-fraud-scams
 
 The card signs the complete return’s digital fingerprint and those terms. The preparer submits it under their own credential.
 
-Changing one digit in the refund destination invalidates the approval. An amendment needs a new authorization. A refund sent to a destination the agency has not used before is a high-value action. It waits and sends notice unless the taxpayer signs it at a staffed desk. The taxpayer receives a receipt identifying the exact version accepted. Joint filings and legally authorized representatives follow their own approval rules.
+Changing one digit in the refund destination invalidates the approval; therefore, an amendment needs a new authorization. A refund sent to a destination the agency has not used before is a high-value action. It waits and sends notice unless the taxpayer signs it at a staffed desk. The taxpayer receives a receipt identifying the exact version accepted. Joint filings and legally authorized representatives follow their own approval rules.
 
 ## Redirecting public benefits
 
@@ -29,7 +29,7 @@ If the request fails, preserve the existing destination unless separate fraud pr
 
 An insurer processing an MRI claim receives the required claim fields and supporting evidence. The patient or authorized provider prepares that disclosure before sending it. If the insurer receives an entire chart and hides most of it on screen, a breach can still expose the chart. The [healthcare case study](healthcare.md) follows a patient who loses their card between the scan and the report.
 
-Consider an adult who asks a sibling to help schedule appointments. The sibling signs in with their own credential. The grant permits scheduling at one clinic for 60 days. It excludes clinical notes, treatment decisions and further delegation. The clinic records who acted and for whom.
+Consider an adult who asks a sibling to help schedule appointments. The sibling signs in with their own credential. The grant permits scheduling at one clinic for 60 days; however, it excludes clinical notes, treatment decisions, and further delegation. The clinic records who acted and for whom.
 
 If the patient later loses capacity, a different rule may apply. [HHS guidance on personal representatives](https://www.hhs.gov/hipaa/for-professionals/privacy/guidance/personal-representatives/index.html) ties the scope of representation to authority under applicable law. The provider must verify that authority and its limits independently. It must also support applicable emergency procedures when a patient cannot present a card.
 
@@ -40,14 +40,14 @@ The same distinction matters for clinicians. A physician can retain an active st
 | Situation | Minimum evidence or approval | What stays separate |
 | --- | --- | --- |
 | A carrier receives a SIM replacement or number transfer request | Proof from a previously enrolled key bound to the line and requested change, or independent recovery. | The newly activated number cannot vouch for the recovery that activated it. See the [telecom case study](telecom.md). |
-| A new employee joins an organization | Verified qualifications and the evidence required for onboarding. | Payroll routing, benefits enrollment and production access each need their own approval. |
-| A parent designates a school pickup contact | A school-verified relationship plus a grant naming the child, contact and dates. | Pickup authority gives no right to grades, health information or custody changes. |
-| A resident proves age, at a later stage | A signed yes-or-no answer for the required threshold, where accepted. | No birth date, home address or persistent account is needed for that check. |
+| A new employee joins an organization | Verified qualifications and the evidence required for onboarding. | Payroll routing, benefits enrollment, and production access each need their own approval. |
+| A parent designates a school pickup contact | A school-verified relationship plus a grant naming the child, contact, and dates. | Pickup authority gives no right to grades, health information, or custody changes. |
+| A resident proves age, at a later stage | A signed yes-or-no answer for the required threshold, where accepted. | No birth date, home address, or persistent account is needed for that check. |
 | An AI assistant compares insurance quotes | A time-limited grant to send approved fields to named recipients. | Buying a policy or canceling existing coverage requires fresh authority. |
 
 ## A common format for permission
 
-People should be able to recognize the same basic choices in a school office, a clinic or a government portal. This example shows the scope a person reviews. It omits the cryptographic encoding.
+People should be able to recognize the same basic choices in a school office, a clinic or a government portal. This example shows the scope a person reviews; it omits the cryptographic encoding.
 
 ```yaml
 grant_id: scheduling-42
@@ -72,7 +72,7 @@ The clinic denies unlisted operations. The clinic verifies:
 - the requested action
 - the current grant status
 
-Revocation blocks future use. It cannot erase information already disclosed.
+Revocation blocks future use; however, it cannot erase information already disclosed.
 
 Separate keys create an addressing problem. The patient cannot know which key the caregiver will use at the clinic before the caregiver has one. A grant therefore starts with an introduction.
 

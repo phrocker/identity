@@ -1,12 +1,12 @@
 # An independent ledger for bank debits
 
-*This design moved out of the [banking case study](../banking.md). It is research. The [model](../README.md) relies on a check at both ends of a transfer and on the owner’s own ledger.*
+*This design moved out of the [banking case study](../banking.md). It is research. Under [Option C](../banking.md#who-checks-the-bank), each bank verifies the signature for its account when the same person owns both accounts. For a payment to someone else, the receiving bank relies on the sender’s statement.*
 
 An independent operator would stand between a bank and every debit. It would refuse a debit that lacks the owner’s authorization, including one inside a single bank. That prevents what the current model can only detect. It needs an institution that does not exist, and that institution would see every debit it approves.
 
 ## How a transfer becomes final
 
-For the pilot, two simulated banks use a common settlement service for a single test asset. Each bank has an application identity. Neither has administrative access to the service. The service checks the owner’s authorization independently and maintains both account partitions.
+For the pilot, two simulated banks use a common settlement service for a single test asset. Each bank has an application identity, but neither has administrative access to the service. The service checks the owner’s authorization independently and maintains both account partitions.
 
 ```mermaid
 sequenceDiagram
@@ -33,6 +33,6 @@ If the banks operate separate ledgers, each must reserve its side. Each must hon
 
 ## The boundary of the guarantee
 
-The pilot trusts the independent service to run the checks and order conflicting requests. Tolerating a compromised operator takes more. Independent validators would have to verify the evidence before finality. They would also have to prevent conflicting decisions. An audit log alone can only expose an invalid entry after the fact.
+The pilot trusts the independent service to run the checks and order conflicting requests. Tolerating a compromised operator takes more: independent validators would have to verify the evidence before finality, and they would also have to prevent conflicting decisions. An audit log alone can only expose an invalid entry after the fact.
 
-Actual interbank settlement also moves value between institutions. A pilot using a single simulated asset leaves funding, finality across payment systems and the identity of the real asset issuer open.
+Actual interbank settlement also moves value between institutions. A pilot using a single simulated asset leaves funding, finality across payment systems, and the identity of the real asset issuer open.

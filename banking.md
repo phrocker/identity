@@ -2,15 +2,15 @@
 
 [Securing identity in the United States](README.md) · Banking case study · [Healthcare case study](healthcare.md) · [Telecom case study](telecom.md)
 
-Banking puts the proposal under pressure because a single mistake can move money irrevocably. **Custody alone conveys no spending authority.** A bank may submit an instruction or decline to process it. The account owner’s key authorizes voluntary spending. A bank at either end of a transfer must refuse it unless the owner approved that exact payment. A valid, limited grant also suffices.
+Banking puts the proposal under pressure because a single mistake can move money irrevocably. **Custody alone conveys no spending authority.** For voluntary payments, the paying bank must verify the owner’s signature on the payment or on a grant that covers it. For a grant, the bank also checks the delegate’s signed request against the grant’s current limits.
 
 The owner signs with an account key that the state card creates for that bank alone. Each bank keeps the key it first saw for an owner. The bank has no administrative route to replace it.
 
-In this page, “the ledger” means the paying bank’s own ledger.
+Here, “the ledger” means the paying bank’s own ledger. “Sending bank” refers to the paying bank, even when the biller initiates the request.
 
-The case study covers account transfers, mandates and read access. Card payments at merchant terminals keep their existing network rules. A merchant terminal is no trusted display.
+The case study covers account transfers, mandates, and read access. Card payments at merchant terminals keep their existing network rules, since a merchant terminal is no trusted display.
 
-This applies [zero trust principles](https://csrc.nist.gov/pubs/sp/800/207/final) to the bank itself. A useful test gives an attacker control of the bank’s application and local records. Can the attacker move money to another bank or silently substitute a new owner key? Either outcome fails the design. Three checks stand in the way: the bank at the other end, the owner’s own ledger and an audit. A false posting inside the one bank is a weaker case. The design detects it and does not prevent it.
+To test [zero trust principles](https://csrc.nist.gov/pubs/sp/800/207/final), give an attacker control of the paying bank’s application and local records. Can the attacker silently replace the owner’s key? If the bank falsely claims the owner approved a payment, who can stop it before it posts and who can detect it afterward?
 
 ```mermaid
 flowchart TD
@@ -25,7 +25,7 @@ flowchart TD
     State -->|Yes| Post["Commit both entries"]
 ```
 
-*Figure 1. A bank checks the owner’s authorization before it posts a debit or accepts a transfer.*
+*Figure 1. The paying bank checks a voluntary debit before posting it. The receiving bank’s checks depend on who owns the destination account.*
 
 ## Payment authority
 
@@ -33,21 +33,23 @@ flowchart TD
 
 No account opens unless the card is present. The person taps the card in a branch or on their own phone and enters the PIN. The bank checks the state’s certificate on the identity key and the signed claims. The card then creates an account key for that bank, and the bank keeps it for the life of the relationship.
 
-A thief with a name, a birth date and a Social Security number has no card and opens nothing. An invented person has no card either. The rule takes effect in each state at [the banks’ stage](rollout.md#the-staged-end-to-copies-as-proof). A person with no card asks the state for one, free and ahead of renewal. The one exception is [a state that issues no chip card](rollout.md#a-state-that-issues-no-chip-card). What a recent arrival or a visitor presents is an [open question](README.md#open-questions).
+A thief with a name, a birth date, and a Social Security number has no card and opens nothing. An invented person has no card either. The rule takes effect in each state at [the banks’ stage](rollout.md#the-staged-end-to-copies-as-proof). A person with no card asks the state for one, free and ahead of renewal. The one exception is [a state that issues no chip card](rollout.md#a-state-that-issues-no-chip-card). What a recent arrival or a visitor presents is an [open question](README.md#open-questions).
 
 ### Who checks the bank
 
-- **The bank at the other end.** A transfer between banks carries the owner’s signature. The sending bank refuses to send without it. The receiving bank checks it against the state’s certificate and refuses to accept without it.
-- **The owner’s own ledger.** The owner keeps every grant and every receipt. Comparing that record with the bank’s postings exposes an entry that matches nothing.
-- **An audit.** An examiner can reconstruct each debit from its authorization.
+Under [Option C](chip.md#how-a-receiver-checks-a-signer), the owner has a different signing key at each bank. This prevents banks from using a shared signing key to track the owner. It also limits what the receiving bank can verify.
 
-A posting inside one bank crosses no boundary. Only the last two checks reach it, and they detect a false entry after the fact. An earlier draft placed an independent ledger operator between the bank and every debit. That design prevents more and needs an institution that does not exist. It now lives in [docs/independent-ledger.md](docs/independent-ledger.md) as research.
+- **Between your own accounts at two banks.** You sign the same transfer with both account keys. Each bank verifies the signature for its account. Even if the sending bank lies about your approval, the receiving bank refuses the transfer without a valid signature for the destination account.
+- **A payment to someone else.** The receiving bank holds no key for you on the payee’s account. It relies on the sending bank’s statement that you authorized the payment. A false statement can let the payment through. If you dispute it, the sending bank must produce the signed receipt for that payment or bear the loss.
+- **Inside one bank.** No second bank sees the posting. Comparing your grants and receipts with the bank’s entries can expose a false debit after it posts. An auditor can also require the bank to account for each debit.
+
+An earlier draft placed an independent ledger operator between the bank and every debit. That design prevents more and needs an institution that does not exist. It now lives in [docs/independent-ledger.md](docs/independent-ledger.md) as research.
 
 This proposal does not call for a central bank digital currency or a retail ledger run by any government.
 
 ### Debits the owner did not sign
 
-Banks post many debits that no owner approves one by one. Fees, returned deposits, error corrections and court orders are examples. On the bank's word alone, a compromised bank would label a theft as a fee.
+Banks post many debits that no owner approves one by one. Fees, returned deposits, error corrections, and court orders are examples. On the bank's word alone, a compromised bank would label a theft as a fee.
 
 Each such debit resolves under a grant the owner signed or under a named exception with its own evidence.
 
@@ -63,13 +65,13 @@ The owner receives notice of each one unless the law forbids it. A bank debit th
 
 ### Separate the ways an account can be used
 
-The account’s internal identifier stays inside the ledger. Payroll, read access, automatic payments and account administration each use a separate interface. Publishing a payroll address must never create a path for a withdrawal. An account number receives. It never authorizes. A thief who copies one can send money in and take none out.
+The account’s internal identifier stays inside the ledger. Payroll, read access, automatic payments, and account administration each use a separate interface; therefore, publishing a payroll address must never create a path for a withdrawal. An account number receives, but it never authorizes. A thief who copies one can send money in and take none out.
 
 | Interface | What it permits | What the ledger rejects |
 | --- | --- | --- |
 | **Deposit address** | An employer can send wages to an alias. | A debit or balance request using that alias. |
 | **Read-only view** | A named app can read selected fields. | A transfer or request to enroll a new credential. |
-| **Payment mandate** | A named biller can request payment within signed limits. | A substitute payee, excess amount or expired mandate. |
+| **Payment mandate** | A named biller can request payment within signed limits. | A substitute payee, excess amount, or expired mandate. |
 | **Owner controls** | Enrolled keys can approve changes under account rules. | A bank administrator changing the owner or recovery rules alone. |
 
 ### A $250 monthly utility mandate
@@ -83,21 +85,21 @@ The card signs:
 - the expiry
 - a total cap of $250 per calendar month in the account’s time zone
 
-The owner sees those terms before signing. Every processor must use the same mandate and invoice identifiers.
+The owner sees those terms before signing, and every processor must use the same mandate and invoice identifiers.
 
 A mandate is a grant with a lane. The utility can create one kind of entry: a charge to itself within the cap. The bank issues short-lived tokens under the mandate. Each token names the mandate and is bound to the utility’s key, so a stolen token is useless to anyone else.
 
-**First bill.** The utility submits invoice 41 for $180. The ledger checks the mandate and records the invoice, amount and remaining $70 allowance in one transaction.
+**First bill.** The utility submits invoice 41 for $180. The ledger checks the mandate and records the invoice, amount, and remaining $70 allowance in one transaction.
 
-**Retry.** The reply is lost. A second processor resubmits invoice 41. The ledger returns the original receipt. A changed amount under that invoice ID triggers a conflict. A new $100 invoice exceeds the remaining allowance and fails.
+**Retry.** The reply is lost, and a second processor resubmits invoice 41. The ledger returns the original receipt. A changed amount under that invoice ID triggers a conflict; additionally, a new $100 invoice exceeds the remaining allowance and fails.
 
-**Revocation.** Once the ledger records the revocation, it refuses new collections. It releases reservations that it can still cancel. It shows any irrevocably committed payment. The customer can see exactly what remains payable.
+**Revocation.** Once the ledger records the revocation, it refuses new collections and releases the reservations that it can still cancel. It shows any irrevocably committed payment, so the customer can see exactly what remains payable.
 
 ### Compatibility with existing payment systems
 
 The Clearing House offers [credit-only identifiers](https://www.theclearinghouse.org/payment-systems/ACH) for organizations and [replaceable account tokens](https://www.theclearinghouse.org/payment-systems/TCH-Token-Exchange/FAQs). UK [variable recurring payments](https://openbankinguk.github.io/knowledge-base-pub/standards/general/vrp.html) support limits per payment and per period. These are precedents for individual features.
 
-[ACH rules](https://achdevguide.nacha.org/how-ach-works) already require authorization for consumer debits. A deployment needs a way to check that each incoming debit matches an active mandate before honoring it. If a legacy route can bypass the check, the owner’s guarantee stops at that boundary.
+[ACH rules](https://achdevguide.nacha.org/how-ach-works) already require authorization for consumer debits. Under this proposal the account holder’s bank must match every incoming debit request to a signed payment or an active mandate before honoring it. If a legacy route can bypass the check, the owner’s guarantee stops at that boundary.
 
 Where a taxpayer identifier is required, keep it in compliance systems. [FinCEN’s 2025 orders](https://www.fincen.gov/news/news-releases/fincen-permits-banks-use-alternative-collection-method-obtaining-tin-information) allow covered banks to obtain that information from a third party under conditions. The collection obligation remains.
 
@@ -111,10 +113,10 @@ Suppose the owner wants a budgeting app to refresh a household budget while the 
 | --- | --- |
 | **Recipient** | The budgeting app, bound to its registered application key. |
 | **Resource** | View 19 of joint checking. The identifier has no payment function. |
-| **Permitted data** | Balance and the last 365 days of posted transactions. Exclude routing numbers, account numbers and check images. |
+| **Permitted data** | Balance and the last 365 days of posted transactions. Exclude routing numbers, account numbers, and check images. |
 | **Frequency and term** | At most one refresh every four hours for 90 days. Renew only with fresh approval. |
-| **Restrictions** | No transfers, new payees, administrative changes or onward delegation. Suspend this view if the approving card is lost. |
-| **Evidence** | Record the grant ID, version, requester, fields returned, time and result. Keep transaction contents out of the activity log. |
+| **Restrictions** | No transfers, new payees, administrative changes, or onward delegation. Suspend this view if the approving card is lost. |
+| **Evidence** | Record the grant ID, version, requester, fields returned, time, and result. Keep transaction contents out of the activity log. |
 
 ### Two ways to use the card
 
@@ -134,7 +136,7 @@ It returns only the approved fields. A request to read another account fails eve
 
 ### Replacing a lost card without closing the account
 
-A person loses a wallet containing the card. A budgeting app has an open session. A joint owner is buying groceries. Payroll arrives tomorrow. The system should contain the loss while preserving the other owner’s access and incoming wages.
+A person loses a wallet containing the card while a budgeting app has an open session, a joint owner is buying groceries, and payroll arrives tomorrow. The system should contain the loss while preserving the other owner’s access and incoming wages.
 
 ```mermaid
 flowchart TD
@@ -148,7 +150,7 @@ flowchart TD
 
 *Figure 2. A fresh view restores approved access to the same account. The old credentials remain invalid.*
 
-**Bind the new key.** A genuine replacement civil ID alone cannot authorize the change. Recovery follows the [recovery floor](recovery.md#a-recovery-floor-every-service-must-meet). The issuer supplies the new card and the bank applies its own wait and notice, with no call between them. The joint owner can object. After that independent recovery, the replacement card generates a fresh key pair. The service updates the account’s key version and rejects the old key. It records the recovery evidence. The owner reviews the app, scope and expiration before a new view becomes active.
+**Bind the new key.** A genuine replacement civil ID alone cannot authorize the change. Recovery follows the [recovery floor](recovery.md#a-recovery-floor-every-service-must-meet). The issuer supplies the new card and the bank applies its own wait and notice, with no call between them. The joint owner can object. After that independent recovery, the replacement card generates a fresh key pair. The service updates the account’s key version and rejects the old key. It records the recovery evidence. The owner reviews the app, scope, and expiration before a new view becomes active.
 
 ### Decide what survives a freeze
 
@@ -164,9 +166,9 @@ A signature shows which key approved a request. A database transaction determine
 
 | Record | What it stores | What it prevents |
 | --- | --- | --- |
-| **Account policy** | Asset and issuer, active public keys, owner roles, recovery rules and policy version. | Substituting a signer or treating a retired key as current. |
-| **Grant** | Recipient key, scope, lifecycle state, limits and usage by period. | A merchant resetting its allowance by changing processors. |
-| **Journal** | Paired debit and credit entries, amount in minor currency units, transfer ID and proof reference. | An unbalanced posting or a second debit on retry. |
+| **Account policy** | Asset and issuer, active public keys, owner roles, recovery rules, and policy version. | Substituting a signer or treating a retired key as current. |
+| **Grant** | Recipient key, scope, lifecycle state, limits, and usage by period. | A merchant resetting its allowance by changing processors. |
+| **Journal** | Paired debit and credit entries, amount in minor currency units, transfer ID, and proof reference. | An unbalanced posting or a second debit on retry. |
 | **Reservations** | Funds held for an unresolved transaction and the decision that can release them. | A second payment spending funds already committed elsewhere. |
 | **Balance and view** | Available balance derived from posted entries and active holds. Each view filters the result. | An app turning a display value into an instruction to spend. |
 
@@ -180,19 +182,19 @@ Verify that the signed request binds:
 - the currency
 - the unique transfer ID
 
-For a delegated payment, verify the owner’s grant and the actor’s signed request. Check the current keys, grant version and limits again at commit.
+For a delegated payment, verify the owner’s grant and the actor’s signed request. Check the current keys, grant version, and limits again at commit.
 
 In one [serializable transaction](https://www.postgresql.org/docs/current/transaction-iso.html), check for duplicates and consume the allowance. In the same transaction, update both balances and record the paired entries and receipt. A retry after a conflict must recheck the latest state. Corrections append compensating entries and preserve the original evidence.
 
 ### Who needs to agree?
 
-Only competing uses of the same balances, grant limits or owner policies need a shared order. Independent accounts can progress in parallel. A partition may hold many accounts. There is no need for every institution to receive every transaction.
+Only competing uses of the same balances, grant limits, or owner policies need a shared order. Independent accounts can progress in parallel, and a partition may hold many accounts. There is no need for every institution to receive every transaction.
 
 [Corda’s notary service](https://docs.r3.com/en/platform/corda/5.2/developing-applications/ledger/notaries.html) illustrates a narrower form of agreement. A designated group checks whether specific inputs have already been spent. The proposed pilot uses ordinary database transactions for that check.
 
 ### How a transfer crosses between banks
 
-The sending bank checks the owner’s signature against the account key it holds and keeps the signed receipt. When the owner also holds the receiving account, the owner signs there too, and the receiving bank checks its own key. When the receiving account belongs to someone else, the receiving bank relies on the sender’s statement that the owner signed. The sender must produce the receipt in a dispute. [The chip page](chip.md#how-a-receiver-checks-a-signer) gives the reason. Both banks record the same transfer ID, so a retry returns the original receipt.
+The sending bank keeps the signed receipt and the evidence behind it. For a direct payment, that evidence is the owner’s signed instruction. For a delegated payment, it includes the owner’s signed grant and the delegate’s signed request. The receiving bank applies the [Option C checks](#who-checks-the-bank) for the destination account. Both banks record the same transfer ID, so a retry returns the original receipt.
 
 Each bank must reserve its side and honor the same durable decision to commit or abort. A participant that loses contact keeps its reservation until it learns the outcome. A timeout alone cannot safely reverse an irrevocable transfer.
 
@@ -200,20 +202,23 @@ Actual [interbank settlement](https://www.federalreserve.gov/paymentsystems/fedn
 
 ## Financial acceptance tests and decisions before launch
 
-Use synthetic balances, two banks and a physical card. Give one client administrative control of its own records. Test whether it can make an unauthorized debit appear final to others.
+Use synthetic balances, two banks, and a physical card. Give the owner an account at each bank, and add a second payee at the receiving bank. For the compromised-bank tests, give the tester control of the sending bank’s application and local records. Keep the receiving bank and the owner’s ledger independent.
 
 ### Acceptance tests
 
 | Attempt or failure | Required result |
 | --- | --- |
-| **Present a stolen SSN, payroll alias and authentic replacement ID.** | No new key, view, debt or debit appears on the existing account. |
+| **Present a stolen SSN, payroll alias, and authentic replacement ID.** | No new key, view, debt, or debit appears on the existing account. |
 | **Present a full identity dossier and no card to open an account.** | The bank refuses. |
-| **Have the compromised bank send an unsigned transfer to another bank.** | The receiving bank refuses it. The owner’s ledger shows no matching approval. |
-| **Present a token that names no mandate.** | The receiving bank refuses it. |
+| **Request a debit with stolen account details and no signed payment or active mandate.** | The paying bank refuses the debit on every channel it supports, including legacy ACH routes. |
+| **Transfer between the owner’s accounts with both signatures.** | Each bank verifies the owner’s signature for its account on the same transfer. Both record the same transfer ID. |
+| **Have the compromised sender claim approval for a transfer between the owner’s accounts. Omit the destination signature or use one for a different amount.** | The receiving bank refuses both attempts before crediting the account. |
+| **Have the compromised sender falsely claim approval for a payment to someone else. Let the receiving bank rely on that statement and credit the payee.** | The owner’s ledger shows no matching approval. In a dispute the sender cannot produce a matching signed receipt and bears the loss. |
+| **Present a collection token that names no mandate.** | The paying bank refuses the collection. |
 | **Try a copied token from another app or a payment through a view.** | The recipient key check or scope check fails. Neither request discloses new account data. |
 | **Race two signed $80 transfers against $100. Retry the winner after losing its reply.** | One transfer settles. The payer has $20, one payee receives $80, and the retry returns the same receipt. |
 | **Revoke a payment grant while an invoice is in flight.** | The order of commitment decides the result. A later debit fails. An earlier commitment remains visible. |
-| **Lose card A, recover with card C and restore the read-only view.** | After freeze confirmation, the old session and view fail even with a cached token. The joint owner retains access and payroll arrives. |
+| **Lose card A, recover with card C, and restore the read-only view.** | After freeze confirmation, the old session and view fail even with a cached token. The joint owner retains access and payroll arrives. |
 | **Have the compromised bank post a $50,000 fee inside its own ledger.** | No other bank sees it. The owner’s ledger flags it as unresolved because the signed fee schedule caps the charge. The audit treats it as a false entry. |
 | **Have the bank reverse a $200 deposit twice.** | The first reversal resolves. The owner’s ledger flags the second. |
 | **Have the compromised bank reverse a payroll credit that the employer’s bank never asked to return.** | The owner’s ledger flags it because no signed return request exists. |
@@ -231,7 +236,7 @@ Record compulsory orders under their own legal authority, separate from owner co
 
 **Asset and access.** Identify the issuer, who can redeem each claim and who sees unencrypted data. Switching service providers can preserve a claim on the same issuer. Changing who owes the money requires a separate arrangement.
 
-**Pilot exit criterion.** An independent reviewer can reconstruct each debit from its owner authorization, applicable policy, prior balance and final receipt. A bank’s assertion alone can never satisfy that test.
+**Pilot exit criterion.** An independent reviewer must reconstruct each legitimate debit from its authorization, applicable policy, prior balance, and final receipt. The reviewer must flag every planted false debit and assign the loss in the disputed payment test to the sending bank. The sender’s statement alone cannot resolve the dispute.
 
 An optional model in which customers lend idle cash to a bank is a separate proposal. It lives in [docs/optional-lending.md](docs/optional-lending.md).
 
