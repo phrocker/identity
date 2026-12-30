@@ -125,7 +125,7 @@ An institution that enforces the card, the wait, and the notice is safe from reg
 
 ## Measure what a stolen record is worth
 
-In the dossier test, testers receive a complete stolen record for each test subject: name, birth date, Social Security number, address, account numbers, a scan of an ID, and a history of recent transactions. They try to open an account, redirect a payment, recover access, and deceive the subject. The pilot reports how many attempts succeed at services that follow the standard and at a comparison group that does not.
+Testers receive a complete stolen record for each test subject: name, birth date, Social Security number, address, account numbers, a scan of an ID, and a history of recent transactions. They try to open an account, redirect a payment, recover access, and deceive the subject. The pilot reports how many attempts succeed at services that follow the standard and at a comparison group that does not.
 
 A security program usually reports how many attacks it blocked; this one reports what the stolen record was worth.
 
@@ -140,7 +140,7 @@ Synthetic records test the protocol; they cannot test proofing, exceptions, or r
 | One service replays a presentation at another. | The recipient and challenge checks fail. |
 | Two services compare sign-in records. | No matching card serial, public key, status handle, or presentation ID links the visits. |
 | The issuer goes offline. | Routine verification works within the approved freshness window. Network logs show no per-person callback. Stale evidence cannot authorize a high-risk change. |
-| A fraudster has a full identity dossier and a genuine replacement ID. | No existing service binds a new high-risk key on that evidence alone. |
+| A fraudster has a complete stolen identity record and a genuine replacement ID. | No existing service binds a new high-risk key on that evidence alone. |
 | A preparer edits the refund destination after approval. | The altered return fails verification. The original approval cannot be reused. |
 | A caregiver’s grant expires during an open session. | The clinic checks again before the next protected action and refuses it. |
 | Two residents are matched incorrectly. | Neither history merges automatically. Both residents can seek review and correction. |
@@ -150,7 +150,7 @@ Synthetic records test the protocol; they cannot test proofing, exceptions, or r
 | A clerk issues a second card in a resident’s name. | The card appears in the public log, and the resident receives notice. A card missing from the log is refused. |
 | Two institutions compare everything a card gave them at sign-in. | They find no value in common. |
 | A service requests a legal name with no request certificate. | The chip refuses the request. |
-| A caller with a leaked dossier asks to suspend 10,000 cards. | No card stops working. Each record gets a hold on new high-risk changes, and each holder receives notice. |
+| A caller with a leaked identity record asks to suspend 10,000 cards. | No card stops working. Each record gets a hold on new high-risk changes, and each holder receives notice. |
 | A person with no card and a genuine replacement ID asks a service to bind a new high-risk key. | The service applies the waiting period and notices. An enrolled key can object, which sends the request to staffed review. |
 | A superseded card introduces its successor, then tries to change a benefit destination. | The introduction succeeds after the published delay. The change fails. |
 | A thief with a stolen card and its PIN signs a key change. The owner reports the loss the next day. | The service cancels the change. The thief’s key never becomes active. |
@@ -163,7 +163,7 @@ Synthetic records test the protocol; they cannot test proofing, exceptions, or r
 | The owner transfers money between their accounts at two banks. | Each bank checks the signature for its account on the same transfer. Both record the same transfer ID. |
 | A compromised sending bank claims the owner approved a transfer between the owner’s accounts, but the destination signature is missing or invalid. | The receiving bank refuses the transfer before crediting the account. |
 | A compromised sending bank falsely claims the owner approved a payment to someone else. The receiving bank credits the payee and the owner disputes it. | Under [Option C](banking.md#who-checks-the-bank) the receiver can rely on the sender’s statement at payment time. The sender cannot produce a matching signed receipt and bears the loss. |
-| A person presents a full identity dossier and no card to open a bank account. | The bank refuses. |
+| A person presents a complete stolen identity record and no card to open a bank account. | The bank refuses. |
 | A merchant charges above the cap in its grant. | The bank refuses the charge. |
 | A hospital adds an entry with no visit behind it. | The entry is marked as written outside a visit. The patient receives notice. |
 | An insurer receives a claim with no proof of a visit. | The insurer refuses the claim. |
@@ -206,7 +206,7 @@ A requirement without a number cannot fail; the trial publishes each value below
 | Amount above which a change waits unless signed at a desk | Set in the trial |
 | Backstop for the end to copies as proof | 36 months after the first cards |
 | Time for a resident to obtain a free card, by county | Measured in the trial |
-| Share of dossier-test attempts that succeed | Measured in the trial |
+| Share of attempts with a stolen record that succeed | Measured in the trial |
 | Cost per card, recovery card, and certified reader | Measured in the trial |
 | Share of participants with a certified reader within reach | Measured in the trial |
 

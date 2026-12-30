@@ -106,7 +106,7 @@ Carriers already hold location and call records, and enrollment under the standa
 
 ## Tests before a pilot
 
-- **Store override.** Present a full identity dossier and a photo ID with no key. The store refuses to move the line and offers a temporary one.
+- **Store override.** Present a complete stolen identity record and a photo ID with no key. The store refuses to move the line and offers a temporary one.
 - **Bribed insider.** Move a line in the provisioning system with no signed proof. The outside auditor receives an alert within the published time, and the carrier reverses the move. No test service that follows the standard opens an account.
 - **Forged transfer.** Have a second carrier request a transfer with no signed authorization. The first carrier refuses.
 - **Side doors.** Ask phone support to forward calls and reset the voicemail PIN using personal details. Both requests fail.
