@@ -15,7 +15,7 @@ The [IRS Identity Protection PIN](https://www.irs.gov/identity-theft-fraud-scams
 
 The card signs the complete return’s digital fingerprint and those terms. The preparer submits it under their own credential.
 
-Changing one digit in the refund destination invalidates the approval; therefore, an amendment needs a new authorization. A refund sent to a destination the agency has not used before is a high-value action. It waits and sends notice unless the taxpayer signs it at a staffed desk. The taxpayer receives a receipt identifying the exact version accepted. Joint filings and legally authorized representatives follow their own approval rules.
+Changing one digit in the refund destination invalidates the approval; an amendment needs a new authorization. A refund sent to a destination the agency has not used before is a high-value action. It waits and sends notice unless the taxpayer signs it at a staffed desk. The taxpayer receives a receipt identifying the exact version accepted. Joint filings and legally authorized representatives follow their own approval rules.
 
 ## Redirecting public benefits
 
@@ -27,7 +27,7 @@ If the request fails, preserve the existing destination unless separate fraud pr
 
 An insurer processing an MRI claim receives the required claim fields and supporting evidence. The patient or authorized provider prepares that disclosure before sending it. If the insurer receives an entire chart and hides most of it on screen, a breach can still expose the chart. The [healthcare case study](healthcare.md) follows a patient who loses their card between the scan and the report.
 
-Consider an adult who asks a sibling to help schedule appointments. The sibling signs in with their own credential. The grant permits scheduling at one clinic for 60 days; however, it excludes clinical notes, treatment decisions, and further delegation. The clinic records who acted and for whom.
+Consider an adult who asks a sibling to help schedule appointments. The sibling signs in with their own credential. The grant permits scheduling at one clinic for 60 days; it excludes clinical notes, treatment decisions, and further delegation. The clinic records who acted and for whom.
 
 If the patient later loses capacity, a different rule may apply. [HHS guidance on personal representatives](https://www.hhs.gov/hipaa/for-professionals/privacy/guidance/personal-representatives/index.html) ties the scope of representation to authority under applicable law. The provider must verify that authority and its limits independently. It must also support applicable emergency procedures when a patient cannot present a card.
 
@@ -70,9 +70,9 @@ The clinic denies unlisted operations. The clinic verifies:
 - the requested action
 - the current grant status
 
-Revocation blocks future use; however, it cannot erase information already disclosed.
+Revocation blocks future use; it cannot erase information already disclosed.
 
-Separate keys create an addressing problem. The patient cannot know which key the caregiver will use at the clinic before the caregiver has one. A grant therefore starts with an introduction.
+Separate keys create an addressing problem. The patient cannot know which key the caregiver will use at the clinic before the caregiver has one. A grant starts with an introduction.
 
 1. The caregiver enrolls with the clinic or presents an invitation code from the patient.
 2. The clinic shows the patient the caregiver's verified name.

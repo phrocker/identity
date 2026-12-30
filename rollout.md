@@ -55,7 +55,7 @@ Four conditions apply to either choice.
 
 A card protects only the channels that require it. Suppose a tax agency still accepts a return that quotes last year's income. An impostor will file that way.
 
-Existing channels stay open during the trial. Each participating service must also lock a record the first time its owner uses the card there. From then on the service refuses high-risk actions on that record through any channel that skips the card. The IRS Identity Protection PIN is a precedent. Additionally, phone support and in-person desks honor the same lock. A locked record depends on recovery, so the recovery floor applies.
+Existing channels stay open during the trial. Each participating service must also lock a record the first time its owner uses the card there. From then on the service refuses high-risk actions on that record through any channel that skips the card. The IRS Identity Protection PIN is a precedent. Phone support and in-person desks honor the same lock. A locked record depends on recovery, so the recovery floor applies.
 
 ## When the real cardholder is deceived
 
@@ -88,7 +88,7 @@ An institution may not accept a fact, a number, a document image, or a recording
 
 An earlier draft ended the practice everywhere within one year of the first cards. States replace cards on a cycle of several years, so that deadline would have arrived before the cards. A deadline tied to the share of adults who hold a card fails the other way. Every state and every bank can wait for the others, and the date slips for decades.
 
-The trigger is therefore availability, with a fixed backstop.
+The trigger is availability, with a fixed backstop.
 
 - **A stage begins in a state** once a free card can be had within a week in every county of that state. The oversight body measures this with test applicants; it does not take the state’s word.
 - **The backstop** is a date in the statute, and the starting proposal is 36 months after the first cards. Every stage begins everywhere on that date.
@@ -112,9 +112,9 @@ The rule does not move a loss that the cardholder approved with their own card. 
 
 ### A state that issues no chip card
 
-Federal law cannot order a state to issue one; therefore, some state may still issue none on the backstop date. If banks then turned its residents away, regulators would extend the date, and the delay that the federal ID standard suffered would repeat.
+Federal law cannot order a state to issue one; some state may still issue none on the backstop date. If banks then turned its residents away, regulators would extend the date, and the delay that the federal ID standard suffered would repeat.
 
-Therefore, the backstop never forbids service; rather, it moves the loss.
+The backstop never forbids service; it moves the loss.
 
 - An institution may still serve a resident of that state who shows a physical ID in person. This is the one exception to the rule that a new bank account needs the card. The institution checks the ID against that state’s own records.
 - A thief anywhere can pose as a resident of that state with a forged ID. The institution owns the loss, and the victim still has a false account to clear.
@@ -137,7 +137,7 @@ A security program usually reports how many attacks it blocked; this one reports
 
 Begin with a trial using synthetic records, two independent issuing jurisdictions, and services operated by different organizations. Demonstrate sign-in, a change to a benefit destination on a certified reader, opening a bank account, a caregiver grant, and recovery after a move. Then test a medical claim and a bank transfer with the same lost-card scenario. Keep existing service channels available during evaluation.
 
-Synthetic records test the protocol; however, they cannot test proofing, exceptions, or recovery, where people decide. A second phase must therefore use trained staff at real desks, where independent testers pose as applicants with forged, inconsistent, and missing documents.
+Synthetic records test the protocol; they cannot test proofing, exceptions, or recovery, where people decide. A second phase must use trained staff at real desks, where independent testers pose as applicants with forged, inconsistent, and missing documents.
 
 | Test | Required result |
 | --- | --- |
@@ -193,7 +193,7 @@ Compare assisted and digital channels. Set thresholds before expanding the trial
 
 ## Numbers the pilot must publish
 
-A requirement without a number cannot fail; therefore, the trial publishes each value below before enrollment starts. The starting values are proposals for reviewers to challenge.
+A requirement without a number cannot fail; the trial publishes each value below before enrollment starts. The starting values are proposals for reviewers to challenge.
 
 | Quantity | Starting proposal |
 | --- | --- |

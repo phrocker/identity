@@ -65,7 +65,7 @@ The owner receives notice of each one unless the law forbids it. A bank debit th
 
 ### Separate the ways an account can be used
 
-The account’s internal identifier stays inside the ledger. Payroll, read access, automatic payments, and account administration each use a separate interface; therefore, publishing a payroll address must never create a path for a withdrawal. An account number receives, but it never authorizes. A thief who copies one can send money in and take none out.
+The account’s internal identifier stays inside the ledger. Payroll, read access, automatic payments, and account administration each use a separate interface; publishing a payroll address must never create a path for a withdrawal. An account number receives, but it never authorizes. A thief who copies one can send money in and take none out.
 
 | Interface | What it permits | What the ledger rejects |
 | --- | --- | --- |
@@ -91,7 +91,7 @@ A mandate is a grant with a lane. The utility can create one kind of entry: a ch
 
 **First bill.** The utility submits invoice 41 for $180. The ledger checks the mandate and records the invoice, amount, and remaining $70 allowance in one transaction.
 
-**Retry.** The reply is lost, and a second processor resubmits invoice 41. The ledger returns the original receipt. A changed amount under that invoice ID triggers a conflict; additionally, a new $100 invoice exceeds the remaining allowance and fails.
+**Retry.** The reply is lost, and a second processor resubmits invoice 41. The ledger returns the original receipt. A changed amount under that invoice ID triggers a conflict; a new $100 invoice exceeds the remaining allowance and fails.
 
 **Revocation.** Once the ledger records the revocation, it refuses new collections and releases the reservations that it can still cancel. It shows any irrevocably committed payment, so the customer can see exactly what remains payable.
 

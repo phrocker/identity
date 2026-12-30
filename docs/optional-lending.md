@@ -6,7 +6,7 @@ What if customers could lend small amounts of idle cash to a bank under terms th
 
 ## Two different balance sheets
 
-A conventional [bank deposit](https://www.bankofengland.co.uk/paper/2021/new-forms-of-digital-money) is already a claim on the bank. When a bank makes a new loan, it can record a loan asset and a matching [deposit liability](https://www.federalreserve.gov/econres/notes/feds-notes/understanding-bank-deposit-growth-during-the-covid-19-pandemic-20220603.html) for the borrower. It does not need to debit a particular saver; therefore, requiring signatures for payments is compatible with that model.
+A conventional [bank deposit](https://www.bankofengland.co.uk/paper/2021/new-forms-of-digital-money) is already a claim on the bank. When a bank makes a new loan, it can record a loan asset and a matching [deposit liability](https://www.federalreserve.gov/econres/notes/feds-notes/understanding-bank-deposit-growth-during-the-covid-19-pandemic-20220603.html) for the borrower. It does not need to debit a particular saver; requiring signatures for payments is compatible with that model.
 
 The optional lending model starts with funds held separately for the owner and backed in full. The bank requests a loan from the owner. On acceptance, cash passes to the bank and the owner receives a claim for repayment. The ledger records that exchange. Real custody arrangements must establish who owns the underlying assets and keep them separate.
 
@@ -24,6 +24,6 @@ Interest uses one day at 4.5% on a 365-day basis, rounded to cents. The last row
 
 ## What the owner can revoke
 
-The owner can stop future draws and renewals; however, principal that is already borrowed remains due under the agreement. Early access requires a funded redemption mechanism. A missed payment leaves a claim outstanding and triggers the agreed default process.
+The owner can stop future draws and renewals, but principal that is already borrowed remains due under the agreement. Early access requires a funded redemption mechanism. A missed payment leaves a claim outstanding and triggers the agreed default process.
 
 The [FDIC’s discussion of repo sweeps](https://www.fdic.gov/sites/default/files/2024-03/fil09009.pdf#page=3) offers a precedent for securing overnight funding. Before a real pilot, establish collateral valuation, custody, priority on default, and loss allocation. A borrower can default, and the example assumes no deposit insurance.

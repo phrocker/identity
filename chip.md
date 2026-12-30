@@ -20,9 +20,9 @@ Replacing the Social Security number with a permanent public key or card serial 
 
 1. **Stop treating personal information as a secret.** Remove SSNs, the last four digits, credit history, and biographical questions from login and account recovery. Test call centers, contractors, and in-person desks as well as websites. The same goes for anything else that can be copied, including a document image and a recording of a face or a voice. The practice ends state by state, and everywhere by a backstop date. After its stage begins, an institution that accepts a copy as proof owns the whole loss.
 2. **Separate record matching from access.** Give each relationship its own identifier. Where an SSN or other taxpayer identifier remains necessary, confine it to the workflow that needs it. Remove it from support screens, routine logs, and unrelated APIs. The stronger form is an identifier that the chip seals for the tax agency. The institution stores it and cannot read it, and a thief who copies it learns nothing. Austria [derives a separate identifier for each sector](https://www.digitalaustria.gv.at/eng/insights/E-Gov-A-Z_EN/Key-technologies/Sector-specific-personal-identifier-ssPIN.html) in a similar way. This part is research.
-3. **Reduce collection at the source.** Review each required use with the responsible agency. Replace unnecessary copies with a signed answer to a specific question. An institution keeps a receipt that it checked the claim, in place of the facts. A bank still needs a name and an address to serve a customer. It does not need a birth date, a Social Security number, or a copy of an ID once it has checked the claim. Change statutes or program rules where required before retiring an identifier. Bank rules today [require a bank to keep identifying information](https://www.law.cornell.edu/cfr/text/31/1020.220) for five years after an account closes. Holding less therefore needs a rule change.
+3. **Reduce collection at the source.** Review each required use with the responsible agency. Replace unnecessary copies with a signed answer to a specific question. An institution keeps a receipt that it checked the claim, in place of the facts. A bank still needs a name and an address to serve a customer. It does not need a birth date, a Social Security number, or a copy of an ID once it has checked the claim. Change statutes or program rules where required before retiring an identifier. Bank rules today [require a bank to keep identifying information](https://www.law.cornell.edu/cfr/text/31/1020.220) for five years after an account closes. Holding less needs a rule change.
 
-The first step removes the value of stolen information for impersonation. Disclosed personal information can still expose people to stalking, discrimination, and fraud; however, only collecting less reduces that risk.
+The first step removes the value of stolen information for impersonation. Disclosed personal information can still expose people to stalking, discrimination, and fraud. Only collecting less reduces that risk.
 
 ## A chip in every state card
 
@@ -34,7 +34,7 @@ Each service gets a different sign-in key. A hospital can recognize a returning 
 
 ## Where the person sees what they sign
 
-The card has no screen, and software on a phone can show one payee and submit another. The standard therefore sets two levels.
+The card has no screen, and software on a phone can show one payee and submit another. The standard sets two levels.
 
 | Level | Actions | What shows the terms |
 | --- | --- | --- |
@@ -42,7 +42,7 @@ The card has no screen, and software on a phone can show one payee and submit an
 | **High-value, away from a desk** | A change to where money goes. Any action above the set amount. | The person’s own phone. The action takes effect only after a wait and a notice. One copy of the notice travels off that phone. |
 | **High-value, at a staffed desk** | The same actions, with no wait. | A certified reader with its own display and PIN pad. |
 
-No phone offers a display that malware cannot alter and that every app may use. Android built one. Its own source notes say [few device makers or developers adopted it](https://gitlab.e.foundation/e/os/android_frameworks_base/-/commit/3d9d17788fb713787bda740a335304d1b346e19b). Away from a desk, the defense is therefore time: the wait and the notice let the person stop a change they did not make. Nobody needs a reader at home, though a person may buy one.
+No phone offers a display that malware cannot alter and that every app may use. Android built one. Its own source notes say [few device makers or developers adopted it](https://gitlab.e.foundation/e/os/android_frameworks_base/-/commit/3d9d17788fb713787bda740a335304d1b346e19b). Away from a desk, the defense is time: the wait and the notice let the person stop a change they did not make. Nobody needs a reader at home, though a person may buy one.
 
 A person enters the PIN on their own device or on a certified reader. A kiosk or a merchant terminal must never ask for it.
 
@@ -56,9 +56,9 @@ The chip holds three things with different privacy properties, and the standard 
 
 **One identity key, with signed claims.** The state certifies this key and signs a statement about who the holder is. The person presents them only to open or recover an account that requires a legal identity. Such an institution learns the name anyway, so the key tells it nothing more. The key signs no payment, no grant and no sign-in. A service that may ask for the claims can check them without calling the state.
 
-**An account key for each institution.** When an account opens, the chip creates a signing key for that institution alone. The institution stores the public half, and later instructions carry a signature from that key. Two institutions hold different keys and cannot match them. The identity key signs each new account key once, at opening, so the institution knows that both keys live on one genuine card. The chip signs only a key that it derived itself; therefore, malware cannot have a key of its own certified.
+**An account key for each institution.** When an account opens, the chip creates a signing key for that institution alone. The institution stores the public half, and later instructions carry a signature from that key. Two institutions hold different keys and cannot match them. The identity key signs each new account key once, at opening, so the institution knows that both keys live on one genuine card. The chip signs only a key that it derived itself; malware cannot have a key of its own certified.
 
-The chip stores none of these per-service keys. It derives each one from a secret that never leaves it, and the service keeps a sealed handle that only the chip can open. Security keys on sale today work this way. A card therefore serves any number of accounts over its life.
+The chip stores none of these per-service keys. It derives each one from a secret that never leaves it, and the service keeps a sealed handle that only the chip can open. Security keys on sale today work this way. A card serves any number of accounts over its life.
 
 One conflict remains. Detecting a cloned card needs a signature counter. A single counter shared by every service lets two services compare values, whereas a counter for each service needs storage on the chip. The pilot must choose between them.
 
@@ -100,13 +100,13 @@ Under C the sending institution cannot forge the person’s signature. It must p
 
 A radiology practice needs a public key to send you a report while your card is in your wallet. A bank needs a public key to verify a payment you approved. Neither needs a way to discover your relationship with the other.
 
-**Publish card status as a list.** Each issuer publishes a signed, compressed list that says which cards are suspended or replaced. An institution downloads and caches it; therefore, the issuer never learns which institution checked which card. A card’s place in that list identifies the card, so only an institution that already holds the person’s legal identity may receive it. Sign-in never carries it.
+**Publish card status as a list.** Each issuer publishes a signed, compressed list that says which cards are suspended or replaced. An institution downloads and caches it; the issuer never learns which institution checked which card. A card’s place in that list identifies the card, so only an institution that already holds the person’s legal identity may receive it. Sign-in never carries it.
 
 **Publish issuer keys.** Anyone can check which institutions may certify which facts and whether their keys are current. Keep residents, their service relationships, and their activity out of that directory.
 
 **Exchange personal keys directly.** When you enroll, each service verifies and stores the public keys you give it for specific purposes. A key for receiving reports cannot approve a payment. To replace a key, you must sign the change with an authorized key or complete that service’s recovery process. A directory update alone must never redirect a report or transfer control of an account.
 
-**Treat a key change as high-risk.** A thief may hold a card and its PIN; therefore, a change that one card signs must wait. The service notifies your contacts and delays the change. If you report the signing card lost during the delay, the service cancels the change.
+**Treat a key change as high-risk.** A thief may hold a card and its PIN; a change that one card signs must wait. The service notifies your contacts and delays the change. If you report the signing card lost during the delay, the service cancels the change.
 
 ## What crosses the network
 

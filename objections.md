@@ -6,7 +6,7 @@ Each objection below names what would answer it.
 
 ## 1. Most reported fraud losses are payments the victim approved
 
-The FTC received reports of [$15.9 billion in fraud losses for 2025](https://www.pymnts.com/fraud-prevention/2026/consumer-fraud-losses-quintupled-since-2020-ftc-says/). About half came from investment scams, and imposter scams accounted for [$3.5 billion](https://ftc.gov/news-events/news/press-releases/2026/06/ftc-data-show-people-reported-losing-3-point-5-billion-imposter-scams-2025). In both, the real account holder sends the money; therefore, a card that proves who approved a payment does not stop those payments.
+The FTC received reports of [$15.9 billion in fraud losses for 2025](https://www.pymnts.com/fraud-prevention/2026/consumer-fraud-losses-quintupled-since-2020-ftc-says/). About half came from investment scams, and imposter scams accounted for [$3.5 billion](https://ftc.gov/news-events/news/press-releases/2026/06/ftc-data-show-people-reported-losing-3-point-5-billion-imposter-scams-2025). In both, the real account holder sends the money; a card that proves who approved a payment does not stop those payments.
 
 **What would answer it:** a loss estimate, by category, for the frauds the standard does stop. Benefit redirection, tax refund theft, account takeover, and new accounts in a stolen name are the candidates. The README has no such estimate.
 
@@ -33,7 +33,7 @@ The most portable ideas here are rules, and none of them requires new hardware.
 
 A regulator could require each rule today, and passkeys and mobile driver’s licenses could meet them. The card is the most expensive part of the proposal and the slowest to deploy.
 
-**The current reply:** an institution cannot drop Social Security numbers and security questions until everyone it serves holds something stronger. Passkeys cover sign-in. They leave proofing and recovery to email, texts, and personal facts. [The model](README.md) therefore keeps the card and drops the new protocol.
+**The current reply:** an institution cannot drop Social Security numbers and security questions until everyone it serves holds something stronger. Passkeys cover sign-in. They leave proofing and recovery to email, texts, and personal facts. [The model](README.md) keeps the card and drops the new protocol.
 
 **What would answer it:** a rules-only version of the standard that any strong authenticator can meet, with the card as one way to conform. The card then has to justify itself by serving people who have no smartphone.
 
@@ -51,7 +51,7 @@ The recovery floor makes a fire victim wait a week for high-risk changes. The te
 
 ## 6. Several parts are research
 
-The authors know of no certified card that offers post-quantum signatures, hybrid encryption, and an unlinkable proof together. A state does not hold a recovery token for each resident. Each idea may be sound; however, none is a product.
+The authors know of no certified card that offers post-quantum signatures, hybrid encryption, and an unlinkable proof together. A state does not hold a recovery token for each resident. Each idea may be sound; none is a product.
 
 **What would answer it:** a label on every section. Mark each one as deployable now, deployable with engineering, or research.
 

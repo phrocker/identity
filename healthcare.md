@@ -2,7 +2,7 @@
 
 [Securing identity in the United States](README.md) · Healthcare case study · [Banking case study](banking.md) · [Telecom case study](telecom.md)
 
-A patient has an MRI on Monday, loses a wallet on Tuesday, and receives the radiologist’s report on Wednesday. The insurer needs enough information to process the claim, and the patient needs the new report and ten years of prior records. Meanwhile, a thief has the original card, and a state office can issue a replacement.
+A patient has an MRI on Monday, loses a wallet on Tuesday, and receives the radiologist’s report on Wednesday. The insurer needs enough information to process the claim, and the patient needs the new report and ten years of prior records. A thief has the original card, and a state office can issue a replacement.
 
 **Which of those people should be able to read the ten years of records?**
 
@@ -15,7 +15,7 @@ The [model](README.md) splits this study in two: the two records and the visit g
 A hospital’s notes, coding, and insurance disposition live in its own record, signed by the hospital. The patient cannot block or erase them. The patient keeps a separate record, and nothing enters it unless the patient was there or agreed.
 
 - **Check-in opens a window.** The patient signs a visit grant with the card. It names the care team, the orders placed that day, their results, and a number of days. A lab result that arrives three days later is covered.
-- **An entry outside any visit stands out.** It is marked as written outside a visit, and the patient receives notice. It stays visible as pending to the next clinician. The patient can dispute it; however, the dispute attaches to the record and erases nothing.
+- **An entry outside any visit stands out.** It is marked as written outside a visit, and the patient receives notice. It stays visible as pending to the next clinician. The patient can dispute it; the dispute attaches to the record and erases nothing.
 - **The insurer checks.** It refuses a claim that carries no proof of the visit. That stops a bill for a patient who was never there. It does not show that each billed service took place. A laboratory that never meets the patient bills under the order that the grant names.
 - **Emergencies are a named exception.** A clinician can treat a patient who has no card. The entry is flagged, and the patient receives notice afterward.
 
@@ -31,7 +31,7 @@ A hospital’s notes, coding, and insurance disposition live in its own record, 
 
 If a payer needs more evidence, it should identify the claim, requested fields, and reason. The authorized source can release a narrow supplement. Where a verified answer of yes or no suffices, the underlying history stays with the source.
 
-The decisive question is **which system creates the view**. If the insurer receives the full chart and its software hides most of the columns, a compromise can expose the chart. Instead, the patient’s device or the authorized provider creates a separate, minimal disclosure before transmission. The insurer can decrypt only that disclosure; however, it can still retain, misuse, or lose what it receives.
+The decisive question is **which system creates the view**. If the insurer receives the full chart and its software hides most of the columns, a compromise can expose the chart. Instead, the patient’s device or the authorized provider creates a separate, minimal disclosure before transmission. The insurer can decrypt only that disclosure, but it can still retain, misuse, or lose what it receives.
 
 ```mermaid
 flowchart TD
@@ -51,7 +51,7 @@ The patient archive, the provider’s clinical record, and the insurer’s claim
 
 The archive’s encryption protects the patient’s copy, but it does nothing for the copies that providers, health information exchanges, and claims processors keep. A breach of those systems exposes what they hold, whatever keys the patient controls. The design narrows what each new recipient gets; it cannot recall what the health system already stores.
 
-An insurer also accumulates claims, and each claim names a diagnosis and a procedure. Years of claims therefore describe a medical history without any chart. A minimal disclosure limits each claim, but only a retention limit shortens the history.
+An insurer also accumulates claims, and each claim names a diagnosis and a procedure. Years of claims describe a medical history without any chart. A minimal disclosure limits each claim, but only a retention limit shortens the history.
 
 [HHS guidance on treatment and payment](https://www.hhs.gov/hipaa/for-professionals/privacy/guidance/disclosures-treatment-payment-health-care-operations/index.html) explains the minimum necessary rule for payment and the treatment exception. [Required transaction fields](https://www.hhs.gov/hipaa/for-professionals/faq/does-minimum-necessary-standard-conflict-with-hipaa-transaction-standards/index.html) have separate rules. [Maryland’s record retention statute](https://mgaleg.maryland.gov/2026RS/Statute_Web/ghg/4-403.pdf) illustrates why a patient’s decision to stop sharing cannot erase every provider copy.
 
@@ -61,7 +61,7 @@ An insurer also accumulates claims, and each claim names a diagnosis and a proce
 2. **Receive records.** Give the radiology practice an authenticated, relationship-specific public encryption key. It can deliver an encrypted report while the patient is offline. The practice signs the report separately so the patient can verify the source.
 3. **Recover the archive.** Encrypt records with individual data keys, and protect those keys under a patient-controlled key hierarchy. At enrollment, establish a separate recovery path for the material that opens existing records. Include incoming records still encrypted to an older key. Test restoration of the encrypted index as well as the records themselves.
 
-This follows the principle of [envelope encryption](https://docs.cloud.google.com/kms/docs/envelope-encryption). Replacing a signing credential alone recovers no encrypted history; rather, an encrypted backup is useful only if the recovery process can restore the keys that unlock it.
+This follows the principle of [envelope encryption](https://docs.cloud.google.com/kms/docs/envelope-encryption). Replacing a signing credential alone recovers no encrypted history; an encrypted backup is useful only if the recovery process can restore the keys that unlock it.
 
 Three rules keep that structure sound over a lifetime.
 
@@ -103,7 +103,7 @@ A permanent, irrevocable token would eventually make a theft permanent too.
 - **When shares change.** Replace the root key and issue new shares after every recovery, every change of trustee and every move to another state. Otherwise a former trustee keeps a working share. After a move, the new state’s office takes over the state share. The old state destroys its token and records that it did.
 - **Who may serve as trustee.** A relative may be an abuser. A company may close or suffer a breach. The patient needs a way to replace a trustee without that trustee’s consent.
 - **What a court can order.** The trustee and the state token together form a legal path as well as a recovery path. State in advance which legal process suffices and whether the patient receives notice. Decide whether a patient may choose a trustee outside the state’s reach or decline the state share.
-- **What the vault costs.** One token for each resident means millions of devices in each state. The inventory is also a list of residents who keep an archive. Compare that with shares wrapped under keys in a hardware security module. A module costs less; however, it also concentrates the risk, since one compromise touches every share it protects.
+- **What the vault costs.** One token for each resident means millions of devices in each state. The inventory is also a list of residents who keep an archive. Compare that with shares wrapped under keys in a hardware security module. A module costs less; it also concentrates the risk, since one compromise touches every share it protects.
 
 ## Tuesday’s loss and Wednesday’s report
 

@@ -16,7 +16,7 @@ The proposal answers no: a number is an address. Can a carrier protect a line as
 | Identify a line | Tells the carrier which service to route and bill. | Identify the person to any other service. |
 | Recover an account | Today it receives a code that opens the account. | Under the standard it does nothing. Recovery follows the [recovery floor](recovery.md#a-recovery-floor-every-service-must-meet). |
 
-[NIST restricts](https://pages.nist.gov/800-63-4/sp800-63b.html#restricted) codes sent over the phone network. No other authenticator carries that label. A service that follows this proposal sends notices to a number; however, it accepts no proof from one. Caller ID is no proof either, because a caller can fake it.
+[NIST restricts](https://pages.nist.gov/800-63-4/sp800-63b.html#restricted) codes sent over the phone network. No other authenticator carries that label. A service that follows this proposal sends notices to a number; it accepts no proof from one. Caller ID is no proof either, because a caller can fake it.
 
 ## Protect the line at the carrier
 
@@ -61,7 +61,7 @@ A person without the original number misses calls from an employer, a school, or
 
 ## When the carrier fails anyway
 
-A bribed employee or a breached provisioning system can still move a line. When you [transfer money between your own accounts at two banks](banking.md#who-checks-the-bank), each bank checks your signature for its account. A SIM change inside one carrier has no second institution to check it. The pilot cannot make a wrongful move impossible; however, it can make one loud, short, and nearly worthless.
+A bribed employee or a breached provisioning system can still move a line. When you [transfer money between your own accounts at two banks](banking.md#who-checks-the-bank), each bank checks your signature for its account. A SIM change inside one carrier has no second institution to check it. The pilot cannot make a wrongful move impossible; it can make one loud, short, and nearly worthless.
 
 - **Loud.** The provisioning system records the signed proof for every move. A move with no proof alerts an auditor outside the retail and support chain. The subscriber receives notice through a channel that is not the phone.
 - **Short.** The carrier reverses a move with no proof within a published time. For a transfer, the number portability administrator keeps the signed authorization. A transfer without one goes back.
@@ -69,7 +69,7 @@ A bribed employee or a breached provisioning system can still move a line. When 
 
 A text can also be read inside the signaling network without any move. The same rule covers that case: a number proves nothing.
 
-Services that still send codes stay exposed. Such a service can ask the carrier whether a line changed recently before it trusts a code; however, that question tells the carrier which services a person uses. The lasting fix is to stop sending codes.
+Services that still send codes stay exposed. Such a service can ask the carrier whether a line changed recently before it trusts a code, but that question tells the carrier which services a person uses. The lasting fix is to stop sending codes.
 
 ## Notices that a hijacked number cannot swallow
 
@@ -92,7 +92,7 @@ A parent, a partner, or an employer may pay the bill for someone else’s line.
 
 ## Lines without a name
 
-A prepaid line needs no identity; however, the subscriber can still bind a card key to it. The carrier learns that the same card returned, but it learns no name.
+A prepaid line needs no identity, but the subscriber can still bind a card key to it. The carrier learns that the same card returned, but it learns no name.
 
 Recovery differs, because an anonymous line has no identity for a store to check. The recovery card can restore it; with no card, the number is gone, and the carrier says so at purchase.
 

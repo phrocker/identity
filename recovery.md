@@ -32,7 +32,7 @@ These distinctions apply to immigration and residency as well. Proof of identity
 ## Losing a wallet and phone together
 
 1. **Contain the loss.** The recovery card, a previously enrolled backup, or a staffed desk can suspend the lost card. A reporting channel cannot set a new PIN, install a key, or change the notification address. Give the person a receipt and a safe route to contest a malicious freeze.
-2. **Replace the credential.** Use the recovery card or repeat proofing under the issuer’s published recovery rules. A fresh card generates fresh keys. Additionally, notify established contacts, with safe alternatives for people facing abuse.
+2. **Replace the credential.** Use the recovery card or repeat proofing under the issuer’s published recovery rules. A fresh card generates fresh keys. Notify established contacts, with safe alternatives for people facing abuse.
 3. **Recover each relationship.** A service verifies its own prior binding and recovery policy. A replacement civil ID provides evidence. It cannot silently inherit a patient portal, a benefit claim, an employment role, or a spending key. The [recovery floor](#a-recovery-floor-every-service-must-meet) states what else the service needs.
 4. **Reapprove sensitive grants.** Show what survived, what was suspended, and what expired. A person with no remaining keys needs independent review, a decision deadline, and an appeal. Essential services need a documented way to continue while a dispute is open.
 
@@ -48,7 +48,7 @@ The design must pass two tests. A stranger who knows your personal history must 
 
 The standard sets a floor.
 
-1. **Issue two cards at enrollment.** The second is a recovery card that the person stores apart from the first. It can suspend the lost card and enroll a replacement; however, it cannot approve everyday actions. The rules for that card follow this list.
+1. **Issue two cards at enrollment.** The second is a recovery card that the person stores apart from the first. It can suspend the lost card and enroll a replacement; it cannot approve everyday actions. The rules for that card follow this list.
 2. **Without either card, require time and notice.** A service binds a new high-risk key only after three things: the issuer supplies a replacement credential, the service confirms its own evidence from the earlier relationship, and a published waiting period passes. During the wait, the service notifies every contact on record. It uses at least two kinds of channel, and one of them is not a phone number. A [hijacked number](telecom.md#notices-that-a-hijacked-number-cannot-swallow) would otherwise swallow the notice. Any enrolled key can object unless the service has suspended it, and so can a joint owner. An objection sends the request to staffed review; it cannot end the request, or an abusive joint owner could block recovery forever.
 3. **Require two institutions, with no call between them.** The issuer proves the person again, in person, and issues a new card. The service checks that card against the issuer’s published list and applies its own wait and notice. Neither can rebind a person alone, so one corrupt clerk is insufficient. To match a new card to an old account, the service keeps a salted digest of the state’s record number from the day the account opened. A new card for the same person yields the same digest. A stolen digest opens nothing, because recovery still needs the card. The pilot must show how the digest survives a move to another state. The service never calls the issuer, so the issuer does not learn where the person banks and no desk becomes a bottleneck.
 4. **Log every card issued.** Each issuer adds an entry to a public log for every card it issues. The entry names no person in the clear. A person, or a watching service they choose, learns that a card was issued in their name. A card that is missing from the log is refused.
@@ -74,11 +74,11 @@ One option is a [physical token held by the state](healthcare.md#a-physical-stat
 
 ## Renewing a card or moving to another state
 
-Signing and authentication keys never leave the card. Every renewal and every move to a new issuer therefore ends one set of keys and starts another. That happens to every cardholder every few years, far more often than a loss.
+Signing and authentication keys never leave the card. Every renewal and every move to a new issuer ends one set of keys and starts another. That happens to every cardholder every few years, far more often than a loss.
 
 - **Keep the old card as a bridge.** After replacement, the old card remains valid for one purpose during a fixed grace period. It can introduce its successor to each service, but it cannot approve new high-risk actions.
 - **Return the old card to the holder.** Many states collect the old license when they issue a new one. The issuer should void it visibly for driving and hand it back.
-- **Publish the right status.** The directory marks the old card as superseded. A revoked card signals loss or fraud; therefore, services treat it differently.
+- **Publish the right status.** The directory marks the old card as superseded. A revoked card signals loss or fraud; services treat it differently.
 - **Fall back to the floor.** A service that the holder does not visit during the grace period uses the recovery floor.
 - **Carry the archive forward.** A new card gets new receiving keys. The old card rewraps the archive’s root key for the new card. It does so before the grace period ends.
 - **Stagger the recovery card.** It renews on its own schedule so that both cards never expire together.

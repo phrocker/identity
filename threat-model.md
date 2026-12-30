@@ -15,7 +15,7 @@ This page assumes that cards will be stolen, that some will be copied and that a
 | The person’s own ledger | It is the check on every institution. |
 | Access to essential services | A person locked out of banking, benefits, or care is harmed as surely as one who is impersonated. |
 
-Copies of personal data that institutions already hold are outside this list. The model does not stop a thief from reading them; rather, it lowers what they are worth afterward.
+Copies of personal data that institutions already hold are outside this list. The model does not stop a thief from reading them; it lowers what they are worth afterward.
 
 ## Who attacks
 
@@ -160,7 +160,7 @@ Each row asks what a thief can do with a kind of record after taking it.
 ## The gaps, stated plainly
 
 1. **Wrongful issuance.** The whole design rests on the desk that first checks who a person is. A forged document or two colluding clerks defeat it. Notice and the remedy body limit the harm; they do not prevent it.
-2. **Malware on the person’s device.** Away from a staffed desk it can change what the person signs. The wait, the notice, and the caps bound the harm; however, none of them is a trusted display.
+2. **Malware on the person’s device.** Away from a staffed desk it can change what the person signs. The wait, the notice, and the caps bound the harm; none of them is a trusted display.
 3. **A persuaded cardholder.** The card proves who approved; it cannot prove that the approval was wise.
 4. **The recovery path.** It is as strong as its rules and its desks, and attackers will go there once the card holds.
 5. **Information keeps some value.** A stolen medical or financial record can still expose a person, and it can still help a scammer sound convincing. The rules shrink that value and do not end it.
@@ -179,6 +179,6 @@ Each row asks what a thief can do with a kind of record after taking it.
 
 **No reader at home.** An earlier draft required a reader with its own screen for every high-value action. People will not buy one, and no phone offers a display that malware cannot alter. High-value actions away from a desk now rest on a wait and a notice. The cost is gap 2.
 
-**No key that every receiver can check.** An earlier draft gave each person one state-certified signing key. It let any bank check any payer; however, it gave every person a number that followed them. Each institution now holds its own key, and the cost is gap 7.
+**No key that every receiver can check.** An earlier draft gave each person one state-certified signing key. It let any bank check any payer, but it gave every person a number that followed them. Each institution now holds its own key, and the cost is gap 7.
 
 [Return to the front page](README.md)

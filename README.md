@@ -34,7 +34,7 @@ The card alone cannot stop fraudulent withdrawals. In a [later phase](banking.md
 
 The goal is to limit what a thief can do after a breach. In the [proposed pilot](rollout.md#measure-what-a-stolen-record-is-worth), testers receive a complete identity record for a fictional person. Can they open a bank account, redirect a payment, or take over an existing account?
 
-Personal facts are valuable to a thief because institutions accept them as proof, and the same holds for anything else that can be copied: a number, an image of a document, or a recording of a face or a voice. If we change what institutions accept, the copies lose that value. The proof moves to a chip that the person holds; therefore, an institution stores only a public key, which is useless to a thief.
+Personal facts are valuable to a thief because institutions accept them as proof, and the same holds for anything else that can be copied: a number, an image of a document, or a recording of a face or a voice. If we change what institutions accept, the copies lose that value. The proof moves to a chip that the person holds; an institution stores only a public key, which is useless to a thief.
 
 | What a thief takes | What it buys today | What it buys under this proposal | What remains |
 | --- | --- | --- | --- |
@@ -48,7 +48,7 @@ Four rules do that work.
 1. **Nothing that can be copied is proof.** This covers facts, numbers, document images, and recordings of a face or a voice. A record locks the first time its owner uses the card there. The rule takes effect [state by state](rollout.md#the-staged-end-to-copies-as-proof) as free cards become available, and everywhere by a backstop date; after that date, an institution that accepts a copy as proof owns the whole loss.
 2. **A number is never authority.** An account number, a card number, and a phone number can receive, but none of them can approve.
 3. **An institution never asks on a call you did not start.** No institution asks for an approval, a PIN, or a payment on a call that the person did not start. Some banks [already let a customer confirm a call in their app](https://android-developers.googleblog.com/2024/03/battling-impersonation-scams-monzo-innovative-approach.html?hl=en).
-4. **Hold less.** An institution checks a signed claim and keeps a receipt in place of the facts. A bank needs a name and an address; however, it does not need a birth date, a Social Security number, or a copy of an ID once it has checked the claim. Bank record rules must change before this rule can apply.
+4. **Hold less.** An institution checks a signed claim and keeps a receipt in place of the facts. A bank needs a name and an address; it does not need a birth date, a Social Security number, or a copy of an ID once it has checked the claim. Bank record rules must change before this rule can apply.
 
 A person with no card is not shut out. A state issues one free to anyone who asks, and a staffed desk serves an existing record under the [recovery rules](#recovery).
 
@@ -56,11 +56,11 @@ Rules 1 and 2 take away the value of stolen facts for impersonation, and Rule 3 
 
 ## The basis
 
-A Social Security number can match records, but it proves nothing about who presents it. Therefore, [the proposal retires it as proof of identity](chip.md#replace-the-ssn-as-proof-of-identity).
+A Social Security number can match records, but it proves nothing about who presents it. [The proposal retires it as proof of identity](chip.md#replace-the-ssn-as-proof-of-identity).
 
 A key that a person holds authorizes actions in that person’s name. An institution can certify the key, but it cannot use it.
 
-The promise is control of authority rather than control over data. A hospital, a bank, and a carrier each keep their own copy of what they know, and a breach still exposes that copy; however, the copy cannot act.
+The promise is control of authority rather than control over data. A hospital, a bank, and a carrier each keep their own copy of what they know, and a breach still exposes that copy; the copy cannot act.
 
 No institution can sign as the person. An institution can still write a false entry in its own records, but a dispute exposes that entry because the institution cannot produce the signature. Recovery always needs more than one institution. A new relationship rests on the issuer’s check of who the person is, and that is the one place where a single institution’s mistake reaches everything.
 
@@ -74,9 +74,9 @@ No institution can sign as the person. An institution can still write a false en
 - **Privacy.** The chip must reveal nothing that identifies the holder before the holder enters the PIN.
 - **Standards.** Each part exists today in government and commercial cards. [The chip and the protocol](chip.md) gives the detail.
 
-A state that takes part puts the chip in every card, and the holder cannot decline it. Using the chip is the person’s choice, with one exception: a bank account needs it. This makes the card necessary in practice; therefore, a card for people who do not drive is free, and a staffed desk serves people with few documents. No service may demand the card for anonymous or low-risk activity.
+A state that takes part puts the chip in every card, and the holder cannot decline it. Using the chip is the person’s choice, with one exception: a bank account needs it. This makes the card necessary in practice; a card for people who do not drive is free, and a staffed desk serves people with few documents. No service may demand the card for anonymous or low-risk activity.
 
-Federal law cannot order a state to issue anything. It can, however, set what a bank or a federal payer accepts as proof, and it can pay the full cost of the chip for a state that adopts it. Federal rules [already fix what a state card contains](https://www.law.cornell.edu/cfr/text/6/37.19) before federal agencies accept it.
+Federal law cannot order a state to issue anything. It can set what a bank or a federal payer accepts as proof, and it can pay the full cost of the chip for a state that adopts it. Federal rules [already fix what a state card contains](https://www.law.cornell.edu/cfr/text/6/37.19) before federal agencies accept it.
 
 ## What the card is for
 
@@ -84,7 +84,7 @@ Federal law cannot order a state to issue anything. It can, however, set what a 
 2. **Recovery after total loss.** A desk can verify the person again, which replaces the texted code and the support quiz.
 3. **Impersonation of people who claim benefits or tax refunds.** A payer can require the card before it changes where money goes.
 
-The card does not stop a scam in which the real holder approves the payment. Additionally, the proposal has no loss estimate yet for the three problems above, and it needs one.
+The card does not stop a scam in which the real holder approves the payment. The proposal has no loss estimate yet for the three problems above, and it needs one.
 
 ## First uses
 
@@ -130,7 +130,7 @@ A valid signature shows that someone used the card and the PIN. It cannot show t
 
 ## Three layers
 
-The card must not wait for the rest; rather, each layer below can ship without the ones after it.
+The card must not wait for the rest; each layer below can ship without the ones after it.
 
 | Layer | What belongs in it |
 | --- | --- |
