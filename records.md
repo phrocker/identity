@@ -32,28 +32,28 @@ An unresolved entry sits beside the person’s record, marked as pending. It nev
 
 ## Both ends check
 
-An action that crosses from one institution to another carries the person’s signature. The sender refuses to send without it.
+The sending institution checks the person’s authorization before acting. What the other institution can verify depends on the keys it holds.
 
-- A bank will not send a transfer without it.
-- A carrier will not release a number without it.
-- An insurer will not accept a record without it or a legal basis. The insurer records who asserted that basis.
+- For voluntary spending, a bank requires a signed payment or a signed grant covering the delegate’s request.
+- A carrier requires the person’s signature before it releases a number.
+- An insurer requires the person’s signature or a legal basis to accept a record. The insurer records who asserted that basis.
 
-The person signs with the key that the sending institution holds for them. When the person also holds an account at the receiving end, they sign there too, and both ends check. That covers a transfer between a person’s own accounts, an account moved to a new bank and a number moved to a new carrier.
+When a person moves money between their own accounts at two banks, they sign the same transfer twice. Each bank verifies the person’s signature with the public key it holds for that account. The person also signs at both ends when moving an account to a new bank or a number to a new carrier.
 
-A payment to a stranger’s bank differs. That bank has never met the payer and holds no key for them. It relies on the sending bank’s statement that the payer signed. The sending bank keeps the signed receipt and must produce it in a dispute. [The chip page](chip.md#how-a-receiver-checks-a-signer) explains why the design accepts this.
+Under [Option C](chip.md#how-a-receiver-checks-a-signer), a payment to someone else works differently. The receiving bank relies on the sending bank’s statement. In a dispute the sending bank must produce a matching signed receipt or bear the loss.
 
-Three limits apply.
+Four limits apply.
 
 - **Inside one institution.** An entry there crosses no boundary. Only an audit or the person’s own ledger catches a false one.
 - **Both ends compromised.** The person’s ledger is the only check left.
-- **A payment to a stranger’s bank.** A false entry inside the sending bank is found in a dispute, not at the moment of payment.
+- **A payment to someone else.** The payment can go through on a false statement. A dispute can expose it afterward.
 - **A second card.** An issuer that certifies another card in a person’s name could open a new account as that person. Each institution therefore keeps the key it first saw. A new card introduces its key under the renewal rules. The public log shows every card issued in a person’s name.
 
 ## Grants and lanes
 
 - **The grant is the root.** The person signs it once. It names the recipient, the kind of entry, a cap, a cadence and an end date. Both ledgers keep it.
 - **The lane is what the grant allows.** A streaming service can create one kind of entry: a charge to itself within the cap. An entry inside the lane resolves at once. An entry outside it is refused.
-- **Tokens are short-lived.** The person’s bank issues them under the grant. Each token names its grant and is bound to the recipient’s key. A stolen token is useless to anyone else. A receiver can ask for the grant and check the person’s signature.
+- **Tokens are short-lived.** The person’s bank issues them under the grant. Each token names its grant and is bound to the recipient’s key. The bank checks the active grant and the recipient’s signed request. A copied token alone cannot authorize a payment.
 - **The bank counts.** A token can carry an end date. It cannot carry a running total.
 - **Expiry is the default.** A lapsed grant refuses every charge. The person gets one renewal prompt, not an alert for each charge. A lapse can also stop a payment the person wanted, such as an insurance premium. The prompt therefore goes out well before the end date.
 

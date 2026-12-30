@@ -150,7 +150,6 @@ Synthetic records test the protocol. They cannot test proofing, exceptions or re
 | Two residents are matched incorrectly. | Neither history merges automatically. Both residents can seek review and correction. |
 | A resident lacks a phone, fixed address or standard evidence. | A staffed path can reach a decision, explain a denial and accept an appeal without requiring a new online account. |
 | A compromised phone shows one payee and submits another. | The change waits. Notice reaches the person through a second channel, and the person cancels it. At a staffed desk, the certified reader shows the submitted terms. |
-| A sending bank posts a payment to a stranger’s bank with no signature from the payer. | The payment may go through. In the dispute the sending bank cannot produce a signed receipt and owns the loss. |
 | A person enrolls a passkey that syncs through a cloud account as a backup. | The service refuses it. |
 | A clerk issues a second card in a resident’s name. | The card appears in the public log, and the resident receives notice. A card missing from the log is refused. |
 | Two institutions compare everything a card gave them at sign-in. | They find no value in common. |
@@ -165,7 +164,9 @@ Synthetic records test the protocol. They cannot test proofing, exceptions or re
 | A chip supplier discloses a key generation flaw. | The issuer suspends the affected batch through the directory. Holders rekey or replace cards without losing any service relationship. |
 | A directory supplies a different key for a pending report. | The practice holds delivery until it verifies the recipient key through its existing relationship or recovery process. |
 | An insurer exposes its entire claim system. | For the test patient, the breach reveals only the authorized claim material. That material still names the diagnosis and procedure on each claim. The insurer’s keys cannot open the patient’s archive. |
-| A bank sends a transfer that carries no owner signature. | The receiving bank refuses it. |
+| The owner transfers money between their accounts at two banks. | Each bank checks the signature for its account on the same transfer. Both record the same transfer ID. |
+| A compromised sending bank claims the owner approved a transfer between the owner’s accounts, but the destination signature is missing or invalid. | The receiving bank refuses the transfer before crediting the account. |
+| A compromised sending bank falsely claims the owner approved a payment to someone else. The receiving bank credits the payee and the owner disputes it. | Under [Option C](banking.md#who-checks-the-bank) the receiver can rely on the sender’s statement at payment time. The sender cannot produce a matching signed receipt and bears the loss. |
 | A person presents a full identity dossier and no card to open a bank account. | The bank refuses. |
 | A merchant charges above the cap in its grant. | The bank refuses the charge. |
 | A hospital adds an entry with no visit behind it. | The entry is marked as written outside a visit. The patient receives notice. |
@@ -178,7 +179,7 @@ Synthetic records test the protocol. They cannot test proofing, exceptions or re
 | A person with a forged physical ID and no card asks a desk to change where a payment goes. | The desk applies the waiting period and sends notice. The owner objects, and nothing changes. |
 | A service accepts a birth date and a Social Security number to reset access. | The service fails the standard. Once its stage has begun, it owns any loss. |
 | A tester reads a participating bank’s customer table. | It holds public keys, receipts and relationship identifiers. It holds no Social Security number in readable form. |
-| A tester presents an account number alone to pull money. | The bank refuses. |
+| A tester requests a debit using only stolen account details on each payment channel in the trial. | The paying bank refuses every attempt. Record any legacy route that skips the authorization check as a failure. |
 
 Measure false acceptance and wrongful rejection separately. Report:
 

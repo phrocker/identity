@@ -2,13 +2,15 @@
 
 *An independent proposal for a national digital identity standard. Draft for public review, December 2026.*
 
-The exposure of a Social Security number, date of birth, address, or driver’s license creates risk for most Americans. This proposal offsets that risk with a physical cryptographic token that minimizes the value of the exposed information. We believe this would reduce identity theft and financial fraud, and give Americans another mechanism to secure their accounts.
-
 **Knowing your personal history should never be enough to act as you.**
 
-Your name, date of birth, and Social Security number are commonly used to establish your identity. Yet anyone who obtains this information can present it as their own. Once compromised, these identifiers are difficult or impossible to change.
+Consider what happens when a bank suffers a data breach. A thief may obtain your name, address, Social Security number, routing number and account number. Without ever signing in to your account or defeating your multifactor authentication, the thief could [falsely claim you authorized a withdrawal](https://www.justice.gov/usao-md/pr/maryland-man-pleads-guilty-his-role-bank-fraud-scheme-steal-more-15-million-victims).
 
-We already understand how to address this problem in other contexts. Withdrawing money from an ATM typically requires two factors: something you know (a PIN) and something you have (a debit card). However, electronic withdrawals from that same bank account can be initiated through processes that require neither the physical card nor its PIN.
+Why should the information your employer needs to deposit your paycheck also put you at risk of an unauthorized withdrawal?
+
+Information that identifies you or your account should never, by itself, give anyone authority to act on your behalf.
+
+Withdrawing cash from an ATM typically requires something you know (a PIN) and something you have (a debit card). A company collecting an [ACH debit](https://achdevguide.nacha.org/how-ach-works) must obtain your authorization and be able to prove it. That process can take place without your card or PIN.
 
 A driver’s license or passport provides physical evidence of identity, but presenting that document alone does little to establish whether its owner authorized a particular action.
 
@@ -17,6 +19,8 @@ Knowing who someone is and proving that they authorized an action are two differ
 The United States should adopt a common standard for verifying identity and recording who authorized an action. This proposal extends the familiar two-factor authentication model to everyday identity verification and authorization through a cryptographic chip embedded in every driver’s license and state ID card.
 
 The chip works without a smartphone, uses a separate cryptographic key for each service, and allows records to remain with the organizations responsible for them.
+
+The card alone cannot stop fraudulent withdrawals. In a [later phase](banking.md#compatibility-with-existing-payment-systems), your bank would check each debit request against a payment or standing authorization you signed. That protection depends on every payment channel enforcing the check.
 
 **What should be national?** The rules for accepting credentials, protecting privacy, recovering access and correcting errors. No central service needs a list of every person’s employers, doctors, benefit claims, or purchases.
 
@@ -28,7 +32,7 @@ The chip works without a smartphone, uses a separate cryptographic key for each 
 
 ## The goal
 
-Currently, most cybersecurity efforts attempt to keep attackers out. Breaches continue, and the risk grows as attackers adopt agentic AI tools. This proposal instead makes the data worth less; therefore, exposure becomes less of a risk because data such as Social Security numbers are not as valuable.
+The goal is to limit what a thief can do after a breach. In the [proposed pilot](rollout.md#measure-what-a-stolen-record-is-worth), testers receive a complete identity record for a fictional person. Can they open a bank account, redirect a payment or take over an existing account?
 
 Personal facts are valuable to a thief because institutions accept them as proof, and the same holds for anything else that can be copied: a number, an image of a document, or a recording of a face or a voice. If we change what institutions accept, the copies lose that value. The proof moves to a chip that the person holds; therefore, an institution stores only a public key, which is useless to a thief.
 
