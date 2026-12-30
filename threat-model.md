@@ -2,7 +2,7 @@
 
 [Securing identity in the United States](README.md) · Threat model · [Objections](objections.md)
 
-This page assumes that cards will be stolen, that some will be copied and that an issuer will sometimes give one to the wrong person. It states what each attacker can do, what stops them, and what remains. A claim that nothing remains is a claim nobody can defend.
+This page assumes that cards will be stolen, that some will be copied and that an issuer will sometimes give one to the wrong person. It states what each attacker can do, what stops them, and what remains.
 
 ## What is protected
 
@@ -49,7 +49,7 @@ If an assumption fails, the rows that depend on it fail too. The last section na
 
 ## What a breach is worth
 
-The goal is to make stolen information worth less. Each row asks what a thief can do with a kind of record after taking it.
+Each row asks what a thief can do with a kind of record after taking it.
 
 | What is taken | Defense | What remains | Test |
 | --- | --- | --- | --- |

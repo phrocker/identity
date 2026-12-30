@@ -2,14 +2,14 @@
 
 [Return to the front page](README.md)
 
-These are the companion layers, and the card ships without them. Each needs its own standard and its own industry, and each builds on the keys the card provides. The [front page](README.md#three-layers) explains the split.
+The card ships without these [companion layers](README.md#three-layers). Each builds on the keys the card provides.
 
 ## Two ledgers
 
 Each relationship has two signed records.
 
-- **The institution’s record** belongs to the institution. A hospital’s notes, coding, and insurance disposition live there, and the person cannot block or erase them.
-- **The person’s record** belongs to the person. An entry from the institution enters it only when the entry resolves.
+- **The institution’s record.** A hospital’s notes, coding, and insurance disposition live there, and the person cannot block or erase them.
+- **The person’s record.** An entry from the institution enters it only when the entry resolves.
 
 Each entry is signed by its author; nobody writes as someone else. Anything that spends the person’s authority needs the person’s key. Moving money out, disclosing a record, changing a destination, and adding a delegate all qualify.
 

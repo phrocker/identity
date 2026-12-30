@@ -2,9 +2,7 @@
 
 [Securing identity in the United States](README.md) · The chip · [Everyday uses](uses.md) · [Recovery](recovery.md) · [Rollout and pilot](rollout.md)
 
-The [front page](README.md) states the model. This page gives the detail behind the card: what the chip holds, how a person sees what they sign and what a service may ask.
-
-A state can attest to the name on a record it issued. A licensing board can attest to your professional standing. You can authorize another person to perform a task. Each statement has a different source of authority; therefore, a secure system keeps them separate.
+Each statement about a person has a different source of authority, and a secure system keeps them separate.
 
 | Decision | Who supplies the evidence | What the evidence establishes |
 | --- | --- | --- |
@@ -18,21 +16,17 @@ A valid login alone cannot change the destination of a benefit payment. A valid 
 
 ## Replace the SSN as proof of identity
 
-A Social Security number can help an authorized organization match records. A copied number tells a verifier nothing about who is presenting it. Replacing it with a permanent public key or card serial shared across industries would recreate a national tracking identifier.
-
-The transition has three steps.
+Replacing the Social Security number with a permanent public key or card serial shared across industries would recreate a national tracking identifier.
 
 1. **Stop treating personal information as a secret.** Remove SSNs, the last four digits, credit history, and biographical questions from login and account recovery. Test call centers, contractors, and in-person desks as well as websites. The same goes for anything else that can be copied, including a document image and a recording of a face or a voice. The practice ends state by state, and everywhere by a backstop date. After its stage begins, an institution that accepts a copy as proof owns the whole loss.
 2. **Separate record matching from access.** Give each relationship its own identifier. Where an SSN or other taxpayer identifier remains necessary, confine it to the workflow that needs it. Remove it from support screens, routine logs, and unrelated APIs. The stronger form is an identifier that the chip seals for the tax agency. The institution stores it and cannot read it, and a thief who copies it learns nothing. Austria [derives a separate identifier for each sector](https://www.digitalaustria.gv.at/eng/insights/E-Gov-A-Z_EN/Key-technologies/Sector-specific-personal-identifier-ssPIN.html) in a similar way. This part is research.
 3. **Reduce collection at the source.** Review each required use with the responsible agency. Replace unnecessary copies with a signed answer to a specific question. An institution keeps a receipt that it checked the claim, in place of the facts. A bank still needs a name and an address to serve a customer. It does not need a birth date, a Social Security number, or a copy of an ID once it has checked the claim. Change statutes or program rules where required before retiring an identifier. Bank rules today [require a bank to keep identifying information](https://www.law.cornell.edu/cfr/text/31/1020.220) for five years after an account closes. Holding less therefore needs a rule change.
 
-The goal is to make stolen information worth less, and the first step removes its value for impersonation. Disclosed personal information can still expose people to stalking, discrimination, and fraud; however, only collecting less reduces that risk.
+The first step removes the value of stolen information for impersonation. Disclosed personal information can still expose people to stalking, discrimination, and fraud; however, only collecting less reduces that risk.
 
 ## A chip in every state card
 
-The [front page](README.md#the-card) says which cards carry the chip and who must issue it. This section covers how the chip works.
-
-The chip uses standards that exist today. It generates key pairs and retains the private keys in its secure element. A PIN unlocks it, with limits on failed attempts. It taps to a phone, and a sign-in on a laptop goes through the phone. Sign-in needs no reader. It must reveal nothing that identifies the holder before the PIN is entered. The card has no screen, so [a high-value action needs a reader that shows what the chip will sign](#where-the-person-sees-what-they-sign).
+The chip uses standards that exist today. It generates key pairs and retains the private keys in its secure element. A PIN unlocks it, with limits on failed attempts. It taps to a phone, and a sign-in on a laptop goes through the phone. Sign-in needs no reader. It must reveal nothing that identifies the holder before the PIN is entered. [Whatever shows the terms is part of the security boundary](#where-the-person-sees-what-they-sign).
 
 Each service gets a different sign-in key. A hospital can recognize a returning patient without learning the key that patient uses with a tax agency.
 
@@ -40,7 +34,7 @@ Each service gets a different sign-in key. A hospital can recognize a returning 
 
 ## Where the person sees what they sign
 
-The card has no screen. Whatever shows the recipient and terms is part of the security boundary. Software on a phone can show one payee and submit another. The standard therefore sets two levels.
+The card has no screen, and software on a phone can show one payee and submit another. The standard therefore sets two levels.
 
 | Level | Actions | What shows the terms |
 | --- | --- | --- |
@@ -68,8 +62,6 @@ The chip stores none of these per-service keys. It derives each one from a secre
 
 One conflict remains. Detecting a cloned card needs a signature counter. A single counter shared by every service lets two services compare values, whereas a counter for each service needs storage on the chip. The pilot must choose between them.
 
-Two claims follow.
-
 - **Breach resistance** covers every use. A tax agency, bank, clinic or benefit program learns a legal name and date of birth. Separate keys cannot hide that. They ensure that a key exposed at one service is useless at another. They also ensure that leaked personal data gives a verifier nothing to accept.
 - **Unlinkability** covers sign-in, where the service learns no identifying attribute. An age check that links nothing is still research.
 
@@ -77,7 +69,7 @@ A key that opens stored records is a fourth kind, and it belongs to the research
 
 ## Cards must outlive their algorithms
 
-A state ID stays in service for years. NIST's [transition plan](https://csrc.nist.gov/pubs/ir/8547/final) deprecates current elliptic-curve and RSA signatures after 2030 and disallows them after 2035. A card issued late this decade crosses both dates.
+NIST's [transition plan](https://csrc.nist.gov/pubs/ir/8547/final) deprecates current elliptic-curve and RSA signatures after 2030 and disallows them after 2035. A card issued late this decade crosses both dates.
 
 - Every credential, request, and directory entry names its algorithm; no format assumes one.
 - Post-quantum keys on a chip are still research. Until they arrive, each card relies on algorithms with a known end date. A card must expire, or be replaced free of charge, before that date.

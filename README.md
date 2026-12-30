@@ -80,8 +80,6 @@ Federal law cannot order a state to issue anything. It can, however, set what a 
 
 ## What the card is for
 
-The card addresses three problems.
-
 1. **Invented or stolen identities at account opening.** A made-up person has no card unless an issuer was deceived.
 2. **Recovery after total loss.** A desk can verify the person again, which replaces the texted code and the support quiz.
 3. **Impersonation of people who claim benefits or tax refunds.** A payer can require the card before it changes where money goes.

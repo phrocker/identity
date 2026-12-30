@@ -12,7 +12,7 @@ The [model](README.md) splits this study in two: the two records and the visit g
 
 ## Two records and the visit
 
-A hospital keeps its own record. Its notes, coding, and insurance disposition live there, signed by the hospital. The patient cannot block or erase them. The patient keeps a separate record, and nothing enters it unless the patient was there or agreed.
+A hospital’s notes, coding, and insurance disposition live in its own record, signed by the hospital. The patient cannot block or erase them. The patient keeps a separate record, and nothing enters it unless the patient was there or agreed.
 
 - **Check-in opens a window.** The patient signs a visit grant with the card. It names the care team, the orders placed that day, their results, and a number of days. A lab result that arrives three days later is covered.
 - **An entry outside any visit stands out.** It is marked as written outside a visit, and the patient receives notice. It stays visible as pending to the next clinician. The patient can dispute it; however, the dispute attaches to the record and erases nothing.

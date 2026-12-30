@@ -2,7 +2,7 @@
 
 [Securing identity in the United States](README.md) · [The chip](chip.md) · [Everyday uses](uses.md) · Recovery · [Rollout and pilot](rollout.md)
 
-What happens when a card is lost, renewed, or issued for the first time. The [front page](README.md#recovery) gives the summary.
+What happens when a card is lost, renewed, or issued for the first time.
 
 ## First enrollment is the highest-risk binding
 

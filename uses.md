@@ -2,11 +2,9 @@
 
 [Securing identity in the United States](README.md) · [The chip](chip.md) · Everyday uses · [Recovery](recovery.md) · [Rollout and pilot](rollout.md)
 
-Worked examples of the [model](README.md) in ordinary situations.
-
 ## Filing a tax return
 
-A tax preparer has enough information to complete a return. That access should never become a standing right to submit future returns or change where a refund goes.
+A tax preparer’s access to one return should never become a standing right to submit future returns or change where a refund goes.
 
 The [IRS Identity Protection PIN](https://www.irs.gov/identity-theft-fraud-scams/get-an-identity-protection-pin) is an existing safeguard. In the proposed model, the taxpayer grants the preparer access to draft one return. Before filing, the taxpayer reviews:
 

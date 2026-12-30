@@ -2,7 +2,7 @@
 
 [Securing identity in the United States](README.md) · Objections
 
-A proposal this broad should carry its strongest objections with it. Each one below names what would answer it.
+Each objection below names what would answer it.
 
 ## 1. Most reported fraud losses are payments the victim approved
 
@@ -63,7 +63,7 @@ Repeated adversarial rounds made this text consistent with itself. They cannot s
 
 ## 8. Holding less collides with rules that require holding more
 
-The goal is to make stolen information worth less, and the surest way is to store less of it. Bank rules [require a bank to keep identifying information](https://www.law.cornell.edu/cfr/text/31/1020.220) for five years after an account closes. Tax reporting needs a taxpayer number, and hospitals must keep charts for years. An institution cannot drop what the law tells it to keep.
+The surest way to make stolen information worth less is to store less of it. Bank rules [require a bank to keep identifying information](https://www.law.cornell.edu/cfr/text/31/1020.220) for five years after an account closes. Tax reporting needs a taxpayer number, and hospitals must keep charts for years. An institution cannot drop what the law tells it to keep.
 
 **What would answer it:** a list of which stored facts each sector could drop today, which need a rule change, and which could become an identifier sealed for one agency. The proposal has none of the three lists.
 

@@ -2,7 +2,7 @@
 
 [Securing identity in the United States](README.md) · [The chip](chip.md) · [Everyday uses](uses.md) · [Recovery](recovery.md) · Rollout and pilot
 
-Who runs each part, who answers when it fails and what a pilot must prove. The [front page](README.md#first-uses) names the first uses.
+Who runs each part, who answers when it fails and what a pilot must prove.
 
 ## Who runs what?
 
@@ -231,7 +231,7 @@ Age checks carry a specific risk. Laws that require age verification for website
 
 ## Open questions
 
-The [front page](README.md#open-questions) lists the questions that block the core. These remain.
+These questions remain beyond those on the [front page](README.md#open-questions).
 
 - How does a person watch the public log of issued cards when the log names nobody?
 - Where does a person’s own ledger live? It must survive a house fire without becoming one large store worth stealing.

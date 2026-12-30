@@ -2,7 +2,7 @@
 
 [Securing identity in the United States](README.md) · [Healthcare](healthcare.md) · [Banking](banking.md) · [Telecom](telecom.md)
 
-A case study earns a place when it tests a property that the existing ones leave untested. Three exist so far.
+A case study earns a place when it tests a property that the existing ones leave untested.
 
 | Study | Property it tests |
 | --- | --- |

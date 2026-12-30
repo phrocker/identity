@@ -6,7 +6,7 @@ A phone number is the most common recovery channel in the country. A password re
 
 **Should holding a phone number ever prove who you are?**
 
-The proposal answers no: a number is an address. This case study tests two things. Can a carrier protect a line as carefully as a bank protects an account? Does the rest of the proposal still work on the day that protection fails?
+The proposal answers no: a number is an address. Can a carrier protect a line as carefully as a bank protects an account? Does the rest of the proposal still work on the day that protection fails?
 
 ## One number, three jobs
 
@@ -20,7 +20,7 @@ The proposal answers no: a number is an address. This case study tests two thing
 
 ## Protect the line at the carrier
 
-A line is a relationship like any other. When a subscriber enrolls, the carrier stores a public key for that line. Every action that moves the line needs a signature from that key.
+When a subscriber enrolls, the carrier stores a public key for that line. Every action that moves the line needs a signature from that key.
 
 | Action | What the carrier requires | What stays separate |
 | --- | --- | --- |
@@ -83,7 +83,7 @@ The recovery floor depends on notice. A notice sent only to a phone number reach
 
 ## The person who pays and the person who calls
 
-One account often covers several people. A parent, a partner, or an employer may pay the bill.
+A parent, a partner, or an employer may pay the bill for someone else’s line.
 
 - **Personal lines on a shared plan.** The line’s key belongs to the adult who uses the line, whereas the account holder’s key controls billing. The account holder can stop paying after notice, but cannot move the number, forward its calls, or read its records. The bill shows totals for that line and no call details.
 - **Leaving a plan.** An adult can take a number to a new account without the account holder’s consent. A person leaving an abusive partner depends on that. Money owed on the old account stays with the old account.
