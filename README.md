@@ -30,7 +30,7 @@ The chip works without a smartphone, uses a separate cryptographic key for each 
 
 Currently, most cybersecurity efforts attempt to keep attackers out. Breaches continue, and the risk grows as attackers adopt agentic AI tools. This proposal instead makes the data worth less; therefore, exposure becomes less of a risk because data such as Social Security numbers are not as valuable.
 
-Personal facts are valuable to a thief because institutions accept them as proof. The same holds for anything else that can be copied: a number, an image of a document, a recording of a face or a voice. Change what institutions accept, and the copies lose that value. The proof moves to a chip that the person holds. An institution then stores a public key, which is useless to a thief.
+Personal facts are valuable to a thief because institutions accept them as proof, and the same holds for anything else that can be copied: a number, an image of a document, or a recording of a face or a voice. If we change what institutions accept, the copies lose that value. The proof moves to a chip that the person holds; therefore, an institution stores only a public key, which is useless to a thief.
 
 | What a thief takes | What it buys today | What it buys under this proposal | What remains |
 | --- | --- | --- | --- |
@@ -41,53 +41,55 @@ Personal facts are valuable to a thief because institutions accept them as proof
 
 Four rules do that work.
 
-1. **Nothing that can be copied is proof.** That covers facts, numbers, document images and recordings of a face or a voice. A record locks the first time its owner uses the card there. The rule takes effect [state by state](rollout.md#the-staged-end-to-copies-as-proof) as free cards become available, and everywhere by a backstop date. After that, an institution that accepts a copy as proof owns the whole loss.
-2. **A number is never authority.** An account number, a card number and a phone number can receive. None can approve.
-3. **An institution never asks on a call you did not start.** No institution asks for an approval, a PIN or a payment on a call that the person did not start. Some banks [already let a customer confirm a call in their app](https://android-developers.googleblog.com/2024/03/battling-impersonation-scams-monzo-innovative-approach.html?hl=en).
-4. **Hold less.** An institution checks a signed claim and keeps a receipt in place of the facts. A bank needs a name and an address. It does not need a birth date, a Social Security number or a copy of an ID once it has checked the claim. Bank record rules must change before this one can apply.
+1. **Nothing that can be copied is proof.** This covers facts, numbers, document images, and recordings of a face or a voice. A record locks the first time its owner uses the card there. The rule takes effect [state by state](rollout.md#the-staged-end-to-copies-as-proof) as free cards become available, and everywhere by a backstop date; after that date, an institution that accepts a copy as proof owns the whole loss.
+2. **A number is never authority.** An account number, a card number, and a phone number can receive, but none of them can approve.
+3. **An institution never asks on a call you did not start.** No institution asks for an approval, a PIN, or a payment on a call that the person did not start. Some banks [already let a customer confirm a call in their app](https://android-developers.googleblog.com/2024/03/battling-impersonation-scams-monzo-innovative-approach.html?hl=en).
+4. **Hold less.** An institution checks a signed claim and keeps a receipt in place of the facts. A bank needs a name and an address; however, it does not need a birth date, a Social Security number, or a copy of an ID once it has checked the claim. Bank record rules must change before this rule can apply.
 
 A person with no card is not shut out. A state issues one free to anyone who asks, and a staffed desk serves an existing record under the [recovery rules](#recovery).
 
-Rules 1 and 2 take away the value of stolen facts for impersonation. Rule 3 takes away part of their value for deception. Rule 4 shrinks what there is to steal. [Three layers](#three-layers) says which parts ship first.
+Rules 1 and 2 take away the value of stolen facts for impersonation, and Rule 3 takes away part of their value for deception. Rule 4 shrinks what there is to steal. [Three layers](#three-layers) describes which parts ship first.
 
 ## The basis
 
-A Social Security number can match records. It proves nothing about who presents it, and [the proposal retires it as proof of identity](chip.md#replace-the-ssn-as-proof-of-identity).
+A Social Security number can match records, but it proves nothing about who presents it. Therefore, [the proposal retires it as proof of identity](chip.md#replace-the-ssn-as-proof-of-identity).
 
-A key that a person holds authorizes actions in that person’s name. An institution can certify the key. It cannot use it.
+A key that a person holds authorizes actions in that person’s name. An institution can certify the key, but it cannot use it.
 
-The promise is control of authority. It is no promise of control over data. A hospital, a bank and a carrier each keep their own copy of what they know, and a breach still exposes that copy. The copy cannot act.
+The promise is control of authority rather than control over data. A hospital, a bank, and a carrier each keep their own copy of what they know, and a breach still exposes that copy; however, the copy cannot act.
 
-No institution can sign as the person. An institution can still write a false entry in its own records. A dispute exposes that entry, because the institution cannot produce the signature. Recovery always needs more than one. A new relationship rests on the issuer’s check of who the person is. That is the one place where a single institution’s mistake reaches everything.
+No institution can sign as the person. An institution can still write a false entry in its own records, but a dispute exposes that entry because the institution cannot produce the signature. Recovery always needs more than one institution. A new relationship rests on the issuer’s check of who the person is, and that is the one place where a single institution’s mistake reaches everything.
 
 ## The card
 
-- **Where.** A chip in every driver’s license and state ID card that a state issues, switched on by default. That includes cards outside the federal standard. The chip carries no field for immigration status.
-- **Sign-in.** The chip works as a security key. It holds a separate key for each service and refuses a look-alike site. It taps to a phone, and a sign-in on a laptop goes through the phone. Sign-in needs no reader.
-- **Identity.** The chip holds one key that the state certifies, with a signed statement about who the holder is. The person shows it only when opening or recovering an account that requires a legal identity. It signs no everyday action.
+- **Where.** A chip in every driver’s license and state ID card that a state issues, switched on by default. This includes cards outside the federal standard. The chip carries no field for immigration status.
+- **Sign-in.** The chip works as a security key: it holds a separate key for each service and refuses a look-alike site. It taps to a phone, and a sign-in on a laptop goes through the phone, so sign-in needs no reader.
+- **Identity.** The chip holds one key that the state certifies, along with a signed statement about who the holder is. The person shows it only when opening or recovering an account that requires a legal identity, and it signs no everyday action.
 - **Signing.** When an account opens, the chip creates a signing key for that institution alone. Two institutions cannot match their keys, so no signature becomes a tracking number.
-- **High-value actions.** A change to where money goes, and any action above a set amount, takes effect after a wait and a notice. A staffed desk has a reader with its own screen, which shows what the chip will sign. An action signed there takes effect at once. Nobody needs a reader at home.
+- **High-value actions.** A change to where money goes, and any action above a set amount, takes effect after a wait and a notice. A staffed desk has a reader with its own screen that shows what the chip will sign, and an action signed there takes effect at once. Nobody needs a reader at home.
 - **Privacy.** The chip must reveal nothing that identifies the holder before the holder enters the PIN.
 - **Standards.** Each part exists today in government and commercial cards. [The chip and the protocol](chip.md) gives the detail.
 
-A state that takes part puts the chip in every card, and the holder cannot decline it. Using it is the person’s choice, with one exception: a bank account needs it. That makes the card necessary in practice, so a card for people who do not drive is free and a staffed desk serves people with few documents. No service may demand the card for anonymous or low-risk activity.
+A state that takes part puts the chip in every card, and the holder cannot decline it. Using the chip is the person’s choice, with one exception: a bank account needs it. This makes the card necessary in practice; therefore, a card for people who do not drive is free, and a staffed desk serves people with few documents. No service may demand the card for anonymous or low-risk activity.
 
-Federal law cannot order a state to issue anything. It can set what a bank or a federal payer accepts as proof, and it can pay the full cost of the chip for a state that adopts it. Federal rules [already fix what a state card contains](https://www.law.cornell.edu/cfr/text/6/37.19) before federal agencies accept it.
+Federal law cannot order a state to issue anything. It can, however, set what a bank or a federal payer accepts as proof, and it can pay the full cost of the chip for a state that adopts it. Federal rules [already fix what a state card contains](https://www.law.cornell.edu/cfr/text/6/37.19) before federal agencies accept it.
 
 ## What the card is for
 
+The card addresses three problems.
+
 1. **Invented or stolen identities at account opening.** A made-up person has no card unless an issuer was deceived.
-2. **Recovery after total loss.** A desk can verify the person again. That replaces the texted code and the support quiz.
+2. **Recovery after total loss.** A desk can verify the person again, which replaces the texted code and the support quiz.
 3. **Impersonation of people who claim benefits or tax refunds.** A payer can require the card before it changes where money goes.
 
-The card does not stop a scam in which the real holder approves the payment. The proposal has no loss estimate yet for the three problems above. It needs one.
+The card does not stop a scam in which the real holder approves the payment. Additionally, the proposal has no loss estimate yet for the three problems above, and it needs one.
 
 ## First uses
 
 Three uses launch together.
 
 1. **Sign-in to federal accounts.** One integration reaches many agencies, and people use it several times a year.
-2. **A lock on changing where federal payments go.** The record locks the first time its owner uses the card with that payer. The payer then refuses a change that arrives without the card. Such a change is a high-value action. It waits and sends notice unless the person signs it at a staffed desk.
+2. **A lock on changing where federal payments go.** The record locks the first time its owner uses the card with that payer, and the payer then refuses a change that arrives without the card. Such a change is a high-value action; it waits and sends notice unless the person signs it at a staffed desk.
 3. **Opening a bank account.** No account opens unless the card is present. The person taps the card in a branch or on their own phone. The rule takes effect in each state at the banks’ stage.
 
 A later stage adds benefit claims that states run, proof of a visit for Medicare and Medicaid, grants in place of card numbers stored at merchants, and age checks. Age checks also wait on research.
@@ -97,20 +99,20 @@ A later stage adds benefit claims that states run, proof of a visit for Medicare
 A child receives a provisional identity and no card.
 
 - **Locked by default.** No account or claim opens in a child’s name on its own.
-- **A guardian acts.** A parent or guardian uses their own card under a grant that names the child. The state signs the link between them.
+- **A guardian acts.** A parent or guardian uses their own card under a grant that names the child, and the state signs the link between them.
 - **The lock lifts** when the young person receives a card.
 
-Having no card protects a child only where institutions require one. Until then the lock is the protection.
+Having no card protects a child only where institutions require one; until then, the lock is the protection.
 
 ## Recovery
 
 A person who loses everything still needs a way back, and that way must not serve an impostor.
 
 - **A backup.** Each person receives a recovery card at enrollment and stores it apart from the first. A hardware key that cannot be copied or synced may serve as well.
-- **With nothing left.** The person proves who they are once, in person, and receives a new card. Each institution checks that card without calling the issuer. A new high-risk key then waits for a published period. The service sends notice through two kinds of channel, and one is not a phone number.
-- **A public log of issued cards.** Every card a state issues appears in it. A person, or a service acting for them, can see that a card was issued in their name.
-- **During the wait.** Prescriptions, existing benefit payments and access to records continue.
-- **A replacement ID inherits nothing.** It is evidence. It takes over no account on its own.
+- **With nothing left.** The person proves who they are once, in person, and receives a new card. Each institution checks that card without calling the issuer. A new high-risk key then waits for a published period, during which the service sends notice through two kinds of channel, one of which is not a phone number.
+- **A public log of issued cards.** Every card a state issues appears in it, so a person, or a service acting for them, can see that a card was issued in their name.
+- **During the wait.** Prescriptions, existing benefit payments, and access to records continue.
+- **A replacement ID inherits nothing.** It is evidence, and it takes over no account on its own.
 
 [Recovery](recovery.md) gives the full rules.
 
@@ -118,15 +120,15 @@ A person who loses everything still needs a way back, and that way must not serv
 
 A valid signature shows that someone used the card and the PIN. It cannot show that the person understood the terms or acted freely.
 
-- **The institution keeps the burden.** In a dispute it must show that the person authorized the action. The signature is one piece of that evidence. After its stage begins, an institution that accepted a copy as proof owns the loss.
-- **A lock closes weak channels.** A record locks the first time its owner uses the card there. The service then refuses high-risk actions through any channel that skips the card. Only the card or the recovery rules can lift the lock.
+- **The institution keeps the burden.** In a dispute, the institution must show that the person authorized the action, and the signature is one piece of that evidence. After its stage begins, an institution that accepted a copy as proof owns the loss.
+- **A lock closes weak channels.** A record locks the first time its owner uses the card there. The service then refuses high-risk actions through any channel that skips the card, and only the card or the recovery rules can lift the lock.
 - **A wrongful issuance needs one place to go.** A person harmed by a card issued to an impostor files once with a federal body. Which body is an open question.
 
 [Rollout and pilot](rollout.md#a-signature-is-evidence) gives the rules.
 
 ## Three layers
 
-The card must not wait for the rest. Each layer below can ship without the ones after it.
+The card must not wait for the rest; rather, each layer below can ship without the ones after it.
 
 | Layer | What belongs in it |
 | --- | --- |
@@ -134,9 +136,9 @@ The card must not wait for the rest. Each layer below can ship without the ones 
 | **Companion layers.** Each needs its own standard and its own industry. | Two ledgers and proof of a visit. Signed grants with lanes, built on the tokens that card networks already issue to merchants. Signed calls and messages from institutions. Receipts in place of stored facts. |
 | **Research.** No product exists. | A signature that a stranger can check and nobody can link. An identifier that the chip seals for one agency. An age check that links nothing. Signatures that outlive the algorithm change. An encrypted archive with recovery shares. One grant format for merchants, caregivers and software agents. |
 
-Away from a staffed desk, a person signs without a trusted display. The wait, the notice and the caps limit that harm. The [threat model](threat-model.md) lists every attacker, each defense and what remains.
+Away from a staffed desk, a person signs without a trusted display. The wait, the notice, and the caps limit that harm. The [threat model](threat-model.md) lists every attacker, each defense, and what remains.
 
-[Records, grants and checks](records.md) describes the companion layers. [Everyday uses](uses.md) works through a tax return, a benefit change and a caregiver’s grant. [Rollout and pilot](rollout.md) lists the tests and the numbers a trial must publish.
+[Records, grants and checks](records.md) describes the companion layers. [Everyday uses](uses.md) works through a tax return, a benefit change, and a caregiver’s grant. [Rollout and pilot](rollout.md) lists the tests and the numbers a trial must publish.
 
 ## Open questions
 
