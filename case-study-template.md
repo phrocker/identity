@@ -7,7 +7,7 @@ A case study earns a place when it tests a property that the existing ones leave
 | Study | Property it tests |
 | --- | --- |
 | [Healthcare](healthcare.md) | Encrypted records must outlive a lost card without giving any custodian the power to read them. |
-| [Banking](banking.md) | An irreversible action must fail when the institution that holds the account is compromised. |
+| [Banking](banking.md#who-checks-the-bank) | Which transfers can a second bank stop if the paying bank lies about approval? Which require a dispute? |
 | [Telecom](telecom.md) | The channel that carries recovery notices must not become a way to recover. |
 
 ## Five questions every study answers

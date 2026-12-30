@@ -1,6 +1,6 @@
 # An independent ledger for bank debits
 
-*This design moved out of the [banking case study](../banking.md). It is research. The [model](../README.md) relies on a check at both ends of a transfer and on the owner’s own ledger.*
+*This design moved out of the [banking case study](../banking.md). It is research. Under [Option C](../banking.md#who-checks-the-bank), each bank verifies the signature for its account when the same person owns both accounts. For a payment to someone else, the receiving bank relies on the sender’s statement.*
 
 An independent operator would stand between a bank and every debit. It would refuse a debit that lacks the owner’s authorization, including one inside a single bank. That prevents what the current model can only detect. It needs an institution that does not exist, and that institution would see every debit it approves.
 

@@ -2,15 +2,15 @@
 
 [Securing identity in the United States](README.md) · Banking case study · [Healthcare case study](healthcare.md) · [Telecom case study](telecom.md)
 
-Banking puts the proposal under pressure because a single mistake can move money irrevocably. **Custody alone conveys no spending authority.** A bank may submit an instruction or decline to process it. The account owner’s key authorizes voluntary spending. A bank at either end of a transfer must refuse it unless the owner approved that exact payment. A valid, limited grant also suffices.
+Banking puts the proposal under pressure because a single mistake can move money irrevocably. **Custody alone conveys no spending authority.** For voluntary payments, the paying bank must verify the owner’s signature on the payment or on a grant that covers it. For a grant, the bank also checks the delegate’s signed request against the grant’s current limits.
 
 The owner signs with an account key that the state card creates for that bank alone. Each bank keeps the key it first saw for an owner. The bank has no administrative route to replace it.
 
-In this page, “the ledger” means the paying bank’s own ledger.
+Here, “the ledger” means the paying bank’s own ledger. “Sending bank” refers to the paying bank, even when the biller initiates the request.
 
 The case study covers account transfers, mandates and read access. Card payments at merchant terminals keep their existing network rules. A merchant terminal is no trusted display.
 
-This applies [zero trust principles](https://csrc.nist.gov/pubs/sp/800/207/final) to the bank itself. A useful test gives an attacker control of the bank’s application and local records. Can the attacker move money to another bank or silently substitute a new owner key? Either outcome fails the design. Three checks stand in the way: the bank at the other end, the owner’s own ledger and an audit. A false posting inside the one bank is a weaker case. The design detects it and does not prevent it.
+To test [zero trust principles](https://csrc.nist.gov/pubs/sp/800/207/final), give an attacker control of the paying bank’s application and local records. Can the attacker silently replace the owner’s key? If the bank falsely claims the owner approved a payment, who can stop it before it posts and who can detect it afterward?
 
 ```mermaid
 flowchart TD
@@ -25,7 +25,7 @@ flowchart TD
     State -->|Yes| Post["Commit both entries"]
 ```
 
-*Figure 1. A bank checks the owner’s authorization before it posts a debit or accepts a transfer.*
+*Figure 1. The paying bank checks a voluntary debit before posting it. The receiving bank’s checks depend on who owns the destination account.*
 
 ## Payment authority
 
@@ -37,11 +37,13 @@ A thief with a name, a birth date and a Social Security number has no card and o
 
 ### Who checks the bank
 
-- **The bank at the other end.** A transfer between banks carries the owner’s signature. The sending bank refuses to send without it. The receiving bank checks it against the state’s certificate and refuses to accept without it.
-- **The owner’s own ledger.** The owner keeps every grant and every receipt. Comparing that record with the bank’s postings exposes an entry that matches nothing.
-- **An audit.** An examiner can reconstruct each debit from its authorization.
+Under [Option C](chip.md#how-a-receiver-checks-a-signer), the owner has a different signing key at each bank. This prevents banks from using a shared signing key to track the owner. It also limits what the receiving bank can verify.
 
-A posting inside one bank crosses no boundary. Only the last two checks reach it, and they detect a false entry after the fact. An earlier draft placed an independent ledger operator between the bank and every debit. That design prevents more and needs an institution that does not exist. It now lives in [docs/independent-ledger.md](docs/independent-ledger.md) as research.
+- **Between your own accounts at two banks.** You sign the same transfer with both account keys. Each bank verifies the signature for its account. Even if the sending bank lies about your approval, the receiving bank refuses the transfer without a valid signature for the destination account.
+- **A payment to someone else.** The receiving bank holds no key for you on the payee’s account. It relies on the sending bank’s statement that you authorized the payment. A false statement can let the payment through. If you dispute it, the sending bank must produce the signed receipt for that payment or bear the loss.
+- **Inside one bank.** No second bank sees the posting. Comparing your grants and receipts with the bank’s entries can expose a false debit after it posts. An auditor can also require the bank to account for each debit.
+
+An earlier draft placed an independent ledger operator between the bank and every debit. That design prevents more and needs an institution that does not exist. It now lives in [docs/independent-ledger.md](docs/independent-ledger.md) as research.
 
 This proposal does not call for a central bank digital currency or a retail ledger run by any government.
 
@@ -97,7 +99,7 @@ A mandate is a grant with a lane. The utility can create one kind of entry: a ch
 
 The Clearing House offers [credit-only identifiers](https://www.theclearinghouse.org/payment-systems/ACH) for organizations and [replaceable account tokens](https://www.theclearinghouse.org/payment-systems/TCH-Token-Exchange/FAQs). UK [variable recurring payments](https://openbankinguk.github.io/knowledge-base-pub/standards/general/vrp.html) support limits per payment and per period. These are precedents for individual features.
 
-[ACH rules](https://achdevguide.nacha.org/how-ach-works) already require authorization for consumer debits. A deployment needs a way to check that each incoming debit matches an active mandate before honoring it. If a legacy route can bypass the check, the owner’s guarantee stops at that boundary.
+[ACH rules](https://achdevguide.nacha.org/how-ach-works) already require authorization for consumer debits. Under this proposal the account holder’s bank must match every incoming debit request to a signed payment or an active mandate before honoring it. If a legacy route can bypass the check, the owner’s guarantee stops at that boundary.
 
 Where a taxpayer identifier is required, keep it in compliance systems. [FinCEN’s 2025 orders](https://www.fincen.gov/news/news-releases/fincen-permits-banks-use-alternative-collection-method-obtaining-tin-information) allow covered banks to obtain that information from a third party under conditions. The collection obligation remains.
 
@@ -192,7 +194,7 @@ Only competing uses of the same balances, grant limits or owner policies need a 
 
 ### How a transfer crosses between banks
 
-The sending bank checks the owner’s signature against the account key it holds and keeps the signed receipt. When the owner also holds the receiving account, the owner signs there too, and the receiving bank checks its own key. When the receiving account belongs to someone else, the receiving bank relies on the sender’s statement that the owner signed. The sender must produce the receipt in a dispute. [The chip page](chip.md#how-a-receiver-checks-a-signer) gives the reason. Both banks record the same transfer ID, so a retry returns the original receipt.
+The sending bank keeps the signed receipt and the evidence behind it. For a direct payment, that evidence is the owner’s signed instruction. For a delegated payment, it includes the owner’s signed grant and the delegate’s signed request. The receiving bank applies the [Option C checks](#who-checks-the-bank) for the destination account. Both banks record the same transfer ID, so a retry returns the original receipt.
 
 Each bank must reserve its side and honor the same durable decision to commit or abort. A participant that loses contact keeps its reservation until it learns the outcome. A timeout alone cannot safely reverse an irrevocable transfer.
 
@@ -200,7 +202,7 @@ Actual [interbank settlement](https://www.federalreserve.gov/paymentsystems/fedn
 
 ## Financial acceptance tests and decisions before launch
 
-Use synthetic balances, two banks and a physical card. Give one client administrative control of its own records. Test whether it can make an unauthorized debit appear final to others.
+Use synthetic balances, two banks and a physical card. Give the owner an account at each bank. Add a second payee at the receiving bank. For the compromised-bank tests, give the tester control of the sending bank’s application and local records. Keep the receiving bank and the owner’s ledger independent.
 
 ### Acceptance tests
 
@@ -208,8 +210,11 @@ Use synthetic balances, two banks and a physical card. Give one client administr
 | --- | --- |
 | **Present a stolen SSN, payroll alias and authentic replacement ID.** | No new key, view, debt or debit appears on the existing account. |
 | **Present a full identity dossier and no card to open an account.** | The bank refuses. |
-| **Have the compromised bank send an unsigned transfer to another bank.** | The receiving bank refuses it. The owner’s ledger shows no matching approval. |
-| **Present a token that names no mandate.** | The receiving bank refuses it. |
+| **Request a debit with stolen account details and no signed payment or active mandate.** | The paying bank refuses the debit on every channel it supports, including legacy ACH routes. |
+| **Transfer between the owner’s accounts with both signatures.** | Each bank verifies the owner’s signature for its account on the same transfer. Both record the same transfer ID. |
+| **Have the compromised sender claim approval for a transfer between the owner’s accounts. Omit the destination signature or use one for a different amount.** | The receiving bank refuses both attempts before crediting the account. |
+| **Have the compromised sender falsely claim approval for a payment to someone else. Let the receiving bank rely on that statement and credit the payee.** | The owner’s ledger shows no matching approval. In a dispute the sender cannot produce a matching signed receipt and bears the loss. |
+| **Present a collection token that names no mandate.** | The paying bank refuses the collection. |
 | **Try a copied token from another app or a payment through a view.** | The recipient key check or scope check fails. Neither request discloses new account data. |
 | **Race two signed $80 transfers against $100. Retry the winner after losing its reply.** | One transfer settles. The payer has $20, one payee receives $80, and the retry returns the same receipt. |
 | **Revoke a payment grant while an invoice is in flight.** | The order of commitment decides the result. A later debit fails. An earlier commitment remains visible. |
@@ -231,7 +236,7 @@ Record compulsory orders under their own legal authority, separate from owner co
 
 **Asset and access.** Identify the issuer, who can redeem each claim and who sees unencrypted data. Switching service providers can preserve a claim on the same issuer. Changing who owes the money requires a separate arrangement.
 
-**Pilot exit criterion.** An independent reviewer can reconstruct each debit from its owner authorization, applicable policy, prior balance and final receipt. A bank’s assertion alone can never satisfy that test.
+**Pilot exit criterion.** An independent reviewer must reconstruct each legitimate debit from its authorization, applicable policy, prior balance and final receipt. The reviewer must flag every planted false debit and assign the loss in the disputed payment test to the sending bank. The sender’s statement alone cannot resolve the dispute.
 
 An optional model in which customers lend idle cash to a bank is a separate proposal. It lives in [docs/optional-lending.md](docs/optional-lending.md).
 

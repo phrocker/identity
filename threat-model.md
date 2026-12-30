@@ -55,7 +55,7 @@ The goal is to make stolen information worth less. Each row asks what a thief ca
 | --- | --- | --- | --- |
 | Names, birth dates and Social Security numbers | Nothing that can be copied is proof. A record locks on first use of the card. Once its stage begins, an institution that accepts a copy owns the loss. | **Value until then at records nobody has locked, at institutions the statute does not name, and in a state that issues no chip card.** | Run the dossier test. No attempt succeeds at a service that follows the standard. |
 | A scan of an ID, or a recording of a face or a voice | The same rule. A copy is never proof. A desk that serves a person with no card applies the waiting period and sends notice. | A forged physical ID deceives a clerk, and the owner misses the notice. A remote check outside the standard still accepts a recording. | Submit a recorded face to a remote check. A service that follows the standard refuses it. |
-| Account and card numbers | A number receives. It never authorizes. A debit needs a grant. | Card purchases until grants replace stored card numbers. | Present an account number alone to pull money. The bank refuses. |
+| Account and card numbers | A number alone confers no authority. The paying bank checks the signed payment or grant. | Direct debits and card purchases on channels that have yet to adopt these checks. | Try a debit with just an account number on every supported channel. The paying bank refuses each attempt. |
 | A table of public keys | A public key cannot sign. | Nothing. | Take a copy of the keys. No service accepts a signature made without the chip. |
 | Who a person banks with and what they did there | Institutions sign their calls and messages. They never ask for an approval on a call the person did not start. | **A person who trusts an unsigned call.** | Pose as the subject’s bank with accurate details. The phone shows no signature. |
 | The records themselves | Receipts in place of stored facts. Retention limits. | **Whatever an institution still holds can expose, embarrass or endanger a person.** | Read a participating service’s tables. Count the personal fields per customer. |
@@ -106,13 +106,13 @@ The goal is to make stolen information worth less. Each row asks what a thief ca
 
 | Threat | Defense | What remains | Test |
 | --- | --- | --- | --- |
-| A bank moves money with no signature | The receiving bank refuses a transfer that lacks one. | A transfer inside one bank. Only audit and the person’s ledger catch it. | Send an unsigned transfer. The receiver refuses. |
-| A bank issues a token with no grant behind it | Each token names its grant. A receiver can demand the grant. | A receiver that does not ask. | Present a token with no grant. The receiver refuses. |
+| A compromised bank claims the owner approved a transfer between their own accounts at two banks | Each bank verifies the owner’s signature for its own account. | A false posting inside one bank is visible only through an audit or comparison with the owner’s ledger. | Omit the destination signature or change the amount after signing. The receiving bank refuses both transfers. |
+| A bank issues a token with no grant behind it | The paying bank must match a collection to an active grant. A token alone cannot authorize it. | A compromised paying bank can lie about having checked the grant. | Present a token with no grant to a bank enforcing the rule. It refuses the collection. |
 | A hospital bills for a visit that never happened | The insurer refuses a claim with no proof of the visit. | Billing for more than was done during a real visit. | Submit a claim with no visit proof. The insurer refuses. |
 | A carrier moves a line with no signed request | The other carrier refuses a transfer that lacks one. An outside auditor sees every move with no proof. | A move inside one carrier until the audit catches it. | Move a line with no proof. The auditor is alerted and the move is reversed. |
 | An issuer’s signing key is stolen | The directory suspends the key. Institutions keep the keys they first saw. | New relationships opened before the suspension. | Suspend a test issuer key. Existing relationships continue. New ones stop. |
 | The trust directory publishes a false issuer key | Several independent operators distribute the same signed directory. A change needs more than one approval. | Operators who collude. | Change a directory entry with one approval. Verifiers reject the update. |
-| A sending institution posts a payment to a stranger’s bank that the payer never signed | The sender must produce the signed receipt in a dispute and owns the loss without one. | **The false payment is found in the dispute, not stopped at the moment of payment.** | Post an unsigned payment. Confirm the sender cannot produce a receipt. |
+| A sending bank falsely claims the payer approved a payment to someone else | Under [Option C](chip.md#how-a-receiver-checks-a-signer), the sender must produce a matching signed receipt in a dispute or bear the loss. | The receiver relies on the sender’s statement, so the payment can go through. | Dispute the posted payment. Verify that the sender’s statement alone fails and the sender bears the loss. |
 | Both institutions in a transaction are compromised | The person’s own ledger shows the mismatch. | Harm until the person or their software compares the ledgers. | Post a false entry at both ends. The comparison flags it. |
 
 ## The person’s device and choices
@@ -165,7 +165,7 @@ The goal is to make stolen information worth less. Each row asks what a thief ca
 4. **The recovery path.** It is as strong as its rules and its desks, and attackers will go there once the card holds.
 5. **Information keeps some value.** A stolen medical or financial record can still expose a person. It can still help a scammer sound convincing. The rules shrink that value and do not end it.
 6. **A state that issues no chip card.** Its residents’ stolen records keep their value, and the only pressure is the loss that institutions own.
-7. **A payment to a stranger’s bank.** The receiving bank trusts the sender at the moment of payment.
+7. **A payment to someone else.** The receiving bank relies on the sender’s statement at payment time. Each bank can verify the owner’s approval independently for [transfers between that owner’s accounts at two banks](banking.md#who-checks-the-bank).
 8. **Exclusion.** A bank account now needs a card. A person the desk refuses, or whose card an issuer revokes, can open no new account.
 
 ## Out of scope
