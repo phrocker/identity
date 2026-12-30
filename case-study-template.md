@@ -2,7 +2,7 @@
 
 [Securing identity in the United States](README.md) · [Healthcare](healthcare.md) · [Banking](banking.md) · [Telecom](telecom.md)
 
-A new study must test a property that these three leave untested.
+A new case study must test a property that these three leave untested.
 
 | Study | Property it tests |
 | --- | --- |
