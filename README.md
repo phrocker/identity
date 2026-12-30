@@ -2,21 +2,21 @@
 
 *An independent proposal for a national digital identity standard. Draft for public review, December 2026.*
 
-The exposure of your Social Security Number, DOB, address, or your license creates risk for most Americans. The goal of this proposal is to offset the exposure risk by supporting a physical cryptographic token that minimizes the value of the information. This would reduce the risk of identity theft and financial subterfuge, and give Americans another mechanism to secure their digital presence.
+Most Americans are at risk once their Social Security number, date of birth, address or driver’s license is exposed. This proposal lowers that risk with a physical cryptographic token that makes the exposed information worth less. Identity theft and financial fraud become harder, and Americans gain another way to protect their accounts.
 
 **Knowing your personal history should never be enough to act as you.**
 
-Your name, date of birth, and Social Security number are commonly used to establish your identity. Yet anyone who obtains this information can present it as their own. Once compromised, these identifiers are difficult or impossible to change.
+Institutions use your name, date of birth and Social Security number to establish who you are. Anyone who obtains them can present them as their own. Once exposed, they are hard or impossible to change.
 
-We already understand how to address this problem in other contexts. Withdrawing money from an ATM typically requires two factors: something you know (a PIN) and something you have (a debit card). However, electronic withdrawals from that same bank account can be initiated through processes that require neither the physical card nor its PIN.
+Banks solved this problem at the ATM. A withdrawal there takes two factors: something you know, a PIN, and something you have, a debit card. Yet money can leave that same account electronically through processes that need neither the card nor the PIN.
 
-A driver’s license or passport provides physical evidence of identity, but presenting that document alone does little to establish whether its owner authorized a particular action.
+A driver’s license or a passport is physical evidence of identity. Showing one does little to establish that its owner authorized a particular action.
 
-Knowing who someone is and proving that they authorized an action are two fundamentally different problems.
+Knowing who someone is and proving that they authorized an action are two different problems.
 
-The United States should adopt a common standard for verifying identity and recording who authorized an action. This proposal extends the familiar two-factor authentication model to everyday identity verification and authorization through a cryptographic chip embedded in every driver’s license and state ID card.
+The United States should adopt a common standard for verifying identity and recording who authorized an action. This proposal applies the familiar two-factor model to everyday identity checks and approvals. It embeds a cryptographic chip in every driver’s license and state ID card.
 
-The chip works without a smartphone, uses a separate cryptographic key for each service, and allows records to remain with the organizations responsible for them.
+The chip works without a smartphone. It uses a separate cryptographic key for each service, and records stay with the organizations responsible for them.
 
 **What should be national?** The rules for accepting credentials, protecting privacy, recovering access and correcting errors. No central service needs a list of every person’s employers, doctors, benefit claims, or purchases.
 
@@ -28,7 +28,7 @@ The chip works without a smartphone, uses a separate cryptographic key for each 
 
 ## The goal
 
-Currently most cybersecurity efforts attempt to safeguard against threats. Breaches continue and the risk grow with agentic cybersecurity frameworks. This proposal instead makes the data worth less. Exposure becomes less of a risk because data such as SSNs aren't as valuable.
+Most cybersecurity work today tries to keep attackers out. Breaches continue, and the risk grows as attackers adopt AI agents. This proposal makes the data worth less instead. Exposure matters less when a Social Security number buys a thief little.
 
 Personal facts are valuable to a thief because institutions accept them as proof. The same holds for anything else that can be copied: a number, an image of a document, a recording of a face or a voice. Change what institutions accept, and the copies lose that value. The proof moves to a chip that the person holds. An institution then stores a public key, which is useless to a thief.
 

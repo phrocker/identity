@@ -44,7 +44,7 @@ A real tradeoff exists. Without a national registry of accounts, the issuer cann
 
 ## A recovery floor every service must meet
 
-The two opening tests pull against each other here. A fire victim holds a genuine replacement ID. So does a fraudster who deceived or bribed a clerk. A service cannot tell them apart from the ID alone. If each service invents its own answer, every program inherits the weakest one.
+The design must pass two tests. A stranger who knows your personal history must not be able to act as you. A person who loses a wallet and a phone in a fire must still get back in. The two pull against each other here. A fire victim holds a genuine replacement ID. So does a fraudster who deceived or bribed a clerk. A service cannot tell them apart from the ID alone. If each service invents its own answer, every program inherits the weakest one.
 
 The standard sets a floor.
 
@@ -64,7 +64,7 @@ The recovery card follows five rules.
 - **No automatic winner.** A thief may hold either card. When the cards conflict, high-risk actions pause on both until a staffed desk verifies the person.
 - **No travel.** The recovery card stays in storage. At each enrollment the daily card registers a recovery key for that service on its behalf. The pilot must show how the daily card derives that public key without holding the recovery card’s private key. Two services must not receive values they can match.
 
-Recovery is always a power that institutions hold. The design ensures that no single institution holds it. The pilot must measure both opening tests against the same policy. It reports how often an impostor succeeds and how long a real victim waits.
+Recovery is always a power that institutions hold. The design ensures that no single institution holds it. The pilot must measure both tests against the same policy. It reports how often an impostor succeeds and how long a real victim waits.
 
 ## Recovering encrypted records
 
