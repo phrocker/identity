@@ -6,11 +6,11 @@ The exposure of your Social Security Number, DOB, address, or your license creat
 
 **Knowing your personal history should never be enough to act as you.**
 
-If you lose your wallet for any reason, you still need to pick up a prescription or apply for assistance. You also need to prove that the accounts you had yesterday belong to you today. Any national design must pass ensure these risk domains are supported while preserving privacy.
+If you lose your wallet for any reason, you still need to pick up a prescription or apply for assistance. You also need to prove that the accounts you had yesterday belong to you today. Any national design must ensure these risk domains are supported while preserving privacy.
 
 The United States should adopt a common standard for verifying identity and recording who authorized an action. The proposal puts a chip in every driver’s license and state ID card. The chip works without a smartphone. It gives each service a separate key and keeps records with the organizations responsible for them.
 
-**What should be national?** The rules for accepting credentials, protecting privacy, recovering access and correcting errors. No central service needs a list of every person’s employers, doctors, benefit claims or purchases.
+**What should be national?** The rules for accepting credentials, protecting privacy, recovering access and correcting errors. No central service needs a list of every person’s employers, doctors, benefit claims, or purchases.
 
 **Detail** · [The chip](chip.md) · [Everyday uses](uses.md) · [Recovery](recovery.md) · [Records and grants](records.md) · [Rollout and pilot](rollout.md)
 
@@ -20,7 +20,7 @@ The United States should adopt a common standard for verifying identity and reco
 
 ## The goal
 
-Most security work defends the systems that hold personal data. Breaches continue anyway. This proposal takes the other route. It makes the data worth less to whoever takes it.
+Currently most cybersecurity efforts attempt to safeguard against threats. Breaches continue and the risk grow with agentic cybersecurity frameworks. This proposal instead makes the data worth less. Exposure becomes less of a risk because data such as SSNs aren't as valuable.
 
 Personal facts are valuable to a thief because institutions accept them as proof. The same holds for anything else that can be copied: a number, an image of a document, a recording of a face or a voice. Change what institutions accept, and the copies lose that value. The proof moves to a chip that the person holds. An institution then stores a public key, which is useless to a thief.
 
