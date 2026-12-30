@@ -10,7 +10,7 @@ The FTC received reports of [$15.9 billion in fraud losses for 2025](https://www
 
 **What would answer it:** a loss estimate, by category, for the frauds the standard does stop. Benefit redirection, tax refund theft, account takeover, and new accounts in a stolen name are the candidates. The README has no such estimate.
 
-**The current reply:** the proposal now requires institutions to sign their calls and messages. A caller who knows a victim’s bank and recent payments can no longer prove to be that bank. That helps against impersonation scams. It does little against an investment scam, where the victim seeks out the fraudster.
+**The current reply:** no institution may ask for an approval, a PIN, or a payment on a call the person did not start, so such a request marks a fraud. Signed calls and messages follow as a companion layer. That helps against impersonation scams. It does little against an investment scam, where the victim seeks out the fraudster.
 
 ## 2. Voluntary government credentials stall
 
@@ -71,6 +71,6 @@ The surest way to make stolen information worth less is to store less of it. Ban
 
 A narrower version would keep the rules in objection 3 and the acceptance tests. It would name the card as one conforming option, and it would pick a single first use. A lock on tax filing and benefit payment changes is a candidate, since the IRS already runs one. The larger architecture would become a research agenda attached to that core.
 
-**Where this stands:** the front page now takes that shape, with one difference. It keeps the card at the center and separates a short-term track from research.
+**Where this stands:** the front page now takes that shape, with one difference. It keeps the card at the center and separates a core from companion layers and research.
 
 [Return to the national proposal](README.md)

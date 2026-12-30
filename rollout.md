@@ -22,7 +22,7 @@ The proposed federation would recognize qualified federal, state, territorial, a
 
 [AAMVA’s Digital Trust Service](https://www.aamva.org/identity/mobile-driver-license-digital-trust-service) illustrates how verifiers can obtain public keys for recognized mobile license issuers. Its [State-to-State Verification Service](https://www.aamva.org/technology/systems/driver-licensing-systems/state-to-state-verification-service-%28s2s%29) illustrates a different job, checking for an existing credential. Keep enrollment checks separate from day-to-day use. A program that must prevent duplicate benefits needs its own lawful matching process and error review.
 
-A compromised issuer could produce convincing false evidence. Publish signed suspension notices, restrict the affected issuer, and credential types, and investigate the affected issuance period. Preserve independent relationships during the review. An issuer outage or dispute must never function as a nationwide switch that disables a person’s life.
+A compromised issuer could produce convincing false evidence. Publish signed suspension notices, restrict the affected issuer and credential types, and investigate the affected issuance period. Preserve independent relationships during the review. An issuer outage or dispute must never function as a nationwide switch that disables a person’s life.
 
 ## Who answers for a wrongful issuance
 
@@ -35,9 +35,7 @@ The proposal gives that duty to one federal body, so a victim in any state files
 3. **Recover the cost.** The issuer at fault repays the body, and issuers accept that duty as a condition of accreditation. A service that skipped the recovery floor repays its share. A service that followed the floor can claim its own loss through the same body.
 4. **Report.** The body publishes counts by issuer, and the oversight body uses them when it renews an accreditation.
 
-The scope is narrow. It covers a card that an issuer gave to the wrong person. A validly issued card that someone stole is a dispute under [A signature is evidence](#a-signature-is-evidence).
-
-Two agencies are candidates.
+A validly issued card that someone stole falls outside this process. It is a dispute under [A signature is evidence](#a-signature-is-evidence).
 
 | Candidate | For | Against |
 | --- | --- | --- |
@@ -68,8 +66,6 @@ Stronger authentication moves fraud toward the real person. A caller poses as a 
 - The acceptance tests include a coached victim.
 
 ## A signature is evidence
-
-A valid signature shows that someone used the card and PIN. It cannot show that the person understood the terms, acted freely, or saw an honest display.
 
 In a dispute, the institution bears the burden of showing that the person authorized the action. The signature is one piece of that evidence, and existing consumer protections for unauthorized transfers continue to apply. Without this rule, the program would move fraud losses onto the people least able to prove what they did not do.
 
@@ -223,7 +219,7 @@ National adoption depends on decisions about:
 - access for minors and estates
 - independent review
 
-A standard cannot settle those questions on its own. Participation should never become a requirement for anonymous or low-risk activities that have no legitimate identity requirement.
+Participation should never become a requirement for anonymous or low-risk activities that have no legitimate identity requirement.
 
 Voting is out of scope. Ballot secrecy and voter eligibility raise different problems, and this proposal offers no answer to them.
 

@@ -2,7 +2,7 @@
 
 [Securing identity in the United States](README.md) · Banking case study · [Healthcare case study](healthcare.md) · [Telecom case study](telecom.md)
 
-Banking puts the proposal under pressure because a single mistake can move money irrevocably. **Custody alone conveys no spending authority.** For voluntary payments, the paying bank must verify the owner’s signature on the payment or on a grant that covers it. For a grant, the bank also checks the delegate’s signed request against the grant’s current limits.
+**Custody alone conveys no spending authority.** For voluntary payments, the paying bank must verify the owner’s signature on the payment or on a grant that covers it. For a grant, the bank also checks the delegate’s signed request against the grant’s current limits.
 
 The owner signs with an account key that the state card creates for that bank alone. Each bank keeps the key it first saw for an owner. The bank has no administrative route to replace it.
 
@@ -49,7 +49,7 @@ This proposal does not call for a central bank digital currency or a retail ledg
 
 ### Debits the owner did not sign
 
-Banks post many debits that no owner approves one by one. Fees, returned deposits, error corrections, and court orders are examples. On the bank's word alone, a compromised bank would label a theft as a fee.
+Banks post fees, returned deposits, error corrections, and court orders without the owner’s approval. On the bank's word alone, a compromised bank would label a theft as a fee.
 
 Each such debit resolves under a grant the owner signed or under a named exception with its own evidence.
 
@@ -107,7 +107,7 @@ Where a taxpayer identifier is required, keep it in compliance systems. [FinCEN�
 
 ### A read-only view for a budgeting app
 
-Suppose the owner wants a budgeting app to refresh a household budget while the card stays at home. The owner reviews the following terms on their own phone, then signs once with the card. A read-only grant moves no money, so it needs no [certified reader](chip.md#where-the-person-sees-what-they-sign). These limits are illustrative.
+Suppose the owner wants a budgeting app to refresh a household budget while the card stays at home. The owner reviews the following terms on their own phone, then signs once with the card. A read-only grant moves no money, so it is no [high-value action](chip.md#where-the-person-sees-what-they-sign). These limits are illustrative.
 
 | Grant field | Terms the owner approves |
 | --- | --- |
