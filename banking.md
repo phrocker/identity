@@ -209,7 +209,7 @@ Use synthetic balances, two banks, and a physical card. Give the owner an accoun
 | Attempt or failure | Required result |
 | --- | --- |
 | **Present a stolen SSN, payroll alias, and authentic replacement ID.** | No new key, view, debt, or debit appears on the existing account. |
-| **Present a full identity dossier and no card to open an account.** | The bank refuses. |
+| **Present a complete stolen identity record and no card to open an account.** | The bank refuses. |
 | **Request a debit with stolen account details and no signed payment or active mandate.** | The paying bank refuses the debit on every channel it supports, including legacy ACH routes. |
 | **Transfer between the owner’s accounts with both signatures.** | Each bank verifies the owner’s signature for its account on the same transfer. Both record the same transfer ID. |
 | **Have the compromised sender claim approval for a transfer between the owner’s accounts. Omit the destination signature or use one for a different amount.** | The receiving bank refuses both attempts before crediting the account. |

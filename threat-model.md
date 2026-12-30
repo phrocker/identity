@@ -21,7 +21,7 @@ Copies of personal data that institutions already hold are outside this list. Th
 
 | Attacker | What they start with |
 | --- | --- |
-| Remote fraudster | A full dossier from a breach: name, birth date, Social Security number, address. |
+| Remote fraudster | A complete record from a breach: name, birth date, Social Security number, address. |
 | Phishing operator | A look-alike site and the victim’s attention. |
 | Thief | The card, with or without the PIN. |
 | Lab attacker | The card, costly equipment, and time. |
@@ -53,7 +53,7 @@ Each row asks what a thief can do with a kind of record after taking it.
 
 | What is taken | Defense | What remains | Test |
 | --- | --- | --- | --- |
-| Names, birth dates, and Social Security numbers | Nothing that can be copied is proof. A record locks on first use of the card. Once its stage begins, an institution that accepts a copy owns the loss. | **Value until then at records nobody has locked, at institutions the statute does not name, and in a state that issues no chip card.** | Run the dossier test. No attempt succeeds at a service that follows the standard. |
+| Names, birth dates, and Social Security numbers | Nothing that can be copied is proof. A record locks on first use of the card. Once its stage begins, an institution that accepts a copy owns the loss. | **Value until then at records nobody has locked, at institutions the statute does not name, and in a state that issues no chip card.** | Give testers a complete stolen record. No attempt succeeds at a service that follows the standard. |
 | A scan of an ID, or a recording of a face or a voice | The same rule. A copy is never proof. A desk that serves a person with no card applies the waiting period and sends notice. | A forged physical ID deceives a clerk, and the owner misses the notice. A remote check outside the standard still accepts a recording. | Submit a recorded face to a remote check. A service that follows the standard refuses it. |
 | Account and card numbers | A number alone confers no authority. The paying bank checks the signed payment or grant. | Direct debits and card purchases on channels that have yet to adopt these checks. | Try a debit with just an account number on every supported channel. The paying bank refuses each attempt. |
 | A table of public keys | A public key cannot sign. | Nothing. | Take a copy of the keys. No service accepts a signature made without the chip. |
@@ -129,7 +129,7 @@ Each row asks what a thief can do with a kind of record after taking it.
 
 | Threat | Defense | What remains | Test |
 | --- | --- | --- | --- |
-| A stranger with a dossier freezes thousands of people | A caller with personal facts can place only a hold. A hold never disables existing uses, and it lapses. | Short delays to high-risk changes. | Request holds on 10,000 records. No card stops working. |
+| A stranger with a stolen record freezes thousands of people | A caller with personal facts can place only a hold. A hold never disables existing uses, and it lapses. | Short delays to high-risk changes. | Request holds on 10,000 records. No card stops working. |
 | A lost or broken card locks the owner out | The recovery card. Essential access continues during any wait. | No new bank account until recovery ends. | Destroy a test card. Confirm benefits and prescriptions still work. |
 | A person cannot get a card | A free card for people who do not drive. A staffed desk for people with few documents. | **A person the desk still refuses has no bank account.** | Send applicants with thin documents to a desk. Count refusals and appeals. |
 | An issuer revokes a card to punish its holder | Revoking a card closes no existing account, because each account is bound to a key. Revocation needs a stated cause, notice, and an appeal to independent reviewers. | **The person can open no new account while the card is revoked.** | Revoke a test card. Existing accounts keep working. The appeal reaches a reviewer outside the issuer. |
