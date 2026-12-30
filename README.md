@@ -2,13 +2,21 @@
 
 *An independent proposal for a national digital identity standard. Draft for public review, December 2026.*
 
-The exposure of your Social Security Number, DOB, address, or your license creates true friction for most Americans. The goal of this proposal is to offset the exposure risk by supporting a physical cryptographic token. This would reduce the risk of identity theft and financial subterfuge. 
+The exposure of your Social Security Number, DOB, address, or your license creates risk for most Americans. The goal of this proposal is to offset the exposure risk by supporting a physical cryptographic token that minimizes the value of the information. This would reduce the risk of identity theft and financial subterfuge, and give Americans another mechanism to secure their digital presence.
 
 **Knowing your personal history should never be enough to act as you.**
 
-If you lose your wallet for any reason, you still need to pick up a prescription or apply for assistance. You also need to prove that the accounts you had yesterday belong to you today. Any national design must ensure these risk domains are supported while preserving privacy.
+Your name, date of birth, and Social Security number are commonly used to establish your identity. Yet anyone who obtains this information can present it as their own. Once compromised, these identifiers are difficult or impossible to change.
 
-The United States should adopt a common standard for verifying identity and recording who authorized an action. The proposal puts a chip in every driver’s license and state ID card. The chip works without a smartphone. It gives each service a separate key and keeps records with the organizations responsible for them.
+We already understand how to address this problem in other contexts. Withdrawing money from an ATM typically requires two factors: something you know (a PIN) and something you have (a debit card). However, electronic withdrawals from that same bank account can be initiated through processes that require neither the physical card nor its PIN.
+
+A driver’s license or passport provides physical evidence of identity, but presenting that document alone does little to establish whether its owner authorized a particular action.
+
+Knowing who someone is and proving that they authorized an action are two fundamentally different problems.
+
+The United States should adopt a common standard for verifying identity and recording who authorized an action. This proposal extends the familiar two-factor authentication model to everyday identity verification and authorization through a cryptographic chip embedded in every driver’s license and state ID card.
+
+The chip works without a smartphone, uses a separate cryptographic key for each service, and allows records to remain with the organizations responsible for them.
 
 **What should be national?** The rules for accepting credentials, protecting privacy, recovering access and correcting errors. No central service needs a list of every person’s employers, doctors, benefit claims, or purchases.
 
